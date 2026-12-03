@@ -671,6 +671,7 @@ body.warm .play-container{min-height:0}
 @media (min-width:900px) and (min-height:560px){#screen-intro > :not(nav){zoom:var(--dz)}#screen-intro .mini-nav{max-width:none;left:0;right:0;margin:0}}
 </style>
 </style>
+<link rel="stylesheet" href="arena-replay/replay-fx.css">
 </head>
 <body>
 
@@ -994,13 +995,13 @@ var STR = {
     cObjective:'🎯 What to do',
     cs1:'<b>Watch</b> the chain — one cell lights at a time, each with its own note.',
     cs2:'<b>Listen as well as look</b> — the tune climbs as the chain grows.',
-    cs3:'<b>Replay it</b> in the same order. Every round keeps the chain and adds one more.',
+    cs3:'<b>Replay it</b> in the same order within <b>6 seconds</b> (10 beats at 100 BPM). Every round keeps the chain and adds one more.',
     cScoring:'⭐ Chain scoring',
-    cp1:'The sequence grows by <b>one cell</b> every round you get right.',
-    cp2:'One wrong tap <b>ends the run</b> — your score is the longest sequence you held.',
-    cp3:'Each round is worth its own number — round 9 banks 9 points. So every round is worth more than the last.',
+    cp1:'The first chain has <b>2 spots</b>, and it grows by <b>one spot</b> every round you get right.',
+    cp2:'One wrong tap, or running out of time, <b>ends the run</b>.',
+    cp3:'Your score is your <b>level</b>: the longest chain you replayed. In <b>THE FOUR</b>: a 60-second station, your best attempt counts.',
     cTipTitle:'💡 Tip',
-    cTip:'Practise as much as you like — nothing counts until you start an official run. Humming the notes back is the trick most people land on.',
+    cTip:'Humming the notes back is the trick most people land on. Every finished run counts toward your records.',
     namePh:'Your name',
     start:'▶ START', startOfficial:'▶ START OFFICIAL RUN', startPractice:'▶ PRACTICE RUN',
     officialKick:'Official Run', modeBack:'&larr; Back', modeSub:'THE REPLAY Progress', letsGo:"LET'S GO!",
@@ -1032,7 +1033,7 @@ var STR = {
     wasAlready:'Your official run was already recorded. This one was practice.',
     wrongLink:'This link cannot record an official run — ask your coach for your own link.',
     noServer:'Could not reach the server — contact your coach before playing again.',
-    bestLine:'Your best practice run: <b>sequence {L}</b> · {P} points'
+    bestLine:'Your best run: <b>level {L}</b>'
   },
   es:{
     demoWatch:'👀 Observa…', demoTap:'Toca 1, 2, 3…', demoPerfect:'✅ ¡Perfecto!',
@@ -1040,13 +1041,13 @@ var STR = {
     cObjective:'🎯 Qué hacer',
     cs1:'<b>Observa</b> la cadena — una celda se enciende a la vez, cada una con su nota.',
     cs2:'<b>Escucha además de mirar</b> — la melodía sube según crece la cadena.',
-    cs3:'<b>Repítela</b> en el mismo orden. Cada ronda conserva la cadena y añade una más.',
+    cs3:'<b>Repítela</b> en el mismo orden en <b>6 segundos</b> (10 pulsos a 100 BPM). Cada ronda conserva la cadena y añade una más.',
     cScoring:'⭐ Puntuación en cadena',
-    cp1:'La secuencia crece <b>una celda</b> cada ronda que aciertas.',
-    cp2:'Un toque equivocado <b>termina la corrida</b> — tu puntuación es la secuencia más larga que aguantaste.',
-    cp3:'Cada ronda vale su propio número — la ronda 9 suma 9 puntos. Así que cada ronda vale más que la anterior.',
+    cp1:'La primera cadena tiene <b>2 puntos</b>, y crece <b>un punto</b> cada ronda que aciertas.',
+    cp2:'Un toque equivocado, o si se acaba el tiempo, <b>termina la corrida</b>.',
+    cp3:'Tu puntuación es tu <b>nivel</b>: la cadena más larga que repetiste. En <b>THE FOUR</b>: estación de 60 segundos, cuenta tu mejor intento.',
     cTipTitle:'💡 Consejo',
-    cTip:'Practica todo lo que quieras — nada cuenta hasta que empieces una corrida oficial. Tararear las notas de vuelta es el truco que casi todos descubren.',
+    cTip:'Tararear las notas de vuelta es el truco que casi todos descubren. Cada corrida terminada cuenta para tus récords.',
     namePh:'Tu nombre',
     start:'▶ EMPEZAR', startOfficial:'▶ EMPEZAR CORRIDA OFICIAL', startPractice:'▶ CORRIDA DE PRÁCTICA',
     officialKick:'Corrida Oficial', modeBack:'&larr; Atrás', modeSub:'Progreso de THE REPLAY', letsGo:"¡PA'LANTE!",
@@ -1078,7 +1079,7 @@ var STR = {
     wasAlready:'Tu corrida oficial ya estaba guardada. Esta fue práctica.',
     wrongLink:'Este enlace no puede guardar una corrida oficial — pídele a tu entrenador tu propio enlace.',
     noServer:'No se pudo conectar al servidor — habla con tu entrenador antes de jugar otra vez.',
-    bestLine:'Tu mejor práctica: <b>secuencia {L}</b> · {P} puntos'
+    bestLine:'Tu mejor corrida: <b>nivel {L}</b>'
   }
 };
 
@@ -2394,5 +2395,6 @@ if (warmOn()){
 }
 </script>
 <script src="institucional-hm.js"></script>
+<script src="arena-replay/replay-arena.js"></script><script src="arena-replay/replay-fx.js"></script>
 </body>
 </html>
