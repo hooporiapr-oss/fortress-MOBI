@@ -473,24 +473,24 @@ body.warm .play-screen{padding-top:calc(var(--nav-height) + 46px + env(safe-area
 <div class="playbook-inner">
 <div class="playbook-card">
 <div class="playbook-card-title">🎯 <span id="objectiveTitle">OBJECTIVE</span></div>
-<div class="playbook-step"><div class="playbook-step-num">1</div><div class="playbook-step-text" id="step1"><strong>Watch</strong> the original pattern flash (gold)</div></div>
-<div class="playbook-step"><div class="playbook-step-num">2</div><div class="playbook-step-text" id="step2"><strong>Watch</strong> the echo pattern (lime) — ONE cell is different!</div></div>
-<div class="playbook-step"><div class="playbook-step-num">3</div><div class="playbook-step-text" id="step3"><strong>Tap</strong> the cell that changed before time runs out!</div></div>
+<div class="playbook-step"><div class="playbook-step-num">1</div><div class="playbook-step-text" id="step1"><strong>Watch</strong> the original pattern (gold), one spot per beat</div></div>
+<div class="playbook-step"><div class="playbook-step-num">2</div><div class="playbook-step-text" id="step2"><strong>Watch</strong> the echo (lime): the same pattern again — ONE spot has moved!</div></div>
+<div class="playbook-step"><div class="playbook-step-num">3</div><div class="playbook-step-text" id="step3"><strong>Tap</strong> the spot that moved within <strong>6 seconds</strong></div></div>
 </div>
 <div class="playbook-card">
 <div class="playbook-card-title">⭐ <span id="progressionTitle">PROGRESSION</span></div>
-<div class="playbook-step"><div class="playbook-step-num">→</div><div class="playbook-step-text" id="prog1">Get <strong>2 perfect rounds</strong> to level up</div></div>
-<div class="playbook-step"><div class="playbook-step-num">→</div><div class="playbook-step-text" id="prog2">Higher levels = <strong>more cells</strong> in the pattern</div></div>
-<div class="playbook-step"><div class="playbook-step-num">→</div><div class="playbook-step-text" id="prog3">You have <strong>4 beats</strong> to find the change</div></div>
+<div class="playbook-step"><div class="playbook-step-num">→</div><div class="playbook-step-text" id="prog1">Every correct call adds <strong>one spot</strong> to the next pattern (you start with 3)</div></div>
+<div class="playbook-step"><div class="playbook-step-num">→</div><div class="playbook-step-text" id="prog2">One wrong tap, or running out of time, <strong>ends the game</strong></div></div>
+<div class="playbook-step"><div class="playbook-step-num">→</div><div class="playbook-step-text" id="prog3">Your score is your <strong>level</strong>: the longest pattern you solved</div></div>
 </div>
 <div class="playbook-card">
-<div class="playbook-card-title">⚡ <span id="speedsTitle">BPM SPEEDS</span></div>
-<div class="playbook-step"><div class="playbook-step-num">🏋️</div><div class="playbook-step-text" id="speed1"><strong>Training (60 BPM)</strong> — Slow pattern, 4 seconds to find</div></div>
-<div class="playbook-step"><div class="playbook-step-num">🎯</div><div class="playbook-step-text" id="speed2"><strong>Tempo (90 BPM)</strong> — Faster pattern, ~2.7 seconds</div></div>
-<div class="playbook-step"><div class="playbook-step-num">⚡</div><div class="playbook-step-text" id="speed3"><strong>Elite (120 BPM)</strong> — 2 seconds to find!</div></div>
+<div class="playbook-card-title">⚡ <span id="speedsTitle">HOW IT WORKS</span></div>
+<div class="playbook-step"><div class="playbook-step-num">🎵</div><div class="playbook-step-text" id="speed1"><strong>100 BPM</strong> — one steady tempo, every round</div></div>
+<div class="playbook-step"><div class="playbook-step-num">⏱</div><div class="playbook-step-text" id="speed2"><strong>6-second clock</strong> to call the spot that moved</div></div>
+<div class="playbook-step"><div class="playbook-step-num">🏀</div><div class="playbook-step-text" id="speed3"><strong>THE FOUR</strong> — a 60-second station: your best attempt counts</div></div>
 <div class="playbook-tip">
 <div class="playbook-tip-title">💡 <span id="tipTitle">TIP</span></div>
-<div class="playbook-tip-text" id="tipText">Watch for the cell that appears in a NEW position during the echo!</div>
+<div class="playbook-tip-text" id="tipText">Watch for the spot that shows up in a NEW place during the echo!</div>
 </div>
 </div>
 </div>
@@ -639,14 +639,14 @@ var translations = {
     demoBadge: 'PREMIUM DEMO', demoSubtitle: 'Mid-Brake Change Detection',
     demoLabelWatch: '👁️ WATCH...', demoLabelOriginal: '👁️ WATCH ORIGINAL', demoLabelEcho: '👂 NOW THE ECHO...',
     demoLabelTap: '🏀 TAP THE CHANGE!', demoLabelCorrect: '✅ CORRECT!', playbookToggle: 'THE PLAYBOOK',
-    objectiveTitle: 'OBJECTIVE', step1: '<strong>Watch</strong> the original pattern flash (gold)',
-    step2: '<strong>Watch</strong> the echo pattern (lime) — ONE cell is different!',
-    step3: '<strong>Tap</strong> the cell that changed before time runs out!', progressionTitle: 'PROGRESSION',
-    prog1: 'Get <strong>2 perfect rounds</strong> to level up', prog2: 'Higher levels = <strong>more cells</strong> in the pattern',
-    prog3: 'You have <strong>4 beats</strong> to find the change', speedsTitle: 'BPM SPEEDS',
-    speed1: '<strong>Training (60 BPM)</strong> — Slow pattern, 4 seconds to find',
-    speed2: '<strong>Tempo (90 BPM)</strong> — Faster pattern, ~2.7 seconds', speed3: '<strong>Elite (120 BPM)</strong> — 2 seconds to find!',
-    tipTitle: 'TIP', tipText: 'Watch for the cell that appears in a NEW position during the echo!',
+    objectiveTitle: 'OBJECTIVE', step1: '<strong>Watch</strong> the original pattern (gold), one spot per beat',
+    step2: '<strong>Watch</strong> the echo (lime): the same pattern again — ONE spot has moved!',
+    step3: '<strong>Tap</strong> the spot that moved within <strong>6 seconds</strong>', progressionTitle: 'PROGRESSION',
+    prog1: 'Every correct call adds <strong>one spot</strong> to the next pattern (you start with 3)', prog2: 'One wrong tap, or running out of time, <strong>ends the game</strong>',
+    prog3: 'Your score is your <strong>level</strong>: the longest pattern you solved', speedsTitle: 'HOW IT WORKS',
+    speed1: '<strong>100 BPM</strong> — one steady tempo, every round',
+    speed2: '<strong>6-second clock</strong> to call the spot that moved', speed3: '<strong>THE FOUR</strong> — a 60-second station: your best attempt counts',
+    tipTitle: 'TIP', tipText: 'Watch for the spot that shows up in a NEW place during the echo!',
     playNow: '▶ START', poweredBy: 'Powered by', trophyTitle: 'COGNITIVO GYM', trophySubtitle: 'THE RECOGNITION Levels',
     selectSpeed: 'SELECT MODE', tierFree: '✓ FREE', selectLevel: 'SELECT LEVEL', cellsLabel: 'Cells in pattern:',
     letsGo: "LET'S GO!", levelLabel: 'Level', roundLabel: 'Round', scoreLabel: 'Points', levelUp: 'LEVEL UP:',
@@ -660,13 +660,13 @@ var translations = {
     demoBadge: 'DEMO PREMIUM', demoSubtitle: 'Detección de Cambio en Medio del Freno',
     demoLabelWatch: '👁️ MIRA...', demoLabelOriginal: '👁️ OBSERVA ORIGINAL', demoLabelEcho: '👂 AHORA EL ECO...',
     demoLabelTap: '🏀 ¡TOCA EL CAMBIO!', demoLabelCorrect: '✅ ¡CORRECTO!', playbookToggle: 'EL MANUAL',
-    objectiveTitle: 'OBJETIVO', step1: '<strong>Observa</strong> el patrón original (dorado)',
-    step2: '<strong>Observa</strong> el patrón eco (verde) — ¡UNA celda es diferente!',
-    step3: '<strong>Toca</strong> la celda que cambió antes de que acabe el tiempo!', progressionTitle: 'PROGRESIÓN',
-    prog1: 'Consigue <strong>2 rondas perfectas</strong> para subir de nivel', prog2: 'Niveles más altos = <strong>más celdas</strong> en el patrón',
-    prog3: 'Tienes <strong>4 pulsos</strong> para encontrar el cambio', speedsTitle: 'VELOCIDADES BPM',
-    speed1: '<strong>Entrenamiento (60 BPM)</strong> — Patrón lento, 4 segundos', speed2: '<strong>Tempo (90 BPM)</strong> — Más rápido, ~2.7 segundos',
-    speed3: '<strong>Elite (120 BPM)</strong> — ¡2 segundos!', tipTitle: 'CONSEJO', tipText: '¡Busca la celda que aparece en una posición NUEVA durante el eco!',
+    objectiveTitle: 'OBJETIVO', step1: '<strong>Observa</strong> el patrón original (dorado), un punto por pulso',
+    step2: '<strong>Observa</strong> el eco (verde): el mismo patrón otra vez — ¡UN punto se movió!',
+    step3: '<strong>Toca</strong> el punto que se movió en <strong>6 segundos</strong>', progressionTitle: 'PROGRESIÓN',
+    prog1: 'Cada acierto añade <strong>un punto</strong> al próximo patrón (empiezas con 3)', prog2: 'Un toque equivocado, o si se acaba el tiempo, <strong>termina el juego</strong>',
+    prog3: 'Tu puntuación es tu <strong>nivel</strong>: el patrón más largo que resolviste', speedsTitle: 'CÓMO FUNCIONA',
+    speed1: '<strong>100 BPM</strong> — un solo ritmo constante, cada ronda', speed2: '<strong>Reloj de 6 segundos</strong> para tocar el punto que se movió',
+    speed3: '<strong>THE FOUR</strong> — estación de 60 segundos: cuenta tu mejor intento', tipTitle: 'CONSEJO', tipText: '¡Busca el punto que aparece en un lugar NUEVO durante el eco!',
     playNow: '▶ EMPEZAR', poweredBy: 'Impulsado por', trophyTitle: 'COGNITIVO GYM', trophySubtitle: 'Niveles de THE RECOGNITION',
     selectSpeed: 'SELECCIONA MODO', tierFree: '✓ GRATIS', selectLevel: 'SELECCIONA NIVEL', cellsLabel: 'Celdas en patrón:',
     letsGo: "¡PA'LANTE!", levelLabel: 'Nivel', roundLabel: 'Ronda', scoreLabel: 'Puntos', levelUp: 'SUBIR:',
