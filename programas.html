@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Hooporia · Para programas</title>
+<link rel="icon" href="brand/hooporia-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* HOOPORIA — For Programs. Black · gold · orange. Spanish first, English toggle. Prices are introductory; IVU added in Puerto Rico. */
+:root{--bk:#07060a;--pn:#14100b;--g:#FFC233;--g2:#FFE27A;--o:#FF7A1A;--ln:rgba(255,194,51,.22);--tx:#f4ead6;--mu:#bfae8c}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.55 Outfit,Arial,sans-serif;color:var(--tx);background:radial-gradient(120% 50% at 50% -5%,#2a1a07 0%,var(--bk) 60%) fixed;overflow-x:clip}
+a{color:var(--g2)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(18px,4vw)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 0 8px}
+header img{width:min(52vw,250px);height:auto}
+.lang{display:flex;gap:4px}.lang button{min-width:44px;min-height:40px;border-radius:10px;border:1px solid var(--ln);background:#0f0c08;color:#cfc4ad;font:800 .8rem Outfit,Arial;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--g);color:#1a0f02}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:1.5px;line-height:1.05}
+h1{font-size:clamp(40px,8vw,64px);color:var(--g2);text-wrap:balance}
+h2{font-size:clamp(32px,5vw,44px);color:var(--g2);margin-bottom:10px}
+h3{font-size:24px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:26px 0 36px}
+.hero p{font-size:17px;color:var(--mu);max-width:46ch;margin:12px 0 18px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:14px;background:linear-gradient(135deg,var(--g2),var(--g) 45%,var(--o));color:#1a0f02;font:400 1.4rem 'Bebas Neue',Impact;letter-spacing:2px;text-decoration:none;box-shadow:0 10px 28px rgba(255,122,26,.3)}
+.four{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.four img{width:100%;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--ln);box-shadow:0 10px 24px #000a}
+.clock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;background:#120a04;border:5px solid var(--o);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(255,122,26,.6)}
+.clock b{font:400 2rem/1 'Bebas Neue',Impact;color:var(--g2)}.clock i{font-style:normal;font-size:.6rem;font-weight:900;letter-spacing:.15em;color:var(--mu)}
+.band{padding:34px 0;border-top:1px solid #1f1810}
+.lead{color:var(--mu);max-width:70ch;margin-bottom:18px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feat{padding:16px;border-radius:16px;background:var(--pn);border:1px solid var(--ln)}
+.feat h3{color:var(--g2);margin-bottom:4px}.feat p{color:var(--mu);font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plan{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:18px;background:linear-gradient(180deg,#1b140b,#100c07);border:1px solid var(--ln)}
+.plan.top{border-color:var(--g);box-shadow:0 0 0 1px var(--g) inset,0 14px 30px rgba(255,122,26,.15)}
+.plan .who{font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.plan .price{font:400 2.6rem/1 'Bebas Neue',Impact;color:#fff;white-space:nowrap}.plan .price small{font:700 .85rem Outfit,Arial;color:var(--mu);letter-spacing:0;margin-left:4px}
+.plan ul{list-style:none;display:grid;gap:6px;font-size:15px;color:var(--tx)}
+.plan li{padding-left:22px;position:relative}.plan li::before{content:'🏀';position:absolute;left:0;font-size:12px;top:3px}
+.note{font-size:13px;color:var(--mu);margin-top:14px}
+.event{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.steps{counter-reset:s;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px;border-radius:14px;background:var(--pn);border:1px solid var(--ln)}
+.step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--g);color:#1a0f02;font:400 1.6rem 'Bebas Neue',Impact}
+.step b{display:block;color:var(--g2)}.step span{color:var(--mu);font-size:15px}
+.sp{padding:16px;border-radius:16px;background:var(--pn);border:1px solid var(--ln)}
+.sp h3{color:var(--g2)}.sp p{color:var(--mu);font-size:15px;margin-top:6px}
+details{border-radius:14px;background:var(--pn);border:1px solid var(--ln);padding:12px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:800;color:var(--tx);min-height:28px}
+details p{color:var(--mu);margin-top:8px;font-size:15px}
+footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom));text-align:center;color:#7c6f55;font-size:13px}
+.contact{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:12px}
+@media (max-width:820px){.hero,.event{grid-template-columns:minmax(0,1fr)}.feats,.plans{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="index.html"><img src="brand/hooporia-logo.svg" alt="Hooporia — Cada punto cuenta · Every point counts"></a>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1 data-t="h1"></h1>
+      <p data-t="heroP"></p>
+      <a class="cta" href="#planes" data-t="heroCta"></a>
+    </div>
+    <div class="four" aria-hidden="true">
+      <img src="brand/covers/recall.svg" alt=""><img src="brand/covers/recognition.svg" alt="">
+      <img src="brand/covers/replay.svg" alt=""><img src="brand/covers/fortress.svg" alt="">
+      <div class="clock"><b>4:00</b><i>THE FOUR</i></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2 data-t="whatH"></h2>
+    <div class="feats" id="feats"></div>
+  </section>
+
+  <section class="band" id="planes">
+    <h2 data-t="plansH"></h2>
+    <p class="lead" data-t="plansLead"></p>
+    <div class="plans" id="plans"></div>
+    <p class="note" data-t="tax"></p>
+  </section>
+
+  <section class="band" id="the-four">
+    <h2 data-t="eventH"></h2>
+    <p class="lead" data-t="eventLead"></p>
+    <div class="event">
+      <div class="steps" id="steps"></div>
+      <div class="sp"><h3 data-t="spH"></h3><p data-t="spP1"></p><p data-t="spP2"></p><p data-t="spP3"></p></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2 data-t="faqH"></h2>
+    <div id="faq"></div>
+  </section>
+
+  <footer>
+    <div data-t="contactLine"></div>
+    <div class="contact"><a class="cta" href="index.html" data-t="playCta"></a></div>
+    <p style="margin-top:18px">© Gostar Digital LLC · Hooporia</p>
+  </footer>
+</div>
+<script>
+{
+const T={
+es:{h1:'Juegos de baloncesto para tu programa',heroP:'Seis juegos, rangos de Novato a MVP, récords personales y logros. THE FOUR: cuatro juegos, un minuto cada uno, cuatro minutos de competencia. Coach View para tus entrenadores.',heroCta:'VER PLANES',
+ whatH:'Lo que recibe tu programa',plansH:'Planes de introducción',plansLead:'Precios de introducción. Cada licencia funciona con códigos de acceso; cada código tiene un número máximo de dispositivos.',
+ tax:'Precios en dólares (USD). En Puerto Rico se añade el IVU (11.5%) salvo certificado de exención válido. Los contratos y códigos vigentes se respetan hasta su fecha de vencimiento.',
+ eventH:'THE FOUR — la competencia insignia',eventLead:'Cuatro juegos. Un minuto cada uno. Cuatro minutos de competencia. Un formato para clubes, academias, escuelas y programas municipales — sin apuestas ni dinero en juego.',
+ spH:'Patrocinio corporativo',spP1:'Desde $1,000 por temporada: "THE FOUR presentado por" en el evento, los materiales para entrenadores y familias, y la premiación.',spP2:'Los patrocinadores pueden cubrir licencias para los jugadores de un municipio o club.',spP3:'Nunca hay anuncios dentro de los juegos de los niños.',
+ faqH:'Preguntas frecuentes',contactLine:'¿Listo para empezar? Pide una demostración para tu programa.',playCta:'JUGAR AHORA',
+ who:{player:'Jugador',team:'Equipo',club:'Club / Academia',school:'Escuela',city:'Municipio',sponsor:'Patrocinador'},
+ per:{month:'/mes',year:'/año',season:'/temporada de 4 meses',from:'desde'}},
+en:{h1:'Basketball video games for your program',heroP:'Six games, ranks from Rookie to MVP, personal records and achievements. THE FOUR: four games, one minute each, four minutes of competition. Coach View for your coaches.',heroCta:'SEE PLANS',
+ whatH:'What your program gets',plansH:'Introductory plans',plansLead:'Introductory prices. Every licence runs on access codes; each code has a maximum number of devices.',
+ tax:'Prices in US dollars. In Puerto Rico, IVU (11.5%) is added unless a valid exemption certificate is provided. Existing contracts and codes are honoured until they expire.',
+ eventH:'THE FOUR — our signature competition',eventLead:'Four games. One minute each. Four minutes of competition. A format for clubs, academies, schools and municipal programs — no betting, no money at stake.',
+ spH:'Corporate sponsorship',spP1:'From $1,000 per season: "THE FOUR presented by" at the event, on coach and family materials, and at the awards.',spP2:'Sponsors can cover licences for a municipality’s or club’s players.',spP3:'Never any advertising inside the kids’ games.',
+ faqH:'Questions',contactLine:'Ready to start? Ask for a demo for your program.',playCta:'PLAY NOW',
+ who:{player:'Player',team:'Team',club:'Club / Academy',school:'School',city:'Municipal',sponsor:'Sponsor'},
+ per:{month:'/month',year:'/year',season:'/4-month season',from:'from'}}};
+const FEATS={es:[['6 juegos','Recall, Recognition, Replay, Fortress, Reset y THE FOUR.'],['Rangos y logros','Novato, Titular, Pro, All-Star y MVP. Ocho logros para desbloquear.'],['Coach View','Los entrenadores ven el progreso por juego y por grupo de edad.'],['Récords personales','Cada jugador ve su mejor marca en cada juego.'],['Seguro para niños','Apodos permitidos. Sin tablas públicas de niños, sin anuncios, sin chat.'],['Español e inglés','Todo el juego en los dos idiomas, en teléfono, tableta o computadora.']],
+ en:[['6 games','Recall, Recognition, Replay, Fortress, Reset and THE FOUR.'],['Ranks and achievements','Rookie, Starter, Pro, All-Star and MVP. Eight achievements to unlock.'],['Coach View','Coaches see progress by game and by age group.'],['Personal records','Every player sees their best in every game.'],['Kid-safe','Nicknames allowed. No public kids’ leaderboards, no ads, no chat.'],['Spanish and English','The whole game in both languages, on phone, tablet or computer.']]};
+const PLANS=[
+ {k:'player',p:'$4.99',per:'month',alt:{es:'o $39/año',en:'or $39/year'},li:{es:['1 jugador, todos los juegos','Hasta 2 dispositivos','Récords personales y logros','Soporte por correo: respuesta en 2 días laborables'],en:['1 player, every game','Up to 2 devices','Personal records and achievements','Email support: reply within 2 business days']}},
+ {k:'team',p:'$149',per:'season',li:{es:['1 equipo, hasta 15 jugadores','Hasta 15 dispositivos de jugadores','1 código Coach View (1 dispositivo)','Soporte: respuesta en 2 días laborables'],en:['1 team, up to 15 players','Up to 15 player devices','1 Coach View code (1 device)','Support: reply within 2 business days']}},
+ {k:'club',p:'$499',per:'year',top:1,li:{es:['Equipos y categorías ilimitados, hasta 150 jugadores','Hasta 150 dispositivos de jugadores','Hasta 10 códigos Coach View','1 evento THE FOUR por temporada','Soporte: respuesta en 1 día laborable'],en:['Unlimited teams and categories, up to 150 players','Up to 150 player devices','Up to 10 Coach View codes','1 THE FOUR event per season','Support: reply within 1 business day']}},
+ {k:'school',p:'$599',per:'year',li:{es:['1 plantel, hasta 400 estudiantes','Dispositivos de estudiantes + hasta 10 pantallas de salón','Hasta 10 códigos Coach View para el personal','1 evento THE FOUR por semestre','Soporte: respuesta en 1 día laborable'],en:['1 campus, up to 400 students','Student devices + up to 10 classroom screens','Up to 10 Coach View codes for staff','1 THE FOUR event per semester','Support: reply within 1 business day']}},
+ {k:'city',p:'$1,500',per:'year',li:{es:['Todas las sedes del programa municipal, hasta 600 jugadores','Hasta 600 dispositivos de jugadores','Hasta 25 códigos Coach View','Evento de apertura THE FOUR y final municipal','Soporte: respuesta en 1 día laborable + llamada mensual'],en:['Every site of the municipal program, up to 600 players','Up to 600 player devices','Up to 25 Coach View codes','THE FOUR opening event and municipal final','Support: reply within 1 business day + monthly call']}},
+ {k:'sponsor',p:'$1,000',per:'season',from:1,li:{es:['"THE FOUR presentado por" en el evento','Créditos en materiales de entrenadores y familias','Premiación con el patrocinador','Opcional: cubrir licencias de un club o municipio'],en:['"THE FOUR presented by" at the event','Credits on coach and family materials','Awards with the sponsor','Optional: cover licences for a club or municipality']}}];
+const STEPS={es:[['Inscripción','El programa inscribe a sus jugadores por categoría (por ejemplo Mini, Infantil, Juvenil). Apodos permitidos.'],['Semana de clasificación','Cada jugador juega THE FOUR en su teléfono, tableta o computadora. Cuenta su mejor intento.'],['Final en vivo','Los mejores 8 por categoría juegan THE FOUR en pantalla grande en la cancha, con público.'],['Premiación','Medallas y rango MVP del evento. Premios donados por el patrocinador — nunca dinero en juego.']],
+ en:[['Sign-up','The program signs up its players by category (for example Mini, Infantil, Juvenil). Nicknames allowed.'],['Qualifying week','Each player plays THE FOUR on a phone, tablet or computer. Their best run counts.'],['Live final','The top 8 per category play THE FOUR on a big screen at the court, with a crowd.'],['Awards','Medals and the event MVP rank. Prizes donated by the sponsor — never money at stake.']]};
+const FAQ={es:[['¿Qué es un "dispositivo"?','Cada teléfono, tableta o computadora donde se entra con el código. Si se cambia de equipo, el administrador libera el dispositivo.'],['¿Hay contratos a largo plazo?','No. Las licencias anuales y de temporada no se renuevan solas.'],['¿Los niños compiten en público?','No en la app: no hay tablas públicas de niños. Los entrenadores ven el progreso en Coach View. En el evento en vivo, el programa decide.'],['¿Hay apuestas o dinero en juego?','Nunca. Los premios son donados y no hay inscripción con premio en efectivo.'],['¿Y el IVU?','En Puerto Rico el IVU de 11.5% se añade a la factura, salvo certificado de exención válido (por ejemplo, entidades exentas).']],
+ en:[['What is a "device"?','Each phone, tablet or computer that signs in with the code. If equipment changes, the administrator releases the device.'],['Any long-term contracts?','No. Annual and season licences do not renew automatically.'],['Do kids compete in public?','Not in the app: no public kids’ leaderboards. Coaches see progress in Coach View. At the live event, the program decides.'],['Any betting or money at stake?','Never. Prizes are donated and there are no cash-prize entries.'],['What about IVU?','In Puerto Rico, 11.5% IVU is added to the invoice unless a valid exemption certificate is provided (for example, exempt entities).']]};
+let L='es';try{if(localStorage.getItem('rp-lang')==='en')L='en'}catch(e){}
+const $=id=>document.getElementById(id);
+function render(){
+  const t=T[L];document.documentElement.lang=L;document.title='Hooporia · '+(L==='es'?'Para programas':'For programs');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
+  $('feats').innerHTML=FEATS[L].map(f=>'<div class="feat"><h3>'+f[0]+'</h3><p>'+f[1]+'</p></div>').join('');
+  $('plans').innerHTML=PLANS.map(p=>'<div class="plan'+(p.top?' top':'')+'"><span class="who">'+t.who[p.k]+'</span><span class="price">'+(p.from?'<small style="margin:0 6px 0 0">'+t.per.from+'</small>':'')+p.p+'<small>'+t.per[p.per]+'</small></span>'+(p.alt?'<span style="color:var(--mu);font-size:14px">'+p.alt[L]+'</span>':'')+'<ul>'+p.li[L].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
+  $('steps').innerHTML=STEPS[L].map(s=>'<div class="step"><div><b>'+s[0]+'</b><span>'+s[1]+'</span></div></div>').join('');
+  $('faq').innerHTML=FAQ[L].map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
+}
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('rp-lang',L)}catch(e){}render()}));
+render();
+}
+</script>
+</body>
+</html>
