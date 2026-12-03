@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf')}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#07060a;font-family:Arial,Helvetica,sans-serif;color:#f4ead6}
+.c{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px;background:radial-gradient(120% 60% at 50% 0%,#2e1c07 0%,#07060a 62%)}
+.c.on{display:flex}
+.court{position:absolute;inset:auto 0 0 0;height:560px;background:linear-gradient(180deg,#3A2410,#140B04);opacity:.55}
+.court:after{content:'';position:absolute;left:50%;top:-150px;width:620px;height:620px;transform:translateX(-50%);border:6px solid rgba(255,194,51,.28);border-radius:50%}
+h1{font-family:Anton,Impact;font-weight:400;font-size:150px;line-height:1;color:#FFE27A;letter-spacing:2px;text-shadow:0 8px 40px rgba(255,122,26,.45)}
+h2{font-family:Anton,Impact;font-weight:400;font-size:96px;line-height:1.02;color:#FFE27A;letter-spacing:1px}
+.k{font-family:Anton,Impact;font-size:40px;letter-spacing:8px;color:#FF7A1A;margin-bottom:26px}
+.p{font-size:50px;line-height:1.3;color:#f4ead6;margin-top:34px;font-weight:700}
+.e{font-size:36px;line-height:1.3;color:#bfae8c;margin-top:12px}
+.logo{width:880px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:60px;width:860px;position:relative}
+.grid img{width:100%;border-radius:26px;border:3px solid rgba(255,194,51,.4)}
+.clock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:220px;height:220px;border-radius:50%;background:#120a04;border:12px solid #FF7A1A;display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:84px;color:#FFE27A;box-shadow:0 0 70px rgba(255,122,26,.7)}
+.ranks{display:flex;flex-direction:column;gap:18px;margin-top:50px;width:760px}
+.rank{display:flex;justify-content:space-between;align-items:center;padding:24px 36px;border-radius:24px;background:#16100a;border:3px solid rgba(255,194,51,.3);font-family:Anton;font-size:58px;color:#FFE27A}
+.rank i{font-style:normal;font-family:Arial;font-size:32px;color:#bfae8c;font-weight:700}
+.rank.mvp{background:linear-gradient(135deg,#FFE27A,#FFC233 50%,#FF7A1A);color:#1a0f02}.rank.mvp i{color:#3a2105}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;width:900px}
+.badges div{padding:22px 6px;border-radius:22px;background:#1b140b;border:3px solid #FFC233;font-size:64px}
+.badges span{display:block;font-size:24px;font-weight:800;color:#e7d7b4;margin-top:8px}
+.plans{display:grid;gap:18px;margin-top:46px;width:880px}
+.plan{display:flex;justify-content:space-between;align-items:center;padding:26px 36px;border-radius:24px;background:#16100a;border:3px solid rgba(255,194,51,.3)}
+.plan b{font-size:42px;color:#f4ead6}.plan span{font-family:Anton;font-size:60px;color:#FFE27A}.plan small{font-size:26px;color:#bfae8c;margin-left:6px;font-family:Arial}
+.plan.top{border-color:#FFC233;background:#241a0b}
+.steps{display:grid;gap:20px;margin-top:46px;width:880px;text-align:left}
+.step{display:flex;gap:28px;align-items:center;padding:24px 30px;border-radius:24px;background:#16100a;border:3px solid rgba(255,194,51,.3)}
+.step i{flex:none;width:90px;height:90px;border-radius:20px;background:#FFC233;color:#1a0f02;font:400 64px/90px Anton;text-align:center;font-style:normal}
+.step b{display:block;font-size:44px;color:#FFE27A}.step span{font-size:32px;color:#bfae8c}
+.chips{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:46px;max-width:900px}
+.chips span{padding:18px 30px;border-radius:999px;border:3px solid #FFC233;font-size:38px;font-weight:800;color:#FFE27A;background:#16100a}
+.cta{margin-top:56px;padding:34px 80px;border-radius:30px;background:linear-gradient(135deg,#FFE27A,#FFC233 45%,#FF7A1A);color:#1a0f02;font-family:Anton;font-size:88px;letter-spacing:4px}
+.url{font-family:Anton;font-size:76px;color:#fff;margin-top:40px;letter-spacing:2px}
+</style></head><body>
+<section class="c" id="intro"><div class="court"></div><img class="logo" src="brand/hooporia-logo.svg"><div class="p">Juegos de baloncesto</div><div class="e">Basketball video games</div></section>
+<section class="c" id="games"><div class="k">6 JUEGOS · 6 GAMES</div><h2>Ve. Recuerda.<br>Juega.</h2><div class="e">See it. Remember it. Play it.</div></section>
+<section class="c" id="four"><div class="k">LA COMPETENCIA INSIGNIA · SIGNATURE COMPETITION</div><h1>THE FOUR</h1><div class="grid"><img src="brand/covers/recall.svg"><img src="brand/covers/recognition.svg"><img src="brand/covers/replay.svg"><img src="brand/covers/fortress.svg"><div class="clock">4:00</div></div><div class="p">4 juegos · 1 minuto cada uno</div><div class="e">4 games · 1 minute each · 4 minutes of competition</div></section>
+<section class="c" id="ranks"><div class="k">TU CARRERA · YOUR CAREER</div><h2>De Novato a MVP</h2><div class="ranks"><div class="rank">ROOKIE <i>Novato</i></div><div class="rank">STARTER <i>Titular</i></div><div class="rank">PRO <i>Pro</i></div><div class="rank">ALL-STAR <i>All-Star</i></div><div class="rank mvp">MVP <i>MVP</i></div></div><div class="badges"><div>🏀<span>Primer canasto</span></div><div>🔥<span>Mano caliente</span></div><div>👀<span>Visión de cancha</span></div><div>⏱️<span>Clutch</span></div></div></section>
+<section class="c" id="safe"><div class="k">PARA PROGRAMAS · FOR PROGRAMS</div><h2>Hecho para niños<br>y entrenadores</h2><div class="chips"><span>Apodos · Nicknames</span><span>Sin anuncios · No ads</span><span>Sin chat · No chat</span><span>Coach View</span><span>Español · English</span></div><div class="e" style="margin-top:40px">Récords personales · Personal records</div></section>
+<section class="c" id="plans"><div class="k">PLANES · PLANS</div><h2>Para cada programa</h2><div class="plans"><div class="plan"><b>Jugador · Player</b><span>$4.99<small>/mes</small></span></div><div class="plan"><b>Equipo · Team</b><span>$149<small>/temporada</small></span></div><div class="plan top"><b>Club / Academia</b><span>$499<small>/año</small></span></div><div class="plan"><b>Escuela · School</b><span>$599<small>/año</small></span></div><div class="plan"><b>Municipio</b><span>$1,500<small>/año</small></span></div></div><div class="e" style="margin-top:30px">Precios de introducción · IVU aplica en PR</div></section>
+<section class="c" id="event"><div class="k">EVENTO · EVENT</div><h2>THE FOUR CUP</h2><div class="steps"><div class="step"><i>1</i><div><b>Inscripción</b><span>Por categoría · By category</span></div></div><div class="step"><i>2</i><div><b>Clasificación</b><span>Una semana · Qualifying week</span></div></div><div class="step"><i>3</i><div><b>Final en vivo</b><span>Pantalla grande · Big screen</span></div></div><div class="step"><i>4</i><div><b>Premiación</b><span>Sin apuestas · No betting</span></div></div></div></section>
+<section class="c" id="outro"><div class="court"></div><img class="logo" src="brand/hooporia-logo.svg"><div class="cta">JUEGA YA</div><div class="url">hooporia.com</div><div class="e">© Gostar Digital LLC</div></section>
+</body></html>
