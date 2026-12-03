@@ -1,0 +1,122 @@
+/* THE FORTRESS — ARENA EDITION · presentation layer (Gostar Cinematic Standard v1)
+   Everything here is scoped to body.afx-arena. Without that class (Classic View)
+   not one rule applies, and the game looks exactly as it always has.
+   Nothing here changes a tap target's size or position. */
+@font-face{font-family:'AFX Anton';src:url(anton.woff2) format('woff2');font-display:swap}
+
+/* ── the arena behind everything ── */
+#afxBg,#afxFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+body.afx-arena #afxBg{display:block;z-index:0}
+body.afx-arena #afxFx{display:block;z-index:2600}
+html.afx-arena-html,body.afx-arena{background:#050403!important}
+body.afx-arena .container{position:relative;z-index:1}
+body.afx-arena .play-header{background:linear-gradient(180deg,rgba(5,4,3,.92),rgba(5,4,3,.72))!important;border-bottom:1px solid rgba(255,194,51,.35)!important}
+body.afx-arena .play-mode-name{font-family:'AFX Anton',Impact,sans-serif!important;letter-spacing:2px}
+
+/* ── the setup screen: the title as the film ends it ── */
+body.afx-arena .fx-title{font-family:'AFX Anton',Impact,sans-serif!important;font-size:2.6rem!important;letter-spacing:2px!important;color:transparent!important;
+  -webkit-text-stroke:1.6px #FFC233;text-shadow:0 0 22px rgba(255,160,40,.45)}
+.afx-edition{display:none}
+body.afx-arena .afx-edition{display:block;font-weight:800;letter-spacing:.42em;color:#FF7A1A;font-size:.62rem;margin:2px 0 4px;text-align:center}
+.afx-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px;max-width:380px}
+.afx-chip{min-height:40px;padding:0 14px;border-radius:22px;border:1.5px solid rgba(255,255,255,.28);background:rgba(0,0,0,.45);color:#f3ead8;
+  font:800 .66rem/1 -apple-system,BlinkMacSystemFont,'Outfit',sans-serif;letter-spacing:.1em;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.afx-chip.on{border-color:#FFC233;color:#FFC233}
+body.afx-arena .setup-screen .play-now-btn{background:linear-gradient(180deg,#FFE27A,#FFC233 60%,#FF7A1A)!important;color:#140b02!important;
+  font-family:'AFX Anton',Impact,sans-serif!important;box-shadow:0 0 40px rgba(255,170,40,.45)!important}
+#afxHeaderSound{display:none}
+body.afx-arena #afxHeaderSound{display:flex;position:absolute;right:86px;top:calc(env(safe-area-inset-top) + 6px);width:38px;height:38px;border-radius:19px;
+  border:1.5px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);align-items:center;justify-content:center;font-size:16px;z-index:5;cursor:pointer}
+
+/* ── the court: same court, same targets, lit like an arena floor ── */
+body.afx-arena .court5x5{box-shadow:0 0 0 2px rgba(255,194,51,.55),0 0 46px rgba(255,170,40,.28),0 26px 60px rgba(0,0,0,.65),inset 0 0 30px rgba(0,0,0,.35)!important;
+  border-color:rgba(255,194,51,.55)!important}
+body.afx-arena .tap-conga::before{background:url(ball.webp) center/contain no-repeat!important;transition:transform .12s,filter .09s}
+body.afx-arena .tap-conga{opacity:1!important;filter:brightness(.66) saturate(.9)!important}
+body.afx-arena .tap-conga::after{content:'';position:absolute;inset:-75%;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .09s;mix-blend-mode:screen;
+  background:radial-gradient(closest-side,rgba(255,232,150,.95),rgba(255,150,40,.45) 42%,rgba(255,120,20,0) 72%)}
+body.afx-arena .tap-conga.lit{filter:brightness(1.38) saturate(1.12)!important}
+body.afx-arena .tap-conga.lit::before{transform:scale(1.1) rotate(28deg)}
+body.afx-arena .tap-conga.lit::after{opacity:1}
+body.afx-arena .tap-conga.tapped,body.afx-arena .tap-conga.hit-correct{filter:brightness(1.15)!important}
+body.afx-arena .tap-conga.latiendo{filter:brightness(1.1)!important}
+body.afx-arena.afx-still .tap-conga.lit::before{transform:none}
+/* the turn clock's beat: a gold pulse round the edges instead of over the court */
+body.afx-arena #fsStrobe{background:radial-gradient(75% 60% at 50% 55%,rgba(255,194,51,0) 45%,rgba(255,194,51,.9) 100%)!important}
+body.afx-arena .timer-bar{background:linear-gradient(90deg,#FF7A1A,#FFC233)!important}
+body.afx-arena .timer-bar.danger{background:#ff3b30!important}
+body.afx-arena .rep-dot{border-color:rgba(255,194,51,.5)!important;background:transparent!important}
+body.afx-arena .rep-dot.played{background:rgba(255,194,51,.35)!important}
+body.afx-arena .rep-dot.correct{background:#FFC233!important;border-color:#FFC233!important}
+body.afx-arena .rep-dot.wrong{background:#ff3b30!important;border-color:#ff3b30!important}
+body.afx-arena .info-box{background:rgba(0,0,0,.55)!important;border-color:rgba(255,194,51,.4)!important}
+body.afx-arena .info-value{font-family:'AFX Anton',Impact,sans-serif!important;color:#FFC233!important}
+body.afx-arena .info-value.afx-pop{animation:afxPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes afxPop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+/* the arena's own confetti replaces the page confetti while the Arena is on */
+body.afx-arena #confettiContainer{display:none!important}
+
+/* ── the jumbotron (sits in the space above the court) ── */
+#afxJumbo{display:none}
+body.afx-arena.afx-playing #afxJumbo{display:block;position:fixed;left:50%;transform:translateX(-50%);z-index:900;width:min(92vw,520px);border-radius:14px;overflow:hidden;
+  background:linear-gradient(#141018,#07060a);border:2px solid rgba(255,194,51,.6);box-shadow:0 0 30px rgba(255,170,40,.28),inset 0 0 26px rgba(0,0,0,.8);pointer-events:none}
+#afxJumbo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px);z-index:5}
+.afx-jl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .16s}
+#afxJBig{font-family:'AFX Anton',Impact,sans-serif;font-size:clamp(22px,8.6vw,44px);letter-spacing:.05em;line-height:1;
+  background:linear-gradient(180deg,#FFE27A,#FFC233 55%,#FF7A1A);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;padding:0 8px}
+#afxJSmall{font:800 11px/1 -apple-system,BlinkMacSystemFont,'Outfit',sans-serif;letter-spacing:.22em;color:#b8a98f;margin-top:6px}
+#afxJumbo.compact #afxJSmall{display:none}
+#afxJVid{opacity:0;z-index:2;background:#000}
+#afxJVid.on{opacity:1}
+#afxJVid video,#afxJVid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#afxJCap{position:relative;z-index:3;font-family:'AFX Anton',Impact,sans-serif;font-size:clamp(20px,8vw,40px);color:#fff;letter-spacing:.05em;
+  text-shadow:0 0 18px rgba(255,150,30,.95),0 2px 0 rgba(0,0,0,.6);margin-top:auto;margin-bottom:5%}
+
+/* ── milestones: the word breaks out over the jumbotron, never over the court ── */
+#afxMile{display:none}
+body.afx-arena #afxMile{display:flex;position:fixed;left:0;right:0;z-index:2700;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0}
+body.afx-arena #afxMile.show{animation:afxMile 1.12s ease-out forwards}
+body.afx-arena.afx-still #afxMile.show{animation:none;opacity:1}
+@keyframes afxMile{0%{opacity:0;transform:scale(1.5)}14%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.92) translateY(-12px)}}
+#afxMileWord{font-family:'AFX Anton',Impact,sans-serif;font-size:clamp(44px,17vw,96px);letter-spacing:.05em;line-height:1;
+  background:linear-gradient(180deg,#fff5cc,#FFC233 50%,#FF7A1A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,140,20,.9))}
+#afxMileSub{font:800 12px/1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.3em;color:#fff;margin-top:6px;text-shadow:0 0 10px #000}
+
+/* ── countdown ── */
+body.afx-arena .countdown-overlay{background:rgba(0,0,0,.45)!important}
+body.afx-arena .countdown-number{font-family:'AFX Anton',Impact,sans-serif!important;font-size:min(40vw,200px)!important;color:transparent!important;
+  -webkit-text-stroke:4px #FFC233;text-shadow:0 0 50px rgba(255,160,40,.7)!important}
+
+/* ── the final presentation (same card, same buttons, cinematic finish) ── */
+.afx-final{display:none}
+body.afx-arena .challenge-complete{background:radial-gradient(60% 45% at 50% 40%,rgba(30,20,8,.75),rgba(0,0,0,.94))!important}
+body.afx-arena .afx-final{display:block;text-align:center}
+.afx-final-label{font:800 12px/1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.3em;color:#b8a98f}
+.afx-final-num{font-family:'AFX Anton',Impact,sans-serif;font-size:min(42vw,200px);line-height:1;
+  background:linear-gradient(180deg,#FFE27A,#FFC233 55%,#FF7A1A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px rgba(255,140,20,.6))}
+.afx-ribbon{display:none;margin:4px auto 0;width:max-content;font-family:'AFX Anton',Impact,sans-serif;font-size:18px;letter-spacing:.1em;padding:4px 18px;border-radius:16px;
+  background:linear-gradient(90deg,#FF7A1A,#FFC233);color:#140b02}
+.afx-ribbon.show{display:block}
+body.afx-arena .challenge-result{font-family:'AFX Anton',Impact,sans-serif!important;color:transparent!important;-webkit-text-stroke:1.5px #FFC233;text-shadow:0 0 24px rgba(255,160,40,.45)!important}
+body.afx-arena .challenge-retry-btn{background:linear-gradient(180deg,#FFE27A,#FFC233 60%,#FF7A1A)!important;color:#140b02!important;font-family:'AFX Anton',Impact,sans-serif!important}
+.afx-diag{display:none}
+body.afx-diag-on .afx-diag{display:block;margin:10px auto 0;width:min(86vw,360px);border:1.5px solid rgba(255,194,51,.5);border-radius:14px;padding:6px 14px;background:rgba(0,0,0,.6);text-align:left}
+.afx-diag div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);font:700 12px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;color:#ddd}
+.afx-diag div:last-child{border:0}
+.afx-diag b{color:#FFC233;white-space:nowrap}
+
+/* ── THE FOUR station end card ── */
+body.afx-arena #warmNext{background:radial-gradient(60% 45% at 50% 40%,rgba(30,20,8,.85),#050403)!important}
+body.afx-arena .wn-score{font-family:'AFX Anton',Impact,sans-serif!important;font-size:min(36vw,170px)!important;line-height:1;
+  background:linear-gradient(180deg,#FFE27A,#FFC233 55%,#FF7A1A);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+body.afx-arena .wn-done{color:#FFC233!important}
+body.afx-arena .wn-go{background:linear-gradient(180deg,#FFE27A,#FFC233 60%,#FF7A1A)!important;color:#140b02!important}
+
+/* ── the opening film ── */
+#afxIntro{position:fixed;inset:0;z-index:5000;background:#000;display:none}
+#afxIntro.show{display:block}
+#afxIntro video{width:100%;height:100%;object-fit:cover}
+#afxIntro button{position:absolute;top:calc(env(safe-area-inset-top) + 12px);min-height:44px;padding:0 18px;border-radius:24px;border:2px solid rgba(255,255,255,.4);
+  background:rgba(0,0,0,.5);color:#fff;font:800 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.12em;cursor:pointer}
+#afxSkip{right:14px}
+#afxUnmute{left:14px}
