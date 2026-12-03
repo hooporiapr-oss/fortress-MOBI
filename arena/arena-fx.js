@@ -26,7 +26,13 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
   var KEY = { view: 'hooporia-arena-view', sound: 'hooporia-arena-sound', diag: 'hooporia-arena-diag', seen: 'hooporia-arena-intro-seen' };
-  var arenaOn = LS.get(KEY.view, 'arena') !== 'classic';
+  /* HOOPORIA CINEMATIC is the default on compatible devices; HOOPORIA CLASSIC
+     on phones that ask to save data or are very low on memory. A choice
+     the player made is always kept. */
+  /* (Core count is not used: iPhone Safari always reports 2, whatever the phone.) */
+  var compatible = !((navigator.connection && navigator.connection.saveData) ||
+    (navigator.deviceMemory && navigator.deviceMemory <= 1));
+  var arenaOn = LS.get(KEY.view, compatible ? 'arena' : 'classic') !== 'classic';
   var soundOn = LS.get(KEY.sound, '0') === '1';            // arena sound OFF by default
   var diagOn = LS.get(KEY.diag, '0') === '1';
   var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -39,12 +45,12 @@
   var W = {
     en: { watch: 'WATCH', round: 'ROUND {n}', turn: 'YOUR TURN', taps: '{n} TAPS', tap1: '1 TAP', clear: 'ROUND {n} CLEAR', close: 'SO CLOSE!', time: 'OUT OF TIME!',
       center: 'TAP THE CENTER', centerS: 'TO START', fire: 'ON FIRE', clutch: 'CLUTCH', dom: 'DOMINATION', chain: 'CHAIN {n}', fin: 'FINAL LEVEL', record: 'NEW PERSONAL RECORD',
-      arena: '🎬 ARENA', classic: 'CLASSIC VIEW', sndOn: '🔊 ARENA SOUND', sndOff: '🔇 ARENA SOUND', diag: '⏱ TIMING CHECK', intro: '▶ INTRO', skip: 'SKIP ›', unmute: '🔊',
+      arena: '🎬 CINEMATIC', classic: 'CLASSIC', sndOn: '🔊 SOUND', sndOff: '🔇 SOUND', diag: '⏱ TIMING CHECK', intro: '▶ INTRO', skip: 'SKIP ›', unmute: '🔊',
       edition: 'ARENA EDITION', dVer: 'Timing', ok: 'EXACT', chk: 'CHECK', dLit: 'Ball lit (250 ms)', dStep: 'Ball to ball (375 ms)', dClear: 'Clear → next (1.2 s)',
       dTurn: 'Turn clock (5.00 s)', dClock: 'THE FOUR clock (60.00 s)', dFps: 'Smoothness', dJank: 'Longest frame', dView: 'View', four: 'THE FOUR' },
     es: { watch: 'MIRA', round: 'RONDA {n}', turn: 'TU TURNO', taps: '{n} TOQUES', tap1: '1 TOQUE', clear: 'RONDA {n} LISTA', close: '¡CASI!', time: '¡SE ACABÓ EL TIEMPO!',
       center: 'TOCA EL CENTRO', centerS: 'PARA EMPEZAR', fire: 'EN FUEGO', clutch: 'CLUTCH', dom: 'DOMINIO', chain: 'CADENA {n}', fin: 'NIVEL FINAL', record: 'NUEVO RÉCORD PERSONAL',
-      arena: '🎬 ARENA', classic: 'VISTA CLÁSICA', sndOn: '🔊 SONIDO ARENA', sndOff: '🔇 SONIDO ARENA', diag: '⏱ PRUEBA DE TIEMPO', intro: '▶ INTRO', skip: 'SALTAR ›', unmute: '🔊',
+      arena: '🎬 CINEMATIC', classic: 'CLASSIC', sndOn: '🔊 SONIDO', sndOff: '🔇 SONIDO', diag: '⏱ PRUEBA DE TIEMPO', intro: '▶ INTRO', skip: 'SALTAR ›', unmute: '🔊',
       edition: 'EDICIÓN ARENA', dVer: 'Tiempo', ok: 'EXACTO', chk: 'REVISAR', dLit: 'Balón encendido (250 ms)', dStep: 'Balón a balón (375 ms)', dClear: 'Lista → siguiente (1.2 s)',
       dTurn: 'Reloj de turno (5.00 s)', dClock: 'Reloj THE FOUR (60.00 s)', dFps: 'Fluidez', dJank: 'Cuadro más largo', dView: 'Vista', four: 'THE FOUR' }
   };
@@ -211,7 +217,7 @@
       if (turns.length) add('dTurn', med(turns), 5000, 40, 's');
       if (warm && go !== null && end !== null) add('dClock', end - go, 60000, 80, 's');
       var secs = (performance.now() - this.since) / 1000;
-      out.push([T('dFps'), Math.round(this.frames / Math.max(1, secs)) + ' fps'], [T('dJank'), Math.round(this.worst) + ' ms'], [T('dView'), arenaOn ? 'ARENA' : 'CLASSIC']);
+      out.push([T('dFps'), Math.round(this.frames / Math.max(1, secs)) + ' fps'], [T('dJank'), Math.round(this.worst) + ' ms'], [T('dView'), arenaOn ? 'CINEMATIC' : 'CLASSIC']);
       out.unshift([T('dVer'), good ? T('ok') : T('chk')]);
       return out;
     },
