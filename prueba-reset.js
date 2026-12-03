@@ -23,11 +23,11 @@ const sitio=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURICompo
   si(await p.locator('#s-code,#codeIn').count()===0,'and there is no code screen at all');
   si(enviados.length===0,'no code check is ever sent');
   console.log('2 · The hub');
-  await p.evaluate(()=>sessionStorage.setItem('fortress-mobile-gate-pass','1'));   // the hub needs the access code (The Reset does not)
+  await p.evaluate(()=>{sessionStorage.setItem('fortress-mobile-gate-pass','1');localStorage.setItem('hooporia-player',JSON.stringify({name:'Synthetic Test',age:12,grade:'6',school:localStorage.getItem('rct-mobile-school')||'',key:'synthetic-test-only'}))});   // the hub needs the access code (The Reset does not); a player is set so 'Who is playing?' does not cover the lobby
   await p.goto('http://127.0.0.1:4877/fortress-mobile-hub.html');
   si(await p.locator('a[href="005-reset.html"]').count()===1,'the hub has the basketball Reset card');
   si(await p.locator('a[href*="d=volleyball"]').count()===0,'and no volleyball one');
-  si(await p.locator('.warm-card .warm-chip').count()===4,'THE FOUR still lists exactly four stations');
+  si(await p.locator('.hx-card[href="002-recall.html?warm=1"]').count()===1,'THE FOUR challenge is in the lobby (starts at game 1)');
   await p.click('a[href="005-reset.html"]');await p.waitForURL(/005-reset/);ok('the card opens the Reset');
   await p.clock.install();await p.reload();
   console.log('3 · First visit: build the routine');

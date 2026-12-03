@@ -54,6 +54,7 @@
 
     /* a score, saved with the player's info. Fire and forget: it never holds up a game. */
     score: function(game, points){
+      record(points);   // personal records on this device (lobby: best, plays, achievements) — saved before anything else
       if (HM.admin()) return;
       var p = HM.get(); if (!p) return;
       try {
@@ -87,6 +88,20 @@
       return p.key;
     }
   };
+  /* Personal records, kept on this device only (key 'hm-records-v1'): one entry per game page,
+     { plays, best, last, at }. The lobby reads them; nothing here is sent anywhere. */
+  var REC_PAGES = { '002-recall.html':'recall', '003-recognition.html':'recognition', '004-replay.html':'replay', '001-fortress.html':'fortress', '005-reset.html':'reset' };
+  function record(points){
+    try {
+      var g = REC_PAGES[location.pathname.split('/').pop()]; var n = +points;
+      if (!g || !isFinite(n)) return;
+      var all = JSON.parse(localStorage.getItem('hm-records-v1') || '{}'), r = all[g] || { plays:0, best:0 };
+      r.plays++; r.last = n; r.at = Date.now(); if (n > r.best) r.best = n;
+      if (/[?&]warm=1/.test(location.search)) all.four = { plays: ((all.four||{}).plays||0) + (g === 'fortress' ? 1 : 0), best: (all.four||{}).best||0, at: Date.now() };
+      all[g] = r; localStorage.setItem('hm-records-v1', JSON.stringify(all));
+    } catch(e){}
+  }
+  HM.records = function(){ try { return JSON.parse(localStorage.getItem('hm-records-v1') || '{}') } catch(e){ return {} } };
   function newKey(){
     var a = '';
     try { var b = new Uint8Array(16); crypto.getRandomValues(b); for (var i = 0; i < b.length; i++) a += ('0' + b[i].toString(16)).slice(-2) }
