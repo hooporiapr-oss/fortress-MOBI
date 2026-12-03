@@ -1110,6 +1110,7 @@ function applyLang(){
   $('introBack').textContent = linked ? T('backToChallenge') : T('back');
   $('homeBtn').textContent = linked ? T('backToChallenge') : T('home');
   $('backToPledge').textContent = linked ? T('backToChallenge') : T('back');
+  Array.prototype.forEach.call(document.querySelectorAll('.nav-back'), function(el){ el.textContent = T('back') });   // the top back link follows the language too
   if (!$('bigStart').dataset.locked) $('bigStart').textContent = IS_OFFICIAL ? T('startOfficial') : T('start');
 
   // A visitor should know this is a demo before the tries run out.
