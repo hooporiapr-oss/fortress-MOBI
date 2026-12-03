@@ -5,7 +5,7 @@ Status: draft, not in force, not legal advice. Prepared from the owner's provisi
 ## 1. Parties and product
 - **Licensor:** Gostar Digital LLC, PO Box 1980-345, Loíza, Puerto Rico 00772 ("Gostar").
 - **Licensee:** the club, academy, school, municipality or team named on the order ("Program").
-- **Product:** Hooporia, a basketball video game platform at hooporia.mobi: six games (The Recall, The Recognition, The Replay, The Fortress, The Reset, The Four), personal records, achievements, ranks and Coach View.
+- **Product:** Hooporia, a basketball video game platform at hooporia.com (previously hooporia.mobi): six games (The Recall, The Recognition, The Replay, The Fortress, The Reset, The Four), personal records, achievements, ranks and Coach View.
 
 ## 2. Plans, limits and term
 
