@@ -15,7 +15,7 @@ if ((function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass'
    THE FOUR card starts a fresh run with ?warm=1, as before. Also on
    pageshow, for a lobby restored by the Back gesture. */
 (function(){
-  function clearRun(){ try { sessionStorage.removeItem('cg-warm-active'); sessionStorage.removeItem('cg-warm-scores') } catch(e){} }
+  function clearRun(){ try { sessionStorage.removeItem('cg-warm-active'); sessionStorage.removeItem('cg-warm-scores'); sessionStorage.removeItem('rct-mobile-fullgame-active') } catch(e){} }
   clearRun();
   window.addEventListener('pageshow', clearRun);
 })();

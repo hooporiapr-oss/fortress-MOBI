@@ -1,0 +1,117 @@
+/* THE RECALL — ARENA EDITION · presentation layer (Gostar Cinematic Standard v1)
+   Everything here is scoped to body.afx-recall. Classic View removes that class,
+   so none of it applies and The Recall looks exactly as it always has.
+   No cell, court or button changes size; in Cinematic the play area only moves
+   down to make room for the jumbotron above it. */
+@font-face{font-family:'AFX Anton';src:url(../arena/anton.woff2) format('woff2');font-display:swap}
+
+#afxBg,#afxFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+body.afx-recall #afxBg{display:block;z-index:0}
+body.afx-recall #afxFx{display:block;z-index:2600}
+html.afx-recall-html,body.afx-recall{background:#050302!important}
+body.afx-recall .screen{position:relative;z-index:1}
+body.afx-recall .mini-nav{background:linear-gradient(180deg,rgba(5,3,2,.94),rgba(5,3,2,.74))!important;border-bottom:1px solid rgba(255,122,26,.4)!important}
+body.afx-recall .nav-title{font-family:'AFX Anton',Impact,sans-serif!important;letter-spacing:2px;color:#FF9A3C!important}
+
+/* start screen: the title as the film ends it */
+body.afx-recall .demo-title{font-family:'AFX Anton',Impact,sans-serif!important;font-size:2.7rem!important;letter-spacing:2px!important;color:transparent!important;
+  -webkit-text-stroke:1.6px #FF7A1A;text-shadow:0 0 22px rgba(255,110,20,.5)}
+.afx-edition{display:none}
+body.afx-recall .afx-edition{display:block;font-weight:800;letter-spacing:.42em;color:#FFC233;font-size:.62rem;margin:2px 0 4px;text-align:center}
+.afx-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 16px;max-width:380px}
+.afx-chip{min-height:40px;padding:0 14px;border-radius:22px;border:1.5px solid rgba(255,255,255,.28);background:rgba(0,0,0,.45);color:#f3ead8;
+  font:800 .66rem/1 -apple-system,BlinkMacSystemFont,'Outfit',sans-serif;letter-spacing:.1em;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.afx-chip.on{border-color:#FF7A1A;color:#FF9A3C}
+body.afx-recall .play-now-btn{background:linear-gradient(180deg,#FFD29a,#FF9A3C 55%,#FF6A10)!important;color:#140802!important;
+  font-family:'AFX Anton',Impact,sans-serif!important;box-shadow:0 0 40px rgba(255,122,26,.5)!important}
+body.afx-recall .demo-court{box-shadow:0 0 0 2px rgba(255,122,26,.55),0 0 36px rgba(255,110,20,.3)!important}
+#afxHeaderSound{display:none}
+body.afx-recall.afx-playing #afxHeaderSound{display:flex;position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 6px);width:38px;height:38px;border-radius:19px;
+  border:1.5px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);align-items:center;justify-content:center;font-size:16px;z-index:1001;cursor:pointer}
+
+/* the play screen: the same court, lit like an arena floor */
+body.afx-recall .play-container{padding-top:var(--afx-j,0px)}
+body.afx-recall .play-court{box-shadow:0 0 0 2px rgba(255,122,26,.6),0 0 46px rgba(255,110,20,.3),0 26px 60px rgba(0,0,0,.65)!important;border-color:rgba(255,122,26,.6)!important}
+body.afx-recall .play-stat-value{font-family:'AFX Anton',Impact,sans-serif!important;color:#FF9A3C!important}
+body.afx-recall .play-stat-value.afx-pop{animation:afxPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes afxPop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+body.afx-recall .play-cell .cell-num{font-family:'AFX Anton',Impact,sans-serif!important;font-size:1.7rem!important}
+body.afx-recall .play-cell.lit{box-shadow:0 0 0 2px rgba(255,255,255,.4),0 0 28px rgba(255,140,60,.95),0 0 56px rgba(255,110,20,.55)!important;transform:scale(1.06)}
+body.afx-recall .play-cell.correct{background:linear-gradient(180deg,#FFD29a,#FF9A3C)!important;border-color:#FFE6C8!important;box-shadow:0 0 18px rgba(255,150,60,.75)!important}
+body.afx-recall .play-cell.correct .cell-num{color:#2a1004!important;text-shadow:none!important}
+body.afx-recall #fsStrobe{background:radial-gradient(75% 60% at 50% 55%,rgba(255,122,26,0) 45%,rgba(255,122,26,.9) 100%)!important}
+body.afx-recall .timer-bar{background:linear-gradient(90deg,#FF6A10,#FFB15C)!important}
+body.afx-recall .timer-bar.danger{background:#ff3b30!important}
+body.afx-recall.afx-still .play-cell.lit{transform:none}
+
+/* the jumbotron, above the stats */
+#afxJumbo{display:none}
+body.afx-recall.afx-playing #afxJumbo{display:block;position:fixed;left:50%;transform:translateX(-50%);z-index:900;width:min(92vw,420px);border-radius:14px;overflow:hidden;
+  background:linear-gradient(#141016,#07060a);border:2px solid rgba(255,122,26,.7);box-shadow:0 0 30px rgba(255,110,20,.3),inset 0 0 26px rgba(0,0,0,.8);pointer-events:none}
+#afxJumbo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px);z-index:5}
+.afx-jl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .16s}
+#afxJSmall{font:800 11px/1 -apple-system,BlinkMacSystemFont,'Outfit',sans-serif;letter-spacing:.22em;color:#c9b59c}
+#afxJBig{font-family:'AFX Anton',Impact,sans-serif;font-size:clamp(22px,8vw,40px);letter-spacing:.05em;line-height:1.05;margin-top:4px;
+  background:linear-gradient(180deg,#FFE0B0,#FF9A3C 50%,#FF6A10);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;padding:0 8px}
+#afxJBig.clock{font-size:clamp(34px,13vw,58px);font-variant-numeric:tabular-nums}
+#afxJumbo.compact #afxJSmall{display:none}
+#afxJVid{opacity:0;z-index:2;background:#000}
+#afxJVid.on{opacity:1}
+#afxJVid video,#afxJVid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#afxJCap{position:relative;z-index:3;font-family:'AFX Anton',Impact,sans-serif;font-size:clamp(20px,7.5vw,36px);color:#fff;letter-spacing:.05em;
+  text-shadow:0 0 18px rgba(255,120,20,.95),0 2px 0 rgba(0,0,0,.6);margin-top:auto;margin-bottom:5%}
+
+/* the instant replay: drawn over the court only after a play is cleared */
+#afxReplay{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:950;display:none}
+body.afx-recall #afxReplay{display:block}
+#afxReplay path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* milestones: the word breaks out over the jumbotron */
+#afxMile{display:none}
+body.afx-recall #afxMile{display:flex;position:fixed;left:0;right:0;z-index:2700;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0}
+body.afx-recall #afxMile.show{animation:afxMile 1.12s ease-out forwards}
+body.afx-recall.afx-still #afxMile.show{animation:none;opacity:1}
+@keyframes afxMile{0%{opacity:0;transform:scale(1.5)}14%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.92) translateY(-12px)}}
+#afxMileWord{font-family:'AFX Anton',Impact,sans-serif;font-size:clamp(40px,14vw,84px);letter-spacing:.05em;line-height:1;text-align:center;
+  background:linear-gradient(180deg,#fff0d8,#FF9A3C 50%,#FF5A0A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,110,20,.9))}
+#afxMileSub{font:800 12px/1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.3em;color:#fff;margin-top:6px;text-shadow:0 0 10px #000}
+
+/* countdown */
+body.afx-recall .countdown-overlay{background:rgba(0,0,0,.45)!important}
+body.afx-recall .countdown-number{font-family:'AFX Anton',Impact,sans-serif!important;font-size:min(40vw,200px)!important;color:transparent!important;
+  -webkit-text-stroke:4px #FF7A1A;text-shadow:0 0 50px rgba(255,110,20,.7)!important}
+
+/* the final presentation: the game's own end card, finished like an arena */
+.afx-final{display:none}
+body.afx-recall #hm-fin{background:radial-gradient(60% 45% at 50% 40%,rgba(34,14,6,.8),rgba(0,0,0,.94))!important}
+body.afx-recall .afx-final{display:block;text-align:center}
+.afx-final-label{font:800 12px/1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.3em;color:#c9b59c}
+.afx-final-num{font-family:'AFX Anton',Impact,sans-serif;font-size:min(40vw,190px);line-height:1;
+  background:linear-gradient(180deg,#FFE0B0,#FF9A3C 50%,#FF6A10);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px rgba(255,110,20,.6))}
+.afx-ribbon{display:none;margin:4px auto 0;width:max-content;font-family:'AFX Anton',Impact,sans-serif;font-size:18px;letter-spacing:.1em;padding:4px 18px;border-radius:16px;
+  background:linear-gradient(90deg,#FF6A10,#FFB15C);color:#140802}
+.afx-ribbon.show{display:block}
+body.afx-recall #hm-fin .r{font-family:'AFX Anton',Impact,sans-serif!important}
+body.afx-recall #hm-fin .a{background:linear-gradient(180deg,#FFD29a,#FF9A3C 55%,#FF6A10)!important;color:#140802!important;font-family:'AFX Anton',Impact,sans-serif!important}
+.afx-diag{display:none}
+body.afx-diag-on .afx-diag{display:block;margin:10px auto 0;width:min(86vw,360px);border:1.5px solid rgba(255,122,26,.55);border-radius:14px;padding:6px 14px;background:rgba(0,0,0,.6);text-align:left}
+.afx-diag div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);font:700 12px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;color:#ddd}
+.afx-diag div:last-child{border:0}
+.afx-diag b{color:#FF9A3C;white-space:nowrap}
+
+/* THE FOUR station card */
+body.afx-recall #warmNext{background:radial-gradient(60% 45% at 50% 40%,rgba(34,14,6,.88),#050302)!important}
+body.afx-recall .wn-score{font-family:'AFX Anton',Impact,sans-serif!important;font-size:min(36vw,170px)!important;line-height:1;
+  background:linear-gradient(180deg,#FFE0B0,#FF9A3C 50%,#FF6A10);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+body.afx-recall .wn-go{background:linear-gradient(180deg,#FFD29a,#FF9A3C 55%,#FF6A10)!important;color:#140802!important}
+body.afx-recall .wn-score.afx-pop{animation:afxPop .45s cubic-bezier(.2,1.6,.4,1)}
+
+/* the opening film */
+#afxIntro{position:fixed;inset:0;z-index:5000;background:#000;display:none}
+#afxIntro.show{display:block}
+#afxIntro video{width:100%;height:100%;object-fit:cover}
+#afxIntro button{position:absolute;top:calc(env(safe-area-inset-top) + 12px);min-height:44px;padding:0 18px;border-radius:24px;border:2px solid rgba(255,255,255,.4);
+  background:rgba(0,0,0,.5);color:#fff;font:800 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.12em;cursor:pointer}
+#afxSkip{right:14px}
+#afxUnmute{left:14px}
+body.afx-recall .demo-subtitle{margin-bottom:12px}
