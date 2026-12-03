@@ -134,12 +134,12 @@
     var p = HM.get() || {};
     var ages = '<option value="">—</option>'; for (var a = 5; a <= 25; a++) ages += '<option value="' + a + '">' + a + '</option>';
     var grades = '<option value="">—</option>' + GRADES.map(function(g){ return '<option value="' + g + '">' + gradeLabel(g) + '</option>' }).join('');
-    var c = capa('<h2>WHO’S TRAINING?</h2><div class="sub">Fill this in before you start · Llénalo antes de empezar</div>'
+    var c = capa('<h2>WHO’S PLAYING?</h2><div class="sub">Fill this in before you start · Llénalo antes de empezar</div>'
       + '<label for="hm-n">First name · Nombre</label><input id="hm-n" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false">'
       + '<label for="hm-a">Last name or initial · Apellido o inicial <small>(optional · opcional)</small></label><input id="hm-a" maxlength="18" autocomplete="off" autocapitalize="words" spellcheck="false">'
       + '<div class="two"><div><label for="hm-e">Age · Edad</label><select id="hm-e">' + ages + '</select></div>'
       + '<div><label for="hm-g">Grade · Grado</label><select id="hm-g">' + grades + '</select></div></div>'
-      + '<button class="go" id="hm-ok" type="button">Start training · A entrenar</button><div id="hm-err"></div>'
+      + '<button class="go" id="hm-ok" type="button">Play · A jugar</button><div id="hm-err"></div>'
       + '<a class="coach" href="coach.html">🧑‍🏫 ¿Coach? Coach View →</a>');
     var w = String(p.name || '').split(' ');
     c.querySelector('#hm-n').value = p.name ? w[0] : '';

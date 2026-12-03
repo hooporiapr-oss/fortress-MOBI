@@ -18,12 +18,12 @@
     { k: 'fortress',    n: 'The Fortress',    d: { en: 'Sequence recall under load — repeat longer and longer target chains.', es: 'Secuencias bajo carga — repite cadenas cada vez más largas.' }, c: { en: 'Make the right call late in the game, tired and under pressure.', es: 'Decidir bien en el cierre del partido, cansado y con presión.' } }
   ];
   var TX = {
-    es: { court: 'En la cancha:', title: 'Reporte de Progreso del Jugador', age: 'Edad', days: 'Días de entrenamiento', sessions: 'Sesiones', first: 'Primera', latest: 'Última', best: 'Mejor',
-          gain: 'Primera → mejor', notYet: 'Todavía sin entrenar.', one: 'Una sesión hasta ahora — la gráfica empieza con la segunda.',
+    es: { court: 'En la cancha:', title: 'Reporte de Progreso del Jugador', age: 'Edad', days: 'Días de juego', sessions: 'Partidas', first: 'Primera', latest: 'Última', best: 'Mejor',
+          gain: 'Primera → mejor', notYet: 'Todavía sin jugar.', one: 'Una partida hasta ahora — la gráfica empieza con la segunda.',
           lv: 'Nv', lvls: 'niveles', foot: 'Nivel = número de objetivos en la cadena más larga completada (un juego que empieza con 3 objetivos es nivel 3). Generado el ',
           print: '🖨 Imprimir / PDF', share: '📤 Compartir', making: 'Preparando…', saved: 'Imagen guardada — compártela desde tus fotos o descargas.', fail: 'No se pudo compartir — usa Imprimir / PDF.' },
-    en: { court: 'On the court:', title: 'Player Progress Report', age: 'Age', days: 'Training days', sessions: 'Sessions', first: 'First', latest: 'Latest', best: 'Best',
-          gain: 'First → best', notYet: 'Not trained yet.', one: 'One session so far — the chart starts with the second.',
+    en: { court: 'On the court:', title: 'Player Progress Report', age: 'Age', days: 'Game days', sessions: 'Games played', first: 'First', latest: 'Latest', best: 'Best',
+          gain: 'First → best', notYet: 'Not played yet.', one: 'One game so far — the chart starts with the second.',
           lv: 'Lv', lvls: 'levels', foot: 'Level = the number of targets in the longest chain cleared (a game that starts with 3 targets is level 3). Generated ',
           print: '🖨 Print / Save PDF', share: '📤 Share', making: 'Preparing…', saved: 'Picture saved — share it from your photos or downloads.', fail: 'Could not share — use Print / Save PDF.' }
   };
@@ -46,7 +46,7 @@
     var pad = Math.max(1, Math.round((mx - mn) * .15)), lo = Math.max(0, mn - pad), hi = Math.max(mx + pad, lo + 4);
     var W = 520, H = 150, L = 40, R = 12, T = 12, B = 24;
     var X = function(i){ return L + (W - L - R) * i / (pts.length - 1) }, Y = function(x){ return T + (H - T - B) * (hi - x) / (hi - lo) };
-    var g = Math.max(1, Math.ceil((hi - lo) / 4)), s = '<svg class="rp-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Score by session">';
+    var g = Math.max(1, Math.ceil((hi - lo) / 4)), s = '<svg class="rp-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Score by game">';
     for (var y = lo; y <= hi; y += g) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(y) + '" y2="' + Y(y) + '" class="rp-grid"/><text x="' + (L - 6) + '" y="' + (Y(y) + 4) + '" class="rp-ax" text-anchor="end">' + y + '</text>';
     s += '<polyline class="rp-line" points="' + pts.map(function(p, i){ return X(i).toFixed(1) + ',' + Y(p.v).toFixed(1) }).join(' ') + '"/>';
     pts.forEach(function(p, i){ s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="' + (i === top ? 5.5 : 3.2) + '" class="' + (i === top ? 'rp-best' : 'rp-pt') + '"/>' });
@@ -66,7 +66,7 @@
     var b = build(d, name), me = b.me, runs = b.runs;
     var days = {}; runs.forEach(function(r){ days[dayKey(r.at)] = 1 });
     var first = runs.length ? runs[0].at : '', last = runs.length ? runs[runs.length - 1].at : '';
-    var head = '<div class="rp-head"><div class="rp-brand">COGNITIVO GYM · HOOPORIA MOBI</div><div class="rp-title">' + tx('title') + '</div></div>'
+    var head = '<div class="rp-head"><div class="rp-brand">HOOPORIA</div><div class="rp-title">' + tx('title') + '</div></div>'
       + '<div class="rp-who"><div class="rp-name">' + esc(me.name) + '</div><div class="rp-meta">'
       + [me.age ? tx('age') + ' ' + esc(me.age) : '', esc(gradeLabel(me.grade)), esc(b.school)].filter(Boolean).join(' · ') + '</div></div>'
       + '<div class="rp-sum"><div><b>' + Object.keys(days).filter(Boolean).length + '</b><i>' + tx('days') + '</i></div><div><b>' + runs.length + '</b><i>' + tx('sessions') + '</i></div>'

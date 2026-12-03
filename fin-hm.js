@@ -17,8 +17,8 @@
 (function(){
   function en(){ try { return localStorage.getItem('ft-lang') === 'en' } catch(e){ return false } }
   var TX = {
-    es: { gold: '¡MEMORIA DE ORO! 🧠', great: '¡GRAN TRABAJO! 🔥', good: '¡BUEN INTENTO! 💪', again: '¡OTRA VEZ!', home: '← Inicio', back: '← Atrás' },
-    en: { gold: 'GOLDEN MEMORY! 🧠', great: 'GREAT JOB! 🔥', good: 'GOOD TRY! 💪', again: 'TRY AGAIN!', home: '← Home', back: '← Back' }
+    es: { gold: '¡MEMORIA DE ORO! 🏆', great: '¡GRAN TRABAJO! 🔥', good: '¡BUEN INTENTO! 💪', again: '¡OTRA VEZ!', home: '← Inicio', back: '← Atrás' },
+    en: { gold: 'GOLDEN MEMORY! 🏆', great: 'GREAT JOB! 🔥', good: 'GOOD TRY! 💪', again: 'TRY AGAIN!', home: '← Home', back: '← Back' }
   };
   var CSS = ''
     + '#hm-fin{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;justify-content:center;align-items:center;flex-direction:column;gap:16px;z-index:1000;padding:20px;text-align:center}'
