@@ -5,6 +5,8 @@ const sitio=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURICompo
   if(!fs.existsSync(f)){r.statusCode=404;return r.end()} r.setHeader('Content-Type','text/html');r.end(fs.readFileSync(f))}).listen(4877);
 (async()=>{
   const b=await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium-1194/chrome-linux/chrome')?{executablePath:'/opt/pw-browsers/chromium-1194/chrome-linux/chrome'}:{});const ctx=await b.newContext({viewport:{width:390,height:844}});
+  // The main run checks the fallback path (a phone that cannot play the clip): the drawn hoop. Section 5c checks the real video.
+  await ctx.addInitScript(()=>{HTMLMediaElement.prototype.canPlayType=function(){return ''}});
   const p=await ctx.newPage();const errores=[];p.on('pageerror',e=>errores.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errores.push(m.text())});p.on('response',r=>{if(r.status()>=400)errores.push('missing file: '+r.url())});
   await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
   /* THE CODE CHECK, FAKED: bw_check says yes to one team code only, and
@@ -114,12 +116,13 @@ const sitio=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURICompo
        cards. The plain run above, where the video cannot play, is the
        fallback path: the drawn hoop. */
     const WEBM=process.env.SWISH_WEBM;
-    if(!WEBM||!fs.existsSync(WEBM)){console.log('  skip the video path: run with SWISH_WEBM=<a WebM copy of the clip> to check it')} else {
+    const H264=await (async()=>{const t=await b.newPage();try{return await t.evaluate(()=>document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"')!=='')}finally{await t.close()}})();
+    if(!H264&&(!WEBM||!fs.existsSync(WEBM))){console.log('  skip the video path: this browser cannot play H.264; run with SWISH_WEBM=<a WebM copy of the clip> to check it')} else {
     const c2=await b.newContext({viewport:{width:390,height:844}});
     await c2.route(/supabase\.co\/rest\/v1\/rpc\/bw_check/,r=>r.fulfill({status:200,contentType:'application/json',body:'true'}));
     await c2.addInitScript(()=>{HTMLMediaElement.prototype.canPlayType=function(){return 'maybe'};localStorage.setItem('rct-mobile-pass','1');sessionStorage.setItem('fortress-mobile-gate-pass','1');localStorage.setItem('cg-reset-codigo','PRUEBACODIGO4827');localStorage.setItem('fc-lang','en');localStorage.setItem('cg-reset-rutina',JSON.stringify({cue:0,line:0,own:''}))});
     const v=await c2.newPage();
-    await v.route(/swish-reset\.mp4/,r=>r.fulfill({status:200,contentType:'video/webm',body:fs.readFileSync(WEBM)}));
+    if(!H264) await v.route(/swish-reset\.mp4/,r=>r.fulfill({status:200,contentType:'video/webm',body:fs.readFileSync(WEBM)}));   // otherwise the real clip
     await v.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
     await v.goto('http://127.0.0.1:4877/005-reset.html');
     await v.click('#goBtn');await v.click('[data-k="r"]');await v.click('#cueBtn');
