@@ -398,6 +398,17 @@
   $('afxIntroBtn').onclick = function () { AUD.unlock(); playIntro(soundOn); };
   ['ftEN', 'ftES'].forEach(function (id) { var b = $(id); if (b) b.addEventListener('click', function () { setTimeout(paint, 0); }); });
 
+  /* A PAGE BROUGHT BACK BY THE BACK GESTURE STARTS OVER. Safari can restore
+     this page exactly as it was left (mid-countdown, mid-game) from its
+     memory. Outside THE FOUR the game must always open on its start
+     screen, so a restored page reloads itself: a fresh start screen, and
+     nothing about the game itself is touched. THE FOUR keeps its own
+     station behaviour. */
+  window.addEventListener('pageshow', function (e) {
+    var inFour = false; try { inFour = sessionStorage.getItem('cg-warm-active') === '1'; } catch (x) {}
+    if (e.persisted && !warm && !inFour) location.reload();
+  });
+
   paint(); BG.start(); layout(); onPlayScreen();
   var seen = false; try { seen = sessionStorage.getItem(KEY.seen) === '1'; } catch (e) {}
   if (arenaOn && !warm && !seen) playIntro(false);

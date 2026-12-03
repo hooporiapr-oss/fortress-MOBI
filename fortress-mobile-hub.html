@@ -6,6 +6,19 @@
 if ((function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass') } catch(e){ return null } })() !== '1') {
   window.location.replace('index.html');
 }
+/* THE LOBBY IS NEVER INSIDE A RUN OF THE FOUR. The four stations hand off
+   station to station and end on warmup-final.html; none of them passes
+   through here. So reaching the lobby means any run in this tab is over —
+   finished, or left part-way. Clearing its flag here means a game opened
+   from the lobby always opens on its own start screen, and never resumes
+   as a station of a run the player already walked away from.
+   THE FOUR card starts a fresh run with ?warm=1, as before. Also on
+   pageshow, for a lobby restored by the Back gesture. */
+(function(){
+  function clearRun(){ try { sessionStorage.removeItem('cg-warm-active'); sessionStorage.removeItem('cg-warm-scores') } catch(e){} }
+  clearRun();
+  window.addEventListener('pageshow', clearRun);
+})();
 </script>
 <script src="jugador-hm.js"></script>
 <meta charset="UTF-8">
