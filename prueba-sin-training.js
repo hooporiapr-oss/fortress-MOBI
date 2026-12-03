@@ -17,8 +17,10 @@ let bad = 0; const is = (c, m) => { console.log((c ? '  ok   ' : '  BAD  ') + m)
     is(!(await p.getByText(/SELECT MODE|SELECCIONA MODO/).first().isVisible().catch(() => false)), f + ': no "Select mode" title');
     is(!(await p.getByText(/^\s*← Back|Back to the gym/).first().isVisible().catch(() => false)) && /PA'LANTE|¡VAMOS|VAMOS|EMPEZAR|JUGAR/i.test(await p.locator('#letsGoBtn').innerText()) && !/LET'S GO/i.test(await p.locator('#letsGoBtn').innerText()), f + ': opens in Spanish, even on a phone that chose English before (button: ' + (await p.locator('#letsGoBtn').innerText()).trim() + ')');
     const go = p.locator('#letsGoBtn'); await p.screenshot({ path: '/tmp/claude-0/-home-claude/19372268-9eae-501c-85d1-9f5bcca4a2be/scratchpad/modo-' + f.slice(0, 3) + '.png' });
-    const vis = await go.isVisible(); if (vis) { await go.click(); await p.waitForTimeout(900) }
-    is(vis && !(await go.isVisible()), f + ': the start button is there and opens the game');
+    // The mode step is gone: the game's own start button (pressed above) opens play directly, so the old
+    // "Let's go" button must stay hidden and the game's play screen must be showing.
+    const PLAY = { '001-fortress.html': '#playScreen', '002-recall.html': '#screen-play', '003-recognition.html': '#screen-play', '004-replay.html': '#court' };
+    is(!(await go.isVisible()) && await p.locator(PLAY[f]).isVisible(), f + ': the start button opens the game straight away (play screen ' + PLAY[f] + ' showing, no mode step)');
     await p.screenshot({ path: '/tmp/claude-0/-home-claude/19372268-9eae-501c-85d1-9f5bcca4a2be/scratchpad/sin-training-' + f.slice(0, 3) + '.png' });
     await c.close();
   }
