@@ -115,3 +115,14 @@ body.afx-recall .wn-score.afx-pop{animation:afxPop .45s cubic-bezier(.2,1.6,.4,1
 #afxSkip{right:14px}
 #afxUnmute{left:14px}
 body.afx-recall .demo-subtitle{margin-bottom:12px}
+/* Short phones (iPhone SE and similar): the whole start screen, START included, fits without scrolling. */
+@media (max-height:740px){
+  body.afx-recall .demo-title{font-size:2.2rem!important}
+  body.afx-recall .demo-court{width:170px!important;height:170px!important;padding:11px!important}
+  body.afx-recall .htp-section{margin:8px 0}
+  body.afx-recall .afx-chips{gap:6px;margin-bottom:8px}
+  body.afx-recall .afx-chip{min-height:36px;padding:0 11px}
+  body.afx-recall .demo-cta{margin-top:2px}
+  body.afx-recall .ritnome-promo{margin-top:10px}
+}
+@media (max-width:380px){ body.afx-recall .afx-chip{padding:0 10px;font-size:.68rem} }
