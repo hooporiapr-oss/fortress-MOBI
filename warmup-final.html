@@ -190,8 +190,9 @@ try { sessionStorage.removeItem(KEY_ON) } catch(e){}
   document.getElementById('total').textContent = total;
 })();
 
-/* Going again starts a clean run from the first station, carrying the
-   shortened station length if this one was a test run. */
+/* Going again returns to the official THE FOUR — Championship Edition
+   start screen (no automatic start), carrying the shortened station
+   length if this one was a test run. */
 document.getElementById('again').onclick = function(){
   var q = '';
   try {
@@ -199,10 +200,10 @@ document.getElementById('again').onclick = function(){
     if (s > 0 && s <= 600) q = '?seg=' + s;
   } catch(e){}
   try {
-    sessionStorage.setItem(KEY_ON, '1');
+    sessionStorage.removeItem(KEY_ON);
     sessionStorage.removeItem(KEY_SC);
   } catch(e){}
-  location.href = LIST[0].file + q;
+  location.href = 'four-championship.html' + q;
 };
 </script>
 </body>

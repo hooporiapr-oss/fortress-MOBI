@@ -121,7 +121,7 @@ console.log('\n1 · With nothing played, the door and not the board\n');
   eq(await pag.locator('#gateDots .dot.done').count(), 0, 'none of them lit');
   /* The door must offer the way out of it, or it is a wall. */
   const href = await pag.locator('#gateWarm').getAttribute('href');
-  si(/002-recall\.html\?warm=1/.test(href || ''), 'and the way in is the warm-up: ' + href);
+  si(/^four-championship\.html$/.test(href || ''), 'and the way in is THE FOUR — Championship Edition: ' + href);
   si(await visible(pag, '#gateHave'), 'and whoever has a code can type it');
   await ctx.close();
 }

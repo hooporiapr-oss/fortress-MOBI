@@ -29,7 +29,7 @@ const sitio=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURICompo
   await p.goto('http://127.0.0.1:4877/fortress-mobile-hub.html');
   si(await p.locator('a[href="005-reset.html"]').count()===1,'the hub has the basketball Reset card');
   si(await p.locator('a[href*="d=volleyball"]').count()===0,'and no volleyball one');
-  si(await p.locator('.hx-card[href="002-recall.html?warm=1"]').count()===1,'THE FOUR challenge is in the lobby (starts at game 1)');
+  si(await p.locator('.hx-card[href="four-championship.html"]').count()===1,'THE FOUR — Championship Edition is in the lobby (opens its start screen)');
   await p.click('a[href="005-reset.html"]');await p.waitForURL(/005-reset/);ok('the card opens the Reset');
   await p.clock.install();await p.reload();
   console.log('3 · First visit: build the routine');
