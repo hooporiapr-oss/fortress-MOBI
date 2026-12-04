@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>
+/* Access code (index.html): the same check the lobby makes. */
+if ((function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass') } catch(e){ return null } })() !== '1') {
+  window.location.replace('index.html');
+}
+/* A championship page that has just opened is never in the middle of a
+   run: clear anything a run left behind, exactly as the lobby does. */
+(function(){ try { sessionStorage.removeItem('cg-warm-active'); sessionStorage.removeItem('cg-warm-scores'); sessionStorage.removeItem('rct-mobile-fullgame-active') } catch(e){} })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#050402">
+<title>THE FOUR · Championship Edition · Hooporia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="four-championship/champ.css">
+</head>
+<body>
+
+<!-- THE ENTRANCE: the championship always opens here. Nothing starts until START CHAMPIONSHIP. -->
+<main id="start" class="fc-screen on" aria-labelledby="stTitle">
+  <div class="st-top">
+    <a class="st-back" href="fortress-mobile-hub.html" data-t="back">← HOOPORIA</a>
+    <div class="st-lang" role="group" aria-label="Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div>
+  </div>
+  <canvas id="stHero" width="720" height="420" aria-hidden="true"></canvas>
+  <div class="st-head">
+    <h1 id="stTitle" class="st-title">THE FOUR</h1>
+    <div class="st-ed" data-t="edition">CHAMPIONSHIP EDITION</div>
+  </div>
+  <ol class="st-list" id="stList"></ol>
+  <div class="st-best" id="stBest" aria-live="polite"></div>
+  <details class="st-rules" id="stRules">
+    <summary data-t="rules">📖 THE RULES</summary>
+    <div id="stRulesBody"></div>
+  </details>
+  <div class="st-chips">
+    <button type="button" class="chip" id="chView" aria-pressed="true"></button>
+    <button type="button" class="chip" id="chClassic" aria-pressed="false"></button>
+    <button type="button" class="chip" id="chSound" aria-pressed="false"></button>
+    <button type="button" class="chip" id="chIntro"></button>
+  </div>
+  <button type="button" class="st-go" id="stGo" data-t="go">▶ START CHAMPIONSHIP</button>
+  <div class="fc-foot" data-t="foot">Powered by <b>GOSTAR DIGITAL</b></div>
+</main>
+
+<!-- THE OPENING FILM: before any clock, skippable. -->
+<section id="film" class="fc-screen" aria-label="THE FOUR — opening film">
+  <video id="filmV" playsinline webkit-playsinline preload="none" poster="four-championship/champ-poster.jpg"></video>
+  <button type="button" class="film-skip" id="filmSkip" data-t="skip">SKIP ›</button>
+</section>
+
+<!-- THE STATIONS: the four approved games, untouched, one after another. -->
+<section id="stage" class="fc-screen" aria-label="THE FOUR">
+  <iframe id="frame" title="THE FOUR" allow="autoplay; fullscreen"></iframe>
+</section>
+
+<!-- A championship left part-way. Nothing resumes; nothing more is recorded. -->
+<section id="ended" class="fc-screen" role="alertdialog" aria-labelledby="enTitle">
+  <div class="en-in">
+    <div class="en-k" data-t="endK">THE FOUR</div>
+    <h2 id="enTitle" class="en-t" data-t="endT">CHAMPIONSHIP STOPPED</h2>
+    <p class="en-p" data-t="endP"></p>
+    <button type="button" class="st-go" id="enAgain" data-t="again">↻ PLAY AGAIN</button>
+    <a class="fin-link" href="fortress-mobile-hub.html" data-t="home">← RETURN TO HOOPORIA</a>
+  </div>
+</section>
+
+<!-- THE TROPHY MOMENT -->
+<section id="fin" class="fc-screen" aria-labelledby="finTitle">
+  <canvas id="finBg" aria-hidden="true"></canvas>
+  <div class="fin-in">
+    <div class="fin-space"></div>
+    <h2 id="finTitle" class="fin-k" data-t="complete">CHAMPIONSHIP COMPLETE</h2>
+    <div class="fin-total"><small data-t="final">FINAL SCORE</small><b id="finTotal">0</b></div>
+    <div class="fin-rec" id="finRec" aria-live="polite"></div>
+    <div class="fin-rows" id="finRows"></div>
+    <div class="fin-line" data-t="line">FOUR GAMES · FOUR WORLDS · ONE CHAMPIONSHIP</div>
+    <button type="button" class="st-go" id="finAgain" data-t="again">↻ PLAY AGAIN</button>
+    <a class="fin-board" href="tablero-gym.html" data-t="board">◴ SEE YOUR BOARD</a>
+    <a class="fin-link" href="fortress-mobile-hub.html" data-t="home">← RETURN TO HOOPORIA</a>
+    <div class="fc-foot" data-t="foot">Powered by <b>GOSTAR DIGITAL</b></div>
+  </div>
+</section>
+
+<script src="four-championship/champ-draw.js"></script>
+<script src="four-championship/champ.js"></script>
+</body>
+</html>

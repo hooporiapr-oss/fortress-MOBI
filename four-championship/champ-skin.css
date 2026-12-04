@@ -1,0 +1,50 @@
+/* THE FOUR — CHAMPIONSHIP EDITION · the championship skin.
+   Added at run time, by four-championship.html, to the station it is
+   hosting. Presentation only: colors, the TOTAL on the strip, the station
+   entrance over the existing count-in and the hand-off on the existing
+   station card. Nothing here is tappable except the station's own button,
+   and nothing changes a size the game lays itself out by (the strip keeps
+   its height). Without the shell, none of this is ever loaded. */
+
+/* The championship strip: the same strip, in gold, with the total so far. */
+body.fc-champ #warmBar{background:linear-gradient(180deg,#1a1203,#0b0802)!important;border-bottom:1px solid rgba(255,215,0,.55)!important;box-shadow:0 6px 18px rgba(255,190,40,.12)}
+body.fc-champ #warmFill:not(.warning):not(.danger){background:linear-gradient(90deg,#FFB000,#FFD700,#FFF0A8)!important}
+body.fc-champ #warmStation{color:#FFD700!important}
+body.fc-champ #warmStation b{color:#c9b27a!important}
+#fcTotal{display:none;font-family:'Bebas Neue','AFX Anton',Impact,sans-serif;font-size:.85rem;letter-spacing:2px;color:#c9b27a;white-space:nowrap;pointer-events:none}
+#fcTotal b{color:#FFE27A;font-weight:400;font-size:1.05rem;margin-left:5px;font-variant-numeric:tabular-nums}
+body.fc-champ #fcTotal{display:inline}
+
+/* The station entrance: over the count-in, below the strip, never over the number. */
+#fcEntrance{position:fixed;left:0;right:0;top:calc(var(--nav-height,56px) + 46px + 14px);z-index:2600;pointer-events:none;
+  text-align:center;padding:0 16px;opacity:0}
+#fcEntrance.on{opacity:1;transition:opacity .3s ease}
+#fcEntrance > div{max-width:420px;margin:0 auto}
+#fcEntrance .fe-card{display:block;max-width:420px;margin:0 auto;padding:12px 14px 13px;border-radius:16px;background:rgba(6,5,2,.94);border:1px solid var(--fc-a,#FFD700);box-shadow:0 0 30px rgba(0,0,0,.8),0 0 18px var(--fc-a,#FFD700)}
+#fcEntrance .fe-k{font:800 .62rem/1.2 'Outfit',Arial,sans-serif;letter-spacing:.38em;color:#FFE27A;text-transform:uppercase}
+#fcEntrance .fe-n{font-family:'Bebas Neue','AFX Anton',Impact,sans-serif;font-size:2.7rem;letter-spacing:3px;line-height:1.05;color:var(--fc-a,#FFD700);
+  text-shadow:0 0 26px var(--fc-a,#FFD700)}
+#fcEntrance .fe-s{font:800 .6rem/1.3 'Outfit',Arial,sans-serif;letter-spacing:.24em;color:#fff;opacity:.85;text-transform:uppercase}
+body.fc-cine:not(.fc-rm) #fcEntrance.on .fe-n{animation:fcIn .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes fcIn{0%{transform:scale(1.5);opacity:0;letter-spacing:12px}100%{transform:none;opacity:1}}
+
+/* The hand-off, on the station's own card: score, total, progress, next arena. */
+body.fc-champ #warmNext{background:radial-gradient(70% 50% at 50% 38%,rgba(48,34,6,.92),#050402)!important;overflow:hidden}
+body.fc-champ #warmNext > *{position:relative;z-index:1}
+#fcSweep{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;opacity:.0;
+  background:linear-gradient(100deg,transparent 0%,var(--fc-a) 38%,var(--fc-b) 62%,transparent 100%)}
+body.fc-cine:not(.fc-rm) #warmNext.show #fcSweep{animation:fcSweep 1.1s cubic-bezier(.3,.7,.3,1) .15s both}
+@keyframes fcSweep{0%{transform:translateX(-110%);opacity:.0}25%{opacity:.38}100%{transform:translateX(110%);opacity:0}}
+body.fc-champ .wn-done{color:#FFE27A!important}
+body.fc-champ .wn-score{color:#fff!important;text-shadow:0 0 30px rgba(255,215,0,.55)}
+#fcTot{font:800 .62rem/1.2 'Outfit',Arial,sans-serif;letter-spacing:.3em;color:#c9b27a;margin:-14px 0 22px;text-transform:uppercase;pointer-events:none}
+#fcTot b{display:block;font-family:'Bebas Neue','AFX Anton',Impact,sans-serif;font-weight:400;font-size:1.9rem;letter-spacing:2px;color:#FFD700;margin-top:4px}
+#fcPr{display:none;margin:-10px 0 18px;padding:5px 14px;border-radius:999px;background:linear-gradient(90deg,#FFE27A,#FFB000);color:#1a0f02;
+  font:900 .62rem/1.2 'Outfit',Arial,sans-serif;letter-spacing:.2em;pointer-events:none}
+#fcPr.on{display:inline-block}
+body.fc-champ .wn-name{color:var(--fc-b,#FFD700)!important;text-shadow:0 0 30px var(--fc-b,#FFD700)!important}
+body.fc-champ .wn-dot.done{background:#FFD700!important}
+body.fc-champ .wn-dot.now{background:var(--fc-b,#FFD700)!important;box-shadow:0 0 10px var(--fc-b,#FFD700)!important}
+body.fc-champ .wn-go{background:linear-gradient(135deg,#FFF0A8,#FFD700 45%,#FFB000)!important;color:#1a0f02!important;box-shadow:0 8px 26px rgba(255,190,40,.35)}
+body.fc-cine:not(.fc-rm) #warmNext.show .wn-score{animation:fcPop .5s cubic-bezier(.2,1.5,.4,1) .1s both}
+@keyframes fcPop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
