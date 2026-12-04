@@ -229,8 +229,12 @@
 
   function startRun() {
     stopAudio();
+    /* The page already in the frame (the final page after PLAY AGAIN)
+       belongs to the run that just ended: it is noted as seen, so only
+       the new run's first station is judged. */
+    var prevDoc = null; try { prevDoc = $('frame').contentDocument; } catch (e) {}
     RUN = { state: 'running', expect: 0, done: [false, false, false, false], scores: [0, 0, 0, 0],
-            base: readRecords(), prevBest: readBest(), doc: null, skinned: false, entranceAt: 0, recorded: false, pr: [false, false, false, false] };
+            base: readRecords(), prevBest: readBest(), doc: prevDoc, skinned: false, entranceAt: 0, recorded: false, pr: [false, false, false, false] };
     SS.set(KEY_ON, '1'); SS.del(KEY_SC);
     show('stage');
     nav(ST[0].file + '?warm=1' + (SEG ? '&seg=' + SEG : ''));
@@ -447,8 +451,11 @@
   function finFrame(now) { finDraw((now - fin.t0) / 1000); fin.raf = requestAnimationFrame(finFrame); }
   function finStop() { if (fin.raf) cancelAnimationFrame(fin.raf); fin.raf = 0; }
 
-  $('finAgain').addEventListener('click', function () { if ($('finAgain').disabled) return; audioUnlock(); startRun(); });
-  $('enAgain').addEventListener('click', function () { audioUnlock(); startRun(); });
+  /* PLAY AGAIN goes back to the championship start screen; a new
+     championship begins only when START CHAMPIONSHIP is pressed. */
+  function toStart() { stopAudio(); blank(); paintStart(); show('start'); }
+  $('finAgain').addEventListener('click', function () { if ($('finAgain').disabled) return; toStart(); });
+  $('enAgain').addEventListener('click', toStart);
 
   /* The shell itself restored by the Back gesture: a run never resumes. */
   window.addEventListener('pageshow', function (e) {
