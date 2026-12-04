@@ -101,7 +101,7 @@ section{position:relative}
 .acard .go{margin-left:auto;font-weight:900;color:var(--gold);font-size:1.2rem}
 
 footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));text-align:center;color:#8d826a;font-size:.78rem;border-top:1px solid rgba(255,255,255,.06)}
-footer img{height:34px;margin-bottom:12px}footer b{color:var(--gold)}
+footer img{height:34px;margin-bottom:12px}.foot-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin:10px 0}.foot-legal a{color:#d8ccb0;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}footer b{color:var(--gold)}
 
 /* desktop */
 @media (min-width:900px){
