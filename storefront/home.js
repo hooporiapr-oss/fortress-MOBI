@@ -11,7 +11,10 @@
   function f(now){var W=cv.width/r,H=cv.height/r,t=still?2.4:(now-t0)/1000,desk=W>=900;
     x.setTransform(r,0,0,r,0,0);
     CHAMP.stage(x,W,H,t,{crowd:.8,floor:1,beams:[1,1,1,1],gold:.35});
-    var sz=desk?Math.min(H*.5,460):Math.min(W*.56,H*.25),cx=desk?W*.72:W/2,base=desk?H*.74:H*.36;
+    var sz,cx,base;if(desk){sz=Math.min(H*.5,460);cx=W*.72;base=H*.74}else{
+      /* the trophy always sits above the hero text, whatever the screen height */
+      var top=document.querySelector('.hero .inner').getBoundingClientRect().top-cv.getBoundingClientRect().top;
+      base=Math.min(H*.3,top-8);sz=Math.max(90,Math.min(W*.5,H*.21,(base-12)/1.02));cx=W/2}
     CHAMP.rays(x,cx,base-sz*.62,Math.max(W,H)*.7,t,.75);
     CHAMP.trophy(x,cx,base,sz,t,{glow:1});
     if(!still)CHAMP.drawConfetti(x,W,H,t,conf,.55);
@@ -27,7 +30,7 @@ var EN={nGames:'GAMES',nFilm:'TRAILER',nProg:'PROGRAMS',login:'LOG IN',presents:
  rpS:'HEAR THE CHAIN. DROP IT.',rpP:'Every spot has its own note. The chain grows song after song: listen, replay it and don’t miss one.',
  ftS:'FOLLOW THE SEQUENCE. ONE MORE EVERY ROUND.',ftP:'Five balls in the gold arena. Watch which one lights up, repeat the sequence and defend the fortress round after round.',playG:'PLAY →',
  fourK:'THE SIGNATURE COMPETITION',fourEd:'CHAMPIONSHIP EDITION',fourP:'Four 60-second stations, one after another. A championship entrance, cinematic transitions, a live scoreboard, the grand finale and the golden trophy. Your best championship total is kept on your device.',enter4:'▶ ENTER THE CHAMPIONSHIP',
- j1:'THE ENTRANCE',j2:'STATION 1 OF 4',j3:'THE SCOREBOARD',j4:'THE HAND-OFF',j5:'THE TROPHY',filmK:'THE TRAILER',filmH:'WATCH THE CHAMPIONSHIP',filmC:'Tap to watch · 72 seconds',
+ j1:'THE ENTRANCE',j2:'STATION 1 OF 4',j3:'THE SCOREBOARD',j4:'THE HAND-OFF',j5:'THE TROPHY',filmK:'THE TRAILER',filmH:'WATCH THE CHAMPIONSHIP',filmC:'Tap to watch · 75 seconds',pos1:'BASKETBALL BEYOND THE COURT.',pos2:'FOR EVERYONE. EVERY DAY.',pos1f:'BASKETBALL BEYOND THE COURT.',
  progK:'FOR PLAYERS AND PROGRAMS',progH:'GET ACCESS',progP:'Access-code licences for players, teams, clubs, academies, schools, municipalities and sponsors. Introductory prices.',skip:'Skip to content',enter4n:'Log in with your access code and choose THE FOUR in the lobby.',askN:'Opens an email to gostardigital@gmail.com. This is an inquiry, not a purchase: nothing is charged here.',cont:'▶ CONTINUE PLAYING',contS:'▶ CONTINUE',ask1:'ASK ABOUT THIS PLAN →',
  tax:'Licences cover the software. On-site organization, travel, equipment, staffing, venue and prizes are not included and are quoted separately. Prices in US dollars; IVU applies in Puerto Rico. Existing contracts and codes are honoured until they expire.',
  askH:'BRING HOOPORIA TO YOUR PROGRAM',askP:'Ask for a demo or a quote for your team, club, academy, school, municipality — or as a sponsor.',askB:'REQUEST A DEMO',
