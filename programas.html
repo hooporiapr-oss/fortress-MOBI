@@ -62,7 +62,7 @@ footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom));text-align:center
 <body>
 <div class="wrap">
   <header>
-    <a href="index.html"><img src="brand/hooporia-logo.svg" alt="Hooporia — Cada punto cuenta · Every point counts"></a>
+    <a href="index.html"><img id="pgLogo" src="brand/hooporia-wordmark.svg" alt="Hooporia — Baloncesto más allá de la cancha"></a>
     <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div>
   </header>
 
@@ -146,7 +146,7 @@ const FAQ={es:[['¿Qué es un "dispositivo"?','Cada teléfono, tableta o computa
 let L='es';try{if(localStorage.getItem('rp-lang')==='en')L='en'}catch(e){}
 const $=id=>document.getElementById(id);
 function render(){
-  const t=T[L];document.documentElement.lang=L;document.title='Hooporia · '+(L==='es'?'Para programas':'For programs');
+  const t=T[L];document.documentElement.lang=L;if($('pgLogo'))$('pgLogo').alt=(L==='en'?'Hooporia — Basketball beyond the court':'Hooporia — Baloncesto más allá de la cancha');document.title='Hooporia · '+(L==='es'?'Para programas':'For programs');
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
   document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
   $('feats').innerHTML=FEATS[L].map(f=>'<div class="feat"><h3>'+f[0]+'</h3><p>'+f[1]+'</p></div>').join('');

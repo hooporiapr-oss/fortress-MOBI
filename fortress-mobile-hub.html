@@ -180,7 +180,7 @@ body{background:radial-gradient(120% 60% at 50% -10%,#2a1a07 0%,var(--hx-black) 
 <button id="sound-toggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle beat">🔊</button>
 <div id="hub">
   <header class="hx-top">
-    <img class="hx-logo" src="brand/hooporia-logo.svg" alt="Hooporia — Cada punto cuenta · Every point counts">
+    <img class="hx-logo" src="brand/hooporia-wordmark.svg" alt="Hooporia — Baloncesto más allá de la cancha">
     <div class="hx-lang" role="group" aria-label="Language"><button type="button" data-hl="es">ES</button><button type="button" data-hl="en">EN</button></div>
   </header>
   <div class="hub-head">
@@ -345,6 +345,7 @@ function esc(v){return String(v).replace(/[&<>"']/g,function(c){return{'&':'&amp
 function render(){
   var t=T[L], R=rec(), total=0; ['recall','recognition','replay','fortress','reset'].forEach(function(k){ total+=(R[k]&&R[k].plays)||0 });
   document.documentElement.lang=L;
+  var hxl=document.querySelector('.hx-logo'); if(hxl) hxl.alt=(L==='en'?'Hooporia — Basketball beyond the court':'Hooporia — Baloncesto más allá de la cancha');
   Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(e){ e.textContent=t[e.getAttribute('data-t')] });
   Array.prototype.forEach.call(document.querySelectorAll('[data-hl]'),function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-hl')===L)) });
   document.getElementById('hx-tabs').innerHTML=['all','vision','combo','clutch','challenge'].map(function(c){return '<button type="button" role="tab" data-c="'+c+'" aria-selected="'+(c===cat)+'">'+t.cat[c]+'</button>'}).join('');
