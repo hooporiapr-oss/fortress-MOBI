@@ -61,7 +61,10 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 /* menu */
 .top{width:100%;max-width:760px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .mini{font-size:12px;letter-spacing:.45em;color:var(--mute)}
-.chips{display:flex;gap:8px}
+.chips{display:flex;gap:8px}.top{flex-wrap:wrap;row-gap:8px}.top .chips{margin-left:auto}
+.chip.home{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;letter-spacing:.08em;color:#FFD27A;border-color:rgba(255,154,26,.75);box-shadow:0 0 16px rgba(255,154,26,.18)}
+.homebtn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-size:17px;letter-spacing:.08em;color:#FFD27A;text-decoration:none;border:1px solid rgba(255,154,26,.35)}
+@media (max-width:420px){.chip{font-size:14px;padding:0 12px}}
 .chip{min-height:48px;padding:0 16px;white-space:nowrap;border-radius:999px;border:1px solid rgba(255,154,26,.45);background:rgba(22,13,6,.55);font-size:16px;color:var(--ivory)}
 .card{width:100%;max-width:640px;text-align:center;padding:18px 6px}
 .kick{font-size:13px;letter-spacing:.42em;text-indent:.42em;color:var(--gold2)}
@@ -173,7 +176,7 @@ th{font-size:12px;letter-spacing:.15em;color:var(--mute);font-weight:600;text-tr
 
 <!-- MENU -->
 <section class="screen" id="menu">
-  <div class="top"><div class="mini">HOOPORIA™</div><div class="chips"><button class="chip" id="soundM"></button><button class="chip langBtn"></button></div></div>
+  <div class="top"><a class="chip home" id="homeM" href="/" data-t="home"></a><div class="chips"><button class="chip" id="soundM"></button><button class="chip langBtn"></button></div></div>
   <div class="mid"><div class="card">
     <div class="kick" data-t="kicker"></div>
     <div class="logo mid">HOOPORIA<span class="tm">™</span></div>
@@ -206,7 +209,7 @@ th{font-size:12px;letter-spacing:.15em;color:var(--mute);font-weight:600;text-tr
 <!-- PAUSE -->
 <div class="ov" id="pause" role="dialog" aria-modal="true"><div class="panel">
   <h2 data-t="paused"></h2><p data-t="pausedSub"></p>
-  <div class="row"><button class="primary" id="resume" data-t="resume"></button><button id="restartP" data-t="restart"></button><button id="menuP" data-t="menu"></button></div>
+  <div class="row"><button class="primary" id="resume" data-t="resume"></button><button id="restartP" data-t="restart"></button><button id="menuP" data-t="menu"></button><a class="homebtn" href="/" data-t="home"></a></div>
 </div></div>
 
 <!-- FINALE -->
@@ -219,7 +222,7 @@ th{font-size:12px;letter-spacing:.15em;color:var(--mute);font-weight:600;text-tr
     <div><span data-t="accuracyLabel"></span><strong id="fA"></strong></div>
   </div>
   <div id="fBadge"></div><div class="bestline" id="fBest"></div>
-  <div class="row"><button class="primary" id="again" data-t="again"></button><button id="menuF" data-t="menu"></button></div>
+  <div class="row"><button class="primary" id="again" data-t="again"></button><button id="menuF" data-t="menu"></button><a class="homebtn" href="/" data-t="home"></a></div>
 </div></div>
 
 <!-- RESULTS -->
@@ -244,7 +247,7 @@ th{font-size:12px;letter-spacing:.15em;color:var(--mute);font-weight:600;text-tr
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T={
-en:{kicker:'CINEMATIC VIDEO GAMING',subtitle:'INFINITY · THE ARENA',presents:'GOSTAR DIGITAL PRESENTS',skip:'SKIP',
+en:{kicker:'CINEMATIC VIDEO GAMING',subtitle:'INFINITY · THE ARENA',presents:'GOSTAR DIGITAL PRESENTS',skip:'SKIP',home:'‹ BACK TO HOME',
  lead:'Numbered basketballs orbit center court. Find them in order, from 1 to the last — every one you find is a swish.',
  levelLabel:'Basketballs',speedLabel:'Motion',directionLabel:'Direction',speeds:['Still','Very slow','Slow','Moderate'],directions:['Clockwise','Counterclockwise'],
  start:'BEGIN',history:'Your results',findLabel:'Find',progressLabel:'Progress',timeLabel:'Time',accuracyLabel:'Accuracy',
@@ -254,7 +257,7 @@ en:{kicker:'CINEMATIC VIDEO GAMING',subtitle:'INFINITY · THE ARENA',presents:'G
  note:'If the motion feels uncomfortable, choose Still. Your results stay on this device only.',
  empty:'No completed rounds yet.',clear:'Clear results',confirm:'Tap again to clear all results on this device',close:'CLOSE',
  headers:['Balls','Motion','Time','Accuracy'],soundOn:'♪ Sound on',soundOff:'♪ Sound off',lang:'Español'},
-es:{kicker:'VIDEOJUEGOS CINEMATOGRÁFICOS',subtitle:'INFINITY · LA ARENA',presents:'GOSTAR DIGITAL PRESENTA',skip:'SALTAR',
+es:{kicker:'VIDEOJUEGOS CINEMATOGRÁFICOS',subtitle:'INFINITY · LA ARENA',presents:'GOSTAR DIGITAL PRESENTA',skip:'SALTAR',home:'‹ VOLVER AL INICIO',
  lead:'Balones numerados giran alrededor del centro de la cancha. Encuéntralos en orden, del 1 al último: cada uno que encuentras es un swish.',
  levelLabel:'Balones',speedLabel:'Movimiento',directionLabel:'Dirección',speeds:['Fijo','Muy lento','Lento','Moderado'],directions:['Horario','Antihorario'],
  start:'COMENZAR',history:'Tus resultados',findLabel:'Busca',progressLabel:'Progreso',timeLabel:'Tiempo',accuracyLabel:'Precisión',
