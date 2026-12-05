@@ -4,155 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050402">
-<title>Términos de Uso · HOOPORIA · Gostar Digital LLC</title>
-<meta name="description" content="HOOPORIA Terms of Use / Términos de Uso — Gostar Digital LLC">
+<title>Términos de Uso · Terms of Use · HOOPORIA</title>
 <link rel="icon" href="brand/hooporia-icon.svg" type="image/svg+xml">
-<style>@font-face{font-family:Anton;src:url(arena/anton.woff2) format("woff2");font-display:swap}
-:root{--ink:#050402;--panel:#0f0d09;--line:#2a2418;--tx:#efe8d6;--mu:#b9ab8a;--gold:#FFC233;--or:#FF7A1A}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ink);color:var(--tx);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-a{color:var(--gold)}a:hover{color:#ffe27a}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header.top{border-bottom:1px solid var(--line);padding:14px 0}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header.top img{display:block;height:30px;width:auto}
-.lang{display:flex;gap:6px}
-.lang button{background:none;border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:8px 14px;min-height:44px;font:600 14px/1 inherit;cursor:pointer}
-.lang button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
-h1{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;font-size:clamp(34px,7vw,54px);line-height:1.05;margin:34px 0 6px;background:linear-gradient(#FFE27A,#FFC233 55%,#FF7A1A);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:19px;margin:34px 0 8px;color:#fff}
-h3{font-size:16px;margin:20px 0 6px;color:#fff}
-.meta{color:var(--mu);font-size:14px;margin:0 0 20px}
-.draft{border:1px dashed var(--or);color:#ffd2b0;border-radius:10px;padding:12px 14px;font-size:14px;margin:18px 0}
-.pending{background:#3a2208;color:#ffc58f;border-radius:4px;padding:0 4px}
-.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0}
-.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
-@media(max-width:600px){.toc ol{columns:1}}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:var(--panel);color:#fff}
-.box{overflow-x:auto}
-li{margin:4px 0}
-footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 34px;color:var(--mu);font-size:13px;text-align:center}
-footer nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:10px}
-footer nav a{color:var(--tx);text-decoration:none;padding:10px 4px}
-footer nav a:hover{color:var(--gold)}
-footer .co{letter-spacing:.14em;font-size:11px;margin-top:6px}
-[lang=en] .es,[lang=es] .en{display:none}
-@media print{body{background:#fff;color:#000}h1{color:#000;background:none}.lang,.draft{display:none}a{color:#000}[lang] .es,[lang] .en{display:block}}
+<style>
+@font-face{font-family:Anton;src:url(arena/anton.woff2) format('woff2');font-display:swap}
+:root{--gold:#FFD700;--ink:#050402;--mu:#b9ab8a;--line:rgba(255,215,0,.22)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(255,176,0,.16),transparent 55%) no-repeat,var(--ink);color:#f3ead2;font:18px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+.top{position:sticky;top:0;z-index:5;background:rgba(5,4,2,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,215,0,.12)}
+.top .in{max-width:820px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;gap:8px}
+.top img{height:28px;width:auto;display:block}.sp{flex:1}
+.chip{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#100c04;color:#cfc4ad;font:900 13px/1 inherit;letter-spacing:.08em;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;white-space:nowrap}
+.chip.on{background:var(--gold);color:#1a0f02}
+.beams{display:flex;height:3px}.beams i{flex:1}
+main{max-width:820px;margin:0 auto;padding:34px 18px calc(56px + env(safe-area-inset-bottom))}
+.k{font-weight:900;font-size:12px;letter-spacing:.36em;color:var(--gold)}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.08;padding-top:.14em;font-size:clamp(42px,9vw,72px);margin-top:4px;background:linear-gradient(180deg,#FFF0A8,#FFD700 45%,#FFB000 75%,#FF7A1A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eff{margin-top:12px;color:var(--mu);font-weight:700;letter-spacing:.06em;font-size:15px}
+.lead{margin-top:18px;font-size:20px;color:#fff}
+h2{margin-top:30px;font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.04em;font-size:24px;color:var(--gold)}
+p{margin-top:8px}
+footer{max-width:820px;margin:0 auto;padding:22px 18px calc(30px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08);color:#8d826a;font-size:14px;text-align:center}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-bottom:8px}footer nav a{color:#f3ead2;text-decoration:none;padding:10px 2px}footer b{color:var(--gold)}
+[data-l]{display:none}html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
+html[lang=es] .chip [data-l=es],html[lang=en] .chip [data-l=en],html[lang=es] footer nav [data-l=es],html[lang=en] footer nav [data-l=en]{display:inline}
+@media print{.top{position:static}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a href="./" aria-label="HOOPORIA"><img src="brand/hooporia-wordmark.svg" alt="Hooporia" width="138" height="30"></a>
-<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">Español</button><button type="button" data-l="en" aria-pressed="false">English</button></div></div></header>
-<main class="wrap">
-<div class="es">
-<h1>Términos de Uso</h1>
-<p class="meta">HOOPORIA™ · Gostar Digital LLC · Última actualización: 4 de diciembre de 2026</p>
-
-<h2>1. Quiénes somos</h2>
-<p>HOOPORIA™ es una plataforma de videojuegos de baloncesto ofrecida por <b>Gostar Digital LLC</b>, compañía de responsabilidad limitada de Puerto Rico (PO Box 1980-345, Loíza, Puerto Rico 00772; gostardigital@gmail.com). Estos Términos aplican a hooporia.com, hooporia.mobi, los juegos, Coach View y los servicios de HOOPORIA (el "Servicio"). Al usar el Servicio, o al pagar una licencia, usted acepta estos Términos.</p>
-
-<h2>2. Licencias y códigos</h2>
-<ul>
-<li>El acceso se da con códigos de licencia. Cada plan indica cuántos jugadores, dispositivos y códigos de coach incluye y por cuánto tiempo.</li>
-<li>Los códigos se activan solo después de que el pago esté verificado.</li>
-<li>Los códigos son para el uso de su organización o familia. No los venda, publique ni comparta fuera de lo que incluye su plan.</li>
-<li>Si usa el Servicio en nombre de una escuela, club, academia, municipio u otra organización, declara que tiene autoridad para aceptar estos Términos en su nombre.</li>
-</ul>
-
-<h2>3. Precios y pagos</h2>
-<ul>
-<li>Los precios son los de la factura o la propuesta aprobada. Los pagos se procesan por Stripe. Gostar Digital no guarda números de tarjeta.</li>
-<li>Las licencias se pagan por adelantado y no son reembolsables, excepto cargos duplicados o erróneos, o cuando la ley lo exija.</li>
-<li>Los impuestos aplicables (como el IVU) se añaden según la ley.</li>
-</ul>
-
-<h2>4. Uso aceptable</h2>
-<p>No use el Servicio para fines ilegales, no intente acceder a cuentas o datos ajenos, no interfiera con su funcionamiento ni copie o revenda los juegos. Podemos suspender códigos que se usen en violación de estos Términos.</p>
-
-<h2>5. Menores de edad</h2>
-<p>HOOPORIA es para jugadores de todas las edades, con supervisión de un adulto para los menores. Los perfiles con nombre y edad son solo para jugadores de 13 años o más. No guardamos el nombre ni la edad de menores de 13 años. Vea la <a href="privacy.html">Política de Privacidad</a>.</p>
-
-<h2>6. Propiedad intelectual</h2>
-<p>HOOPORIA™, GOSTAR DIGITAL™, BASKETBALL BEYOND THE COURT™, BALONCESTO MÁS ALLÁ DE LA CANCHA™ y los juegos, películas, música, arte, logotipos y código son de Gostar Digital LLC, excepto componentes de terceros usados bajo sus propias licencias (como tipografías de código abierto). La licencia le da derecho a usar el Servicio, no a ser dueño de él.</p>
-
-<h2>7. Sin garantías</h2>
-<p>El Servicio se ofrece "tal como está". Hacemos lo posible por mantenerlo disponible, pero no garantizamos que funcione sin interrupciones ni errores. Los juegos son entretenimiento y práctica; no son consejo médico ni de entrenamiento físico.</p>
-
-<h2>8. Límite de responsabilidad</h2>
-<p>En la medida que la ley lo permita, la responsabilidad total de Gostar Digital por cualquier reclamación está limitada a lo que usted pagó por la licencia en los 12 meses anteriores. Nada en estos Términos limita derechos que la ley no permite limitar.</p>
-
-<h2>9. Cambios</h2>
-<p>Podemos actualizar estos Términos. Publicaremos la versión nueva en esta página con su fecha. Los cambios importantes se avisarán a los clientes con licencia activa.</p>
-
-<h2>10. Ley aplicable</h2>
-<p>Estos Términos se rigen por las leyes de Puerto Rico y la ley federal de Estados Unidos aplicable.</p>
-
-<h2>11. Contacto</h2>
-<p>Gostar Digital LLC · PO Box 1980-345, Loíza, Puerto Rico 00772 · <a href="mailto:gostardigital@gmail.com">gostardigital@gmail.com</a></p>
+<header class="top"><div class="in"><a href="home.html" aria-label="HOOPORIA"><img src="brand/hooporia-wordmark.svg" alt="Hooporia" width="128" height="28"></a><span class="sp"></span>
+<a class="chip" href="home.html"><span data-l="es">⌂ INICIO</span><span data-l="en">⌂ HOME</span></a><button type="button" class="chip" data-set="es">ES</button><button type="button" class="chip" data-set="en">EN</button></div>
+<div class="beams" aria-hidden="true"><i style="background:#FF7A1A"></i><i style="background:#22E5FF"></i><i style="background:#B6FF3B"></i><i style="background:#FFD700"></i></div></header>
+<main>
+<div data-l="es">
+<div class="k">HOOPORIA™ · GOSTAR DIGITAL LLC</div>
+<h1>TÉRMINOS DE USO</h1>
+<p class="eff">Vigentes desde el 5 de diciembre de 2026</p>
+<p class="lead">HOOPORIA es una plataforma de videojuegos cinematográficos de baloncesto para adultos, operada por Gostar Digital LLC, PO Box 1980-345, Loíza, Puerto Rico 00772. Al usar hooporia.com, hooporia.mobi, los juegos o Coach View, o al pagar una licencia, aceptas estos términos.</p>
+<h2>1. Solo adultos</h2><p>HOOPORIA es para personas de 18 años o más. Al crear tu perfil de jugador confirmas que tienes 18 años o más. Nuestros servidores no aceptan registros de jugadores menores de 18 años.</p>
+<h2>2. Licencias y códigos de acceso</h2><p>El acceso se da con códigos de licencia. Cada licencia indica cuántos jugadores, dispositivos y códigos de coach incluye, y por cuánto tiempo. Los códigos se activan solo cuando el pago está verificado. No vendas, publiques ni compartas tus códigos fuera de lo que incluye tu licencia. Si compras para un club, academia, escuela, municipio u otra organización, confirmas que tienes autoridad para aceptar estos términos en su nombre.</p>
+<h2>3. Precios y pagos</h2><p>Los precios son los publicados o los de tu factura aprobada, en dólares, más IVU cuando aplique. Pagas por adelantado con Stripe, ATH Móvil Business, transferencia bancaria o cheque. No hacemos cargos automáticos recurrentes. Las licencias no son reembolsables, excepto por cargos duplicados o erróneos, o cuando la ley lo exija. Las licencias cubren el software; organización en sitio, viajes, equipo, personal, lugar y premios se cotizan aparte.</p>
+<h2>4. Uso aceptable</h2><p>No uses el servicio para fines ilegales, no intentes entrar a cuentas o datos ajenos, no interfieras con su funcionamiento y no copies ni revendas los juegos. Podemos suspender códigos usados en contra de estos términos.</p>
+<h2>5. Entretenimiento</h2><p>Los juegos son entretenimiento. No son consejo médico, de salud ni de entrenamiento físico. HOOPORIA no tiene tablas de posiciones ni rankings públicos.</p>
+<h2>6. Nuestro contenido</h2><p>HOOPORIA™, GOSTAR DIGITAL™, BALONCESTO MÁS ALLÁ DE LA CANCHA™, los juegos, el tráiler, la música, el arte y el código pertenecen a Gostar Digital LLC. Tu licencia te permite usarlos; no te da su propiedad.</p>
+<h2>7. Disponibilidad y responsabilidad</h2><p>El servicio se ofrece tal cual. Trabajamos para mantenerlo disponible, pero puede tener interrupciones o errores. En la medida que la ley lo permita, nuestra responsabilidad se limita a lo que pagaste por tu licencia en los últimos 12 meses.</p>
+<h2>8. Cambios, ley aplicable y contacto</h2><p>Publicaremos cualquier cambio en esta página con su fecha y avisaremos a los clientes con licencia activa de los cambios importantes. Estos términos se rigen por las leyes de Puerto Rico. Contacto: <a href="mailto:gostardigital@gmail.com">gostardigital@gmail.com</a>.</p>
 </div>
-
-<div class="en">
-<h1>Terms of Use</h1>
-<p class="meta">HOOPORIA™ · Gostar Digital LLC · Last updated: December 4, 2026</p>
-
-<h2>1. Who we are</h2>
-<p>HOOPORIA™ is a basketball video game platform offered by <b>Gostar Digital LLC</b>, a Puerto Rico limited liability company (PO Box 1980-345, Loíza, Puerto Rico 00772; gostardigital@gmail.com). These Terms apply to hooporia.com, hooporia.mobi, the games, Coach View and the HOOPORIA services (the "Service"). By using the Service, or by paying for a licence, you accept these Terms.</p>
-
-<h2>2. Licences and codes</h2>
-<ul>
-<li>Access is given through licence codes. Each plan states how many players, devices and coach codes it includes, and for how long.</li>
-<li>Codes are activated only after payment is verified.</li>
-<li>Codes are for your organization or family. Do not sell, post or share them beyond what your plan includes.</li>
-<li>If you use the Service on behalf of a school, club, academy, municipality or other organization, you confirm you have authority to accept these Terms for it.</li>
-</ul>
-
-<h2>3. Prices and payment</h2>
-<ul>
-<li>Prices are those on the approved invoice or proposal. Payments are processed by Stripe. Gostar Digital does not store card numbers.</li>
-<li>Licences are paid in advance and are non-refundable, except for duplicate or erroneous charges, or where the law requires a refund.</li>
-<li>Applicable taxes (such as IVU) are added as the law requires.</li>
-</ul>
-
-<h2>4. Acceptable use</h2>
-<p>Do not use the Service for unlawful purposes, try to access other people's accounts or data, interfere with how it works, or copy or resell the games. We may suspend codes used in breach of these Terms.</p>
-
-<h2>5. Minors</h2>
-<p>HOOPORIA is for players of all ages, with adult supervision for minors. Profiles with a name and age are only for players aged 13 or older. We do not store the name or age of children under 13. See the <a href="privacy.html">Privacy Policy</a>.</p>
-
-<h2>6. Intellectual property</h2>
-<p>HOOPORIA™, GOSTAR DIGITAL™, BASKETBALL BEYOND THE COURT™, BALONCESTO MÁS ALLÁ DE LA CANCHA™ and the games, films, music, art, logos and code belong to Gostar Digital LLC, except third-party components used under their own licences (such as open-source fonts). Your licence lets you use the Service; it does not give you ownership of it.</p>
-
-<h2>7. No warranties</h2>
-<p>The Service is provided "as is". We work to keep it available, but we do not guarantee it will run without interruptions or errors. The games are entertainment and practice; they are not medical or physical-training advice.</p>
-
-<h2>8. Limitation of liability</h2>
-<p>To the extent the law allows, Gostar Digital's total liability for any claim is limited to what you paid for the licence in the previous 12 months. Nothing in these Terms limits rights that the law does not allow to be limited.</p>
-
-<h2>9. Changes</h2>
-<p>We may update these Terms. We will post the new version on this page with its date. Customers with an active licence will be told about important changes.</p>
-
-<h2>10. Governing law</h2>
-<p>These Terms are governed by the laws of Puerto Rico and applicable United States federal law.</p>
-
-<h2>11. Contact</h2>
-<p>Gostar Digital LLC · PO Box 1980-345, Loíza, Puerto Rico 00772 · <a href="mailto:gostardigital@gmail.com">gostardigital@gmail.com</a></p>
+<div data-l="en">
+<div class="k">HOOPORIA™ · GOSTAR DIGITAL LLC</div>
+<h1>TERMS OF USE</h1>
+<p class="eff">Effective December 5, 2026</p>
+<p class="lead">HOOPORIA is a cinematic basketball video game platform for adults, operated by Gostar Digital LLC, PO Box 1980-345, Loíza, Puerto Rico 00772. By using hooporia.com, hooporia.mobi, the games or Coach View, or by paying for a licence, you accept these terms.</p>
+<h2>1. Adults only</h2><p>HOOPORIA is for people aged 18 or older. By creating your player profile you confirm that you are 18 or older. Our servers do not accept records for players under 18.</p>
+<h2>2. Licences and access codes</h2><p>Access is given through licence codes. Each licence states how many players, devices and coach codes it includes, and for how long. Codes are activated only once payment is verified. Do not sell, post or share your codes beyond what your licence includes. If you buy for a club, academy, school, municipality or other organization, you confirm you have authority to accept these terms for it.</p>
+<h2>3. Prices and payment</h2><p>Prices are those published or on your approved invoice, in US dollars, plus IVU where it applies. You pay in advance by Stripe, ATH Móvil Business, bank transfer or check. There are no automatic recurring charges. Licences are non-refundable, except for duplicate or erroneous charges, or where the law requires a refund. Licences cover the software; on-site organization, travel, equipment, staff, venue and prizes are quoted separately.</p>
+<h2>4. Acceptable use</h2><p>Do not use the service for unlawful purposes, try to access other people's accounts or data, interfere with how it works, or copy or resell the games. We may suspend codes used in breach of these terms.</p>
+<h2>5. Entertainment</h2><p>The games are entertainment. They are not medical, health or physical-training advice. HOOPORIA has no public leaderboards or rankings.</p>
+<h2>6. Our content</h2><p>HOOPORIA™, GOSTAR DIGITAL™, BASKETBALL BEYOND THE COURT™, the games, trailer, music, art and code belong to Gostar Digital LLC. Your licence lets you use them; it does not give you ownership.</p>
+<h2>7. Availability and liability</h2><p>The service is provided as is. We work to keep it available, but it may have interruptions or errors. To the extent the law allows, our liability is limited to what you paid for your licence in the previous 12 months.</p>
+<h2>8. Changes, law and contact</h2><p>We will post any change on this page with its date and tell customers with an active licence about important changes. These terms are governed by the laws of Puerto Rico. Contact: <a href="mailto:gostardigital@gmail.com">gostardigital@gmail.com</a>.</p>
 </div>
-
 </main>
-<footer><div class="wrap">
-<nav aria-label="Legal"><a href="terms.html"><span class="es">Términos de Uso</span><span class="en">Terms of Use</span></a><a href="privacy.html"><span class="es">Política de Privacidad</span><span class="en">Privacy Policy</span></a><a href="mailto:gostardigital@gmail.com"><span class="es">Contacto</span><span class="en">Contact</span></a><a href="./"><span class="es">Inicio</span><span class="en">Home</span></a></nav>
-<div>HOOPORIA™ · <span class="es">BALONCESTO MÁS ALLÁ DE LA CANCHA.</span><span class="en">BASKETBALL BEYOND THE COURT.</span></div>
-<div class="co">GOSTAR DIGITAL LLC · CINEMATIC INTERACTIVE VIDEO GAMES</div>
-<div style="margin-top:6px">© 2026 Gostar Digital LLC · PO Box 1980-345, Loíza, Puerto Rico 00772</div>
-</div></footer>
-<script>
-(function(){var h=document.documentElement,b=document.querySelectorAll('.lang button');
-function set(l){h.lang=l;b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.l===l)});document.title=document.querySelector('.'+l+' h1').textContent+' · HOOPORIA · Gostar Digital LLC'}
-var q=/[?&]lang=(en|es)/.exec(location.search);set(q?q[1]:'es');
-b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.l)})});})();
-</script>
+<footer><nav><a href="terms.html"><span data-l="es">Términos de Uso</span><span data-l="en">Terms of Use</span></a><a href="privacy.html"><span data-l="es">Política de Privacidad</span><span data-l="en">Privacy Policy</span></a><a href="mailto:gostardigital@gmail.com"><span data-l="es">Contacto</span><span data-l="en">Contact</span></a></nav>
+HOOPORIA™ · Powered by <b>GOSTAR DIGITAL</b> · © 2026 Gostar Digital LLC</footer>
+<script>(function(){var h=document.documentElement,b=document.querySelectorAll('[data-set]');
+function set(l){h.lang=l;b.forEach(function(x){x.classList.toggle('on',x.dataset.set===l);x.setAttribute('aria-pressed',String(x.dataset.set===l))});try{localStorage.setItem('rp-lang',l)}catch(e){}}
+var q=/[?&]lang=(en|es)/.exec(location.search),l='es';try{if(localStorage.getItem('rp-lang')==='en')l='en'}catch(e){}set(q?q[1]:l);
+b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.set)})});})();</script>
 </body>
 </html>
