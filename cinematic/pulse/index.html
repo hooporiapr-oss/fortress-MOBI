@@ -163,6 +163,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <div class="flabel" data-t="tempoLabel"></div>
     <div class="tempos" id="tempos"></div>
     <button class="go" id="start" data-t="start"></button>
+    <div id="gsBadge"></div>
     <div class="note" data-t="note"></div>
     <div class="powered">HOOPORIA™ · CINEMATIC VIDEO GAMING<br>A GOSTAR DIGITAL™ PRODUCTION</div>
   </div></div>
@@ -197,6 +198,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <div class="row"><a class="homebtn" href="/" data-t="home"></a></div>
 </div>
 
+<script src="/store/store.js" data-brand="hooporia" data-mode="test" data-api="gostar-store-test" data-legal="/cinematic/"></script>
 <script>
 (function(){
 'use strict';
@@ -357,7 +359,7 @@ function tap(i){if(paused)return;if(state!=='answer'){if(state!=='call'&&ac())cr
     if(pos===seq.length){state='clear';swish(AC.currentTime,.18);pads.forEach(function(p){p.disabled=true});score+=50*round;hud();phase(t('clear'));$('coreT').textContent=t('clear');
       /* the answered phrase plays back as a melody over the band */
       var at=AC.currentTime+beatDur*.5;seq.forEach(function(x,k){crystal(x,at+k*beatDur*.25,.1)});
-      later(beatDur*2000,function(){if(round>=ROUNDS){finish(true);return}round++;hud();seq=newSeq(2+round);playCall(2)})}}
+      later(beatDur*2000,function(){if(round>=4&&window.GostarStore&&!GostarStore.owns('pulse')){quit();GostarStore.open('pulse',{preview:true});return}if(round>=ROUNDS){finish(true);return}round++;hud();seq=newSeq(2+round);playCall(2)})}}
   else{state='miss';chain=0;lives--;hud();pads[i].classList.add('wrong');setTimeout(function(){pads[i].classList.remove('wrong')},450);
     osc(40,AC.currentTime,.4,.2,'square',500,0,master);osc(41,AC.currentTime,.4,.14,'sawtooth',400,0,master);flash(seq[pos],500);pads.forEach(function(p){p.disabled=true});
     if(layer>0){layer=Math.max(0,layer-1);layersUI()}
@@ -371,6 +373,7 @@ function finish(encore){state='done';clearLater();var res=saveBest(BPM,score);
     var r=(encore?ROUNDS:round-1),rk=r>=12?4:r>=9?3:r>=6?2:r>=3?1:0;$('fRank').textContent=t('ranks')[rk];openOv('finale')})}
 function pause(){if(state==='idle'||state==='done'||paused)return;paused=true;clearLater();stopClock();pads.forEach(function(p){p.disabled=true});openOv('pause')}
 function resume(){if(!paused)return;closeOv('pause');paused=false;startClock();phase(t('listen'));later(300,function(){playCall(2)})}
+if(window.GostarStore)setTimeout(function(){GostarStore.badge(document.getElementById('gsBadge'),'pulse')},0);
 function quit(){paused=false;state='idle';clearLater();stopClock();show('menu');tempoUI()}
 $('pauseBtn').onclick=pause;$('resume').onclick=resume;$('restart').onclick=function(){closeOv('pause');paused=false;start()};$('toMenu').onclick=function(){closeOv('pause');quit()};
 $('back').onclick=quit;$('start').onclick=start;$('again').onclick=function(){closeOv('finale');start()};$('fMenu').onclick=function(){closeOv('finale');quit()};

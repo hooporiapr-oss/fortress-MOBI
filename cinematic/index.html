@@ -150,6 +150,8 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 #credits .links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:26px}
 #credits .links a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:14px;letter-spacing:.2em}
 #credits small{display:block;margin-top:18px;color:#6f6c86;font-size:13px;letter-spacing:.12em}
+.shopf .restore{margin-top:14px;background:none;border:0;color:#FFD27A;font:inherit;font-size:13px;letter-spacing:.08em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.shop .it.own{box-shadow:0 0 0 1px #FFD700 inset}
 </style>
 </head>
 <body>
@@ -206,7 +208,7 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
   <p class="lead rv d2" data-i="buyL"></p>
   <div class="promises rv d3" id="promises"></div>
   <div class="shop rv d4" id="shop"></div>
-  <div class="shopf rv d4"><span data-i="shopF"></span><br><span class="adult" data-i="adult">FOR ADULTS 18+</span></div>
+  <div class="shopf rv d4"><span data-i="shopF"></span><br><span class="adult" data-i="adult">FOR ADULTS 18+</span><br><button type="button" class="restore" id="restoreBtn" data-i="restore">Restore purchases</button></div>
 </div></section>
 
 <section id="credits">
@@ -219,6 +221,7 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 </main>
 <div id="iris" aria-hidden="true" style="position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;background:#fff;transition:opacity .5s ease"></div>
 
+<script src="/store/store.js" data-brand="hooporia" data-mode="test" data-api="gostar-store-test" data-legal="/cinematic/"></script>
 <script>
 (function(){
 'use strict';
@@ -231,7 +234,7 @@ var T={
   buyK:'THE HOOPORIA PROMISE',buyH:'BUY ONCE. PLAY ANYTIME.',buyL:'Cinematic basketball video games you own. Free playable previews, one purchase, no subscriptions — then play whenever you want.',
   prom:[['FREE PREVIEW','Try every game first.'],['ONE PURCHASE','Pay once. It is yours.'],['NO SUBSCRIPTIONS','No monthly charges, ever.'],['YOUR RECORDS','Personal achievements only. No leaderboards.']],
   shop:[['EXPERIENCE ONE','INFINITY','The arena. Every ball count and speed.','$4.99'],['EXPERIENCE TWO','PULSE','Basketball meets rhythm. All 12 rounds.','$4.99'],['INFINITY + PULSE','THE COMPLETE COLLECTION','Both cinematic experiences. Own all of HOOPORIA.','$7.99']],
-  once:'ONE TIME',best:'BEST VALUE',launch:'AVAILABLE AT LAUNCH',shopF:'Taxes included · One-time payments · No subscriptions · Secure checkout by Stripe',adult:'FOR ADULTS 18+',
+  once:'ONE TIME',best:'BEST VALUE',launch:'AVAILABLE AT LAUNCH',buy:'BUY',own:'OWNED · PLAY',restore:'Restore purchases',shopF:'Taxes included · One-time payments · No subscriptions · Secure checkout by Stripe',adult:'FOR ADULTS 18+',
   soon:'AVAILABLE SOON',made:'A GOSTAR DIGITAL PRODUCTION · CREATED IN PUERTO RICO FOR THE WORLD'},
  es:{presents:'GOSTAR DIGITAL PRESENTA',enter:'ENTRAR',skip:'Saltar ›',nTrailer:'TRÁILER',nBuy:'COMPRAR',nTerms:'TÉRMINOS',nPrivacy:'PRIVACIDAD',music:'♪ Música',lang:'English',cvg:'VIDEOJUEGOS CINEMATOGRÁFICOS',tag:'BALONCESTO MÁS ALLÁ DE LA CANCHA.',ped:'JUEGA TODOS LOS DÍAS.',watch:'▶ VER EL TRÁILER',explore:'EXPLORA LOS JUEGOS ↓',
   w1k:'EXPERIENCIA UNO',w1u:'LA ARENA',w1d:'Una arena de noche bajo las luces. Balones numerados giran alrededor del centro de la cancha: encuéntralos en orden, y cada uno que encuentras es un swish.',w1l:['Balones que giran alrededor del centro de la cancha','Efectos SWISH, energía dorada y música de arena','Escoge de 10 a 40 balones y tu velocidad'],w1p:'▶ JUGAR INFINITY',
@@ -240,7 +243,7 @@ var T={
   buyK:'LA PROMESA HOOPORIA',buyH:'COMPRA UNA VEZ. JUEGA CUANDO QUIERAS.',buyL:'Videojuegos cinematográficos de baloncesto que son tuyos. Vistas previas gratis, una sola compra, sin suscripciones, y juegas cuando quieras.',
   prom:[['VISTA PREVIA GRATIS','Prueba cada juego primero.'],['UNA COMPRA','Pagas una vez. Es tuyo.'],['SIN SUSCRIPCIONES','Sin cargos mensuales, nunca.'],['TUS RÉCORDS','Solo logros personales. Sin tablas de posiciones.']],
   shop:[['EXPERIENCIA UNO','INFINITY','La arena. Todos los balones y velocidades.','$4.99'],['EXPERIENCIA DOS','PULSE','El baloncesto se une al ritmo. Las 12 rondas.','$4.99'],['INFINITY + PULSE','LA COLECCIÓN COMPLETA','Las dos experiencias cinematográficas. Todo HOOPORIA es tuyo.','$7.99']],
-  once:'PAGO ÚNICO',best:'MEJOR VALOR',launch:'DISPONIBLE AL LANZAMIENTO',shopF:'Impuestos incluidos · Pagos únicos · Sin suscripciones · Pago seguro con Stripe',adult:'PARA ADULTOS 18+',
+  once:'PAGO ÚNICO',best:'MEJOR VALOR',launch:'DISPONIBLE AL LANZAMIENTO',buy:'COMPRAR',own:'TUYO · JUGAR',restore:'Restaurar compras',shopF:'Impuestos incluidos · Pagos únicos · Sin suscripciones · Pago seguro con Stripe',adult:'PARA ADULTOS 18+',
   soon:'DISPONIBLE PRONTO',made:'UNA PRODUCCIÓN DE GOSTAR DIGITAL · CREADO EN PUERTO RICO PARA EL MUNDO'}};
 var lang='en';try{var sl=localStorage.getItem('rp-lang');lang=sl==='es'||sl==='en'?sl:((navigator.language||'').slice(0,2)==='es'?'es':'en')}catch(e){}
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -249,8 +252,15 @@ function apply(){var t=T[lang];document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(function(e){var v=t[e.dataset.i];if(typeof v==='string')e.textContent=v});
   document.querySelectorAll('[data-l]').forEach(function(e){e.innerHTML=t[e.dataset.l].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')});
   $('promises').innerHTML=t.prom.map(function(p){return '<div class="pr"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>'}).join('');
-  $('shop').innerHTML=t.shop.map(function(x,i){return '<div class="it'+(i===2?' all':'')+'">'+(i===2?'<span class="tag">'+esc(t.best)+'</span>':'')+'<div class="w">'+esc(x[0])+'</div><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p><div class="pz">'+esc(x[3])+'<small>'+esc(t.once)+'</small></div><button class="btn chrome" type="button" disabled>'+esc(t.launch)+'</button></div>'}).join('');
+  shop(t);
   $('lang').textContent=t.lang;$('music').textContent=t.music+(musicOn?' ✓':'')}
+var SHOP=[['infinity','hooporia-infinity','infinity/index.html'],['pulse','hooporia-pulse','pulse/index.html'],['all','hooporia-collection','#w1']];
+function shop(t){var GS=window.GostarStore,box=$('shop');
+  box.innerHTML=SHOP.map(function(x,i){var o=GS&&(x[0]==='all'?['infinity','pulse'].every(GS.owns):GS.owns(x[0])),s=t.shop[i];
+    return '<div class="it'+(i===2?' all':'')+(o?' own':'')+'">'+(i===2?'<span class="tag">'+esc(t.best)+'</span>':'')+'<div class="w">'+esc(s[0])+'</div><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p><div class="pz">'+esc(s[3])+'<small>'+esc(t.once)+'</small></div>'+
+      (!GS?'<button class="btn chrome" type="button" disabled>'+esc(t.launch)+'</button>':o?'<a class="btn chrome" href="'+x[2]+'">'+esc(t.own)+'</a>':'<button class="btn chrome" type="button" data-sku="'+x[1]+'">'+esc(t.buy)+'</button>')+'</div>'}).join('');
+  box.querySelectorAll('[data-sku]').forEach(function(b){b.onclick=function(){GS.buy(b.dataset.sku)}})}
+if(window.GostarStore){GostarStore.onChange(function(){shop(T[lang])});$('restoreBtn').onclick=function(){GostarStore.restore()}}else{$('restoreBtn').style.display='none'}
 $('lang').onclick=function(){lang=lang==='en'?'es':'en';try{localStorage.setItem('rp-lang',lang)}catch(e){}apply()};
 
 /* ═════ SOUND: the HOOPORIA call and one motif per experience (original, live, off until asked) ═════ */
@@ -304,7 +314,7 @@ function reveal(){revealed=true;document.querySelectorAll('[data-s]').forEach(fu
 var op=$('open'),oT=[];function q(ms,f){oT.push(setTimeout(f,RM?ms/4:ms))}
 function enter(sound){try{sessionStorage.setItem('hooporia-entered','1')}catch(e){}oT.forEach(clearTimeout);if(sound){setMusic(true)}op.classList.add('gone');flare=1;reveal();setTimeout(function(){op.remove()},1300)}
 var seen=false;try{seen=sessionStorage.getItem('hooporia-entered')==='1'}catch(e){}
-if(seen||location.hash){op.remove();reveal()}else{
+if(seen||location.hash||/store_(paid|cancel)=/.test(location.search)){op.remove();reveal()}else{
   q(150,function(){$('oPres').classList.add('in')});q(1900,function(){$('oPres').classList.add('out');op.classList.add('lit')});
   q(2700,function(){$('oLogo').classList.add('in');flare=1});q(3800,function(){$('oCvg').classList.add('in')});q(4600,function(){$('oGo').classList.add('in')});
   $('oGo').onclick=function(){ac();signature();enter(true)};$('oSkip').onclick=function(){enter(false)}}

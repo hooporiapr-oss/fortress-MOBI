@@ -186,6 +186,7 @@ th{font-size:12px;letter-spacing:.15em;color:var(--mute);font-weight:600;text-tr
     <div class="field"><div class="flabel" data-t="speedLabel"></div><div class="seg" id="segSpeed"></div></div>
     <div class="field"><div class="flabel" data-t="directionLabel"></div><div class="seg" id="segDir"></div></div>
     <button class="cta" id="start" data-t="start"></button>
+    <div id="gsBadge"></div>
     <div><button class="link" id="openHistory" data-t="history"></button></div>
     <p class="foot"><span data-t="note"></span><br><b>HOOPORIA™</b> · CINEMATIC VIDEO GAMING<br>BASKETBALL BEYOND THE COURT · BALONCESTO MÁS ALLÁ DE LA CANCHA<br>A GOSTAR DIGITAL™ PRODUCTION</p>
   </div></div>
@@ -233,6 +234,7 @@ th{font-size:12px;letter-spacing:.15em;color:var(--mute);font-weight:600;text-tr
   <button class="small-btn" id="clearHist" data-t="clear"></button>
 </div></div>
 
+<script src="/store/store.js" data-brand="hooporia" data-mode="test" data-api="gostar-store-test" data-legal="/cinematic/"></script>
 <script>
 'use strict';
 /* ═══════════════════════════════════════════════════════════════
@@ -476,7 +478,7 @@ function choose(num,el){if(state!=='running'||num<next)return;
     const p=(next-1)/n;skyTarget=.25+.85*p;droneTo(p);beatLvl=p;
     if(next>n)complete();else if((next-1)%10===0&&next-1!==milestoneAt){milestoneAt=next-1;horn([50+((next-1)/10|0)*2,57,62,66],0,.9,.06);crowd(0,2.6,.06);swishSnd(0,.2);const sw=$('swishTxt');sw.classList.remove('go');void sw.offsetWidth;sw.classList.add('go')}}
   update()}
-function startRound(){closeAll();n=sel.n;speedIndex=sel.speed;sessionSpeed=SPEEDS[sel.speed];sessionDirection=sel.dir;state='running';skyTarget=.25;skyIllum=.2;
+function startRound(){closeAll();if(sel.n>20&&window.GostarStore&&!GostarStore.owns('infinity'))sel.n=20;n=sel.n;speedIndex=sel.speed;sessionSpeed=SPEEDS[sel.speed];sessionDirection=sel.dir;state='running';skyTarget=.25;skyIllum=.2;
   show('game');requestAnimationFrame(()=>{setup();update()});audioInit();startDrone();droneTo(0,.05);beatLvl=0;beatStart()}
 function complete(){state='complete';completeAt=performance.now();skyTarget=1.35;
   const key=n+'-'+speedIndex,prev=bests[key],isBest=prev==null||elapsed<prev;if(isBest)bests[key]=elapsed;
@@ -505,6 +507,7 @@ function intro(){show('intro');introStart=performance.now();skyTarget=.55;const 
   at(3150,()=>{$('iTitle').classList.add('in');$('iLogo').classList.add('go')});
   at(5000,()=>$('iSub').classList.add('in'));at(6500,()=>$('iKick').classList.add('in'));at(7700,()=>$('iTag').classList.add('in'));
   at(11300,endIntro)}
+if(window.GostarStore){GostarStore.badge(document.getElementById('gsBadge'),'infinity');GostarStore.onChange(()=>translate())}
 function endIntro(){if(mode!=='intro')return;timers.forEach(clearTimeout);timers=[];show('menu');skyTarget=.32}
 
 /* ══════════════ MENU / TEXT ══════════════ */
@@ -514,7 +517,8 @@ function translate(){const t=T[lang];document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
   document.querySelectorAll('.langBtn').forEach(b=>{b.textContent=t.lang;b.setAttribute('aria-label',lang==='en'?'Cambiar a español':'Switch to English')});
   $('soundM').textContent=$('soundG').textContent=soundOn?t.soundOn:t.soundOff;$('pauseBtn').textContent=t.pause;$('cLab').textContent=t.findLabel.toUpperCase();
-  seg('segLevel',[[10,'10'],[20,'20'],[30,'30'],[40,'40']],sel.n,v=>sel.n=v);
+  const GS=window.GostarStore,OWN=()=>!GS||GS.owns('infinity');if(!OWN()&&sel.n>20)sel.n=20;
+  seg('segLevel',[[10,'10'],[20,'20'],[30,OWN()?'30':'30 🔒'],[40,OWN()?'40':'40 🔒']],sel.n,v=>{if(v>20&&!OWN()){GS.open('infinity');return}sel.n=v});
   seg('segSpeed',t.speeds.map((s,i)=>[i,s]),sel.speed,v=>sel.speed=v);
   seg('segDir',[[1,t.directions[0]],[-1,t.directions[1]]],sel.dir,v=>sel.dir=v);
   if(state==='complete'){$('fS').textContent=t.speeds[speedIndex]}
