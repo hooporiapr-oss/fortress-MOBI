@@ -19,11 +19,11 @@ var CATALOG={focus40:{
   name:'FOCUS40™',all:{en:'THE COMPLETE TRILOGY',es:'LA TRILOGÍA COMPLETA'},code:'F40-XXXX-XXXX-XXXX'
 },hooporia:{
   lang:'rp-lang',
-  games:{infinity:'INFINITY',pulse:'PULSE'},
-  sku:{infinity:'hooporia-infinity',pulse:'hooporia-pulse',all:'hooporia-collection'},
-  price:{'hooporia-infinity':'$4.99','hooporia-pulse':'$4.99','hooporia-collection':'$7.99'},
-  ent:{'hooporia-infinity':['infinity'],'hooporia-pulse':['pulse'],'hooporia-collection':['infinity','pulse']},
-  name:'HOOPORIA™',all:{en:'THE COMPLETE COLLECTION',es:'LA COLECCIÓN COMPLETA'},allSub:{en:'Both experiences · Best value',es:'Las dos experiencias · Mejor valor'},code:'HPR-XXXX-XXXX-XXXX'
+  games:{infinity:'INFINITY',prism:'PRISM',pulse:'PULSE'},
+  sku:{infinity:'hooporia-infinity',prism:'hooporia-prism',pulse:'hooporia-pulse',all:'hooporia-trilogy'},
+  price:{'hooporia-infinity':'$4.99','hooporia-prism':'$4.99','hooporia-pulse':'$4.99','hooporia-trilogy':'$9.99','hooporia-collection':'$7.99'},
+  ent:{'hooporia-infinity':['infinity'],'hooporia-prism':['prism'],'hooporia-pulse':['pulse'],'hooporia-trilogy':['infinity','prism','pulse'],'hooporia-collection':['infinity','prism','pulse']},
+  name:'HOOPORIA™',all:{en:'THE COMPLETE TRILOGY',es:'LA TRILOGÍA COMPLETA'},allSub:{en:'All three experiences · Best value',es:'Las tres experiencias · Mejor valor'},code:'HPR-XXXX-XXXX-XXXX'
 }};
 var C=CATALOG[BRAND];
 

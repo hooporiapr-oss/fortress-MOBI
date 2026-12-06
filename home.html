@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#03050f">
 <title>HOOPORIA™ · Cinematic Video Gaming</title>
-<meta name="description" content="HOOPORIA™ — cinematic basketball video gaming by Gostar Digital. INFINITY and PULSE. Basketball beyond the court. Buy once. Play anytime.">
+<meta name="description" content="HOOPORIA™ — cinematic basketball video gaming by Gostar Digital. INFINITY, PRISM and PULSE. Basketball beyond the court. Buy once. Play anytime.">
 <style>
 /* HOOPORIA™ — the cinematic basketball destination.
    Identity: a night arena. Deep navy, stadium lights, gold energy and chrome-gold type;
-   numbered basketballs; two worlds — INFINITY (the arena) and PULSE (basketball meets rhythm). */
+   numbered basketballs; three worlds — INFINITY (the arena), PRISM (pattern recognition) and PULSE (basketball meets rhythm). */
 :root{--ink:#03050f;--chrome1:#ffffff;--chrome2:#e8ecf6;--chrome3:#9aa3bd;--mute:#a9b3cf;
   --inf:#FFD27A;--inf2:#FF9A1A;--pri:#7fb2ff;--pri2:#FFD27A;--pul:#FF9A1A;--pul2:#FFC46A;--gold:#FFD27A;
   --wide:"Avenir Next","Futura","Century Gothic","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
@@ -76,9 +76,11 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 .orb i{display:block;width:clamp(58px,12vw,92px);aspect-ratio:1;border-radius:50%;animation:float 6s ease-in-out infinite}
 .orb:nth-child(2) i{animation-delay:-3s}
 @keyframes float{50%{transform:translateY(-8px)}}
-.o-inf i,.o-pul i{background:linear-gradient(90deg,transparent 48.6%,rgba(40,14,2,.55) 48.6% 51.4%,transparent 51.4%),linear-gradient(0deg,transparent 48.6%,rgba(40,14,2,.55) 48.6% 51.4%,transparent 51.4%),radial-gradient(ellipse 66% 78% at -30% 50%,transparent 95%,rgba(40,14,2,.55) 95.5% 100%,transparent 100.5%),radial-gradient(ellipse 66% 78% at 130% 50%,transparent 95%,rgba(40,14,2,.55) 95.5% 100%,transparent 100.5%),radial-gradient(circle at 36% 28%,#ffc08a 0%,#f2832c 42%,#c2520f 78%,#7a2e06 100%);box-shadow:0 0 0 3px #FFD27A,0 0 40px rgba(255,170,40,.5)}
+.o-inf i,.o-pri i,.o-pul i{background:linear-gradient(90deg,transparent 48.6%,rgba(40,14,2,.55) 48.6% 51.4%,transparent 51.4%),linear-gradient(0deg,transparent 48.6%,rgba(40,14,2,.55) 48.6% 51.4%,transparent 51.4%),radial-gradient(ellipse 66% 78% at -30% 50%,transparent 95%,rgba(40,14,2,.55) 95.5% 100%,transparent 100.5%),radial-gradient(ellipse 66% 78% at 130% 50%,transparent 95%,rgba(40,14,2,.55) 95.5% 100%,transparent 100.5%),radial-gradient(circle at 36% 28%,#ffc08a 0%,#f2832c 42%,#c2520f 78%,#7a2e06 100%);box-shadow:0 0 0 3px #FFD27A,0 0 40px rgba(255,170,40,.5)}
+.orb:nth-child(3) i{animation-delay:-1.5s}
+.o-pri i{box-shadow:0 0 0 3px #fff6ea,0 0 40px rgba(255,215,0,.55)}
 .o-pul i{box-shadow:0 0 0 3px #7fb2ff,0 0 40px rgba(110,160,255,.45)}
-.o-inf{color:var(--inf)}.o-pul{color:#a9c8ff}
+.o-inf{color:var(--inf)}.o-pri{color:#FFE680}.o-pul{color:#a9c8ff}
 
 /* ═════ WORLDS ═════ */
 .world{display:flex;align-items:center;background:var(--bg)}
@@ -98,7 +100,8 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 .world li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:2px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 10px var(--c)}
 .world .play{margin-top:28px;color:#0b0a14;background:var(--grad);box-shadow:0 0 44px color-mix(in srgb,var(--c) 45%,transparent)}
 #w1{--bg:#0a0705;--c:#FFB000;--grad:linear-gradient(180deg,#fff3d6,#FFD27A 40%,#FF9A1A 72%,#b3460a)}
-#w2{--bg:#04071a;--c:#7fb2ff;--grad:linear-gradient(180deg,#ffffff,#e8ecf6 30%,#FFD27A 62%,#FF9A1A)}
+#w2{--bg:#08060f;--c:#FFD700;--grad:linear-gradient(180deg,#ffffff,#fff3c0 30%,#FFD700 60%,#e08a10)}
+#w3{--bg:#04071a;--c:#7fb2ff;--grad:linear-gradient(180deg,#ffffff,#e8ecf6 30%,#FFD27A 62%,#FF9A1A)}
 @media (max-aspect-ratio:1/1),(max-width:820px){
   .world{display:block}
   .world .lens{position:relative;width:100%;height:auto;aspect-ratio:16/10;clip-path:polygon(0 0,100% 0,100% 86%,0 100%);margin-top:calc(70px + env(safe-area-inset-top))}
@@ -130,7 +133,7 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 .pr b{display:block;font-size:15px;letter-spacing:.24em;color:#fff}
 @media (max-width:520px){.pr{padding:20px 10px}.pr b{font-size:13px;letter-spacing:.1em}}
 .pr span{display:block;margin-top:8px;font-size:15px;color:var(--mute);line-height:1.5}
-.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px;text-align:left}
+.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px;text-align:left}
 @media (max-width:860px){.shop{grid-template-columns:1fr}}
 .it{position:relative;display:flex;flex-direction:column;border-radius:22px;padding:24px 20px 20px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.035)}
 .it .w{font-size:12px;letter-spacing:.34em;color:var(--mute)}.it h3{margin-top:8px;font-family:"Avenir Next Condensed","Futura",sans-serif;font-weight:900;font-size:28px;letter-spacing:.1em;color:#fff}
@@ -168,7 +171,7 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 
 <header class="top" id="top">
   <a class="brand logo" href="#home" aria-label="HOOPORIA">HOOPORIA<span class="tm">™</span></a>
-  <nav aria-label="Main"><a href="#w1">INFINITY</a><a href="#w2">PULSE</a><a href="#trailer" data-i="nTrailer">TRAILER</a><a href="#buy" data-i="nBuy">BUY</a></nav>
+  <nav aria-label="Main"><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a href="#trailer" data-i="nTrailer">TRAILER</a><a href="#buy" data-i="nBuy">BUY</a></nav>
   <button class="chip" id="music" aria-pressed="false" data-i="music">♪ Music</button>
   <button class="chip" id="lang">Español</button>
 </header>
@@ -181,7 +184,7 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
   <div class="hl gold rv d2" data-i="tag">BASKETBALL BEYOND THE COURT.</div>
   <div class="ped rv d2" data-i="ped">PLAY EVERY DAY.</div>
   <div class="ctas rv d3"><button class="btn chrome" id="heroTrailer" data-i="watch">▶ WATCH THE TRAILER</button><a class="btn line" href="#w1" data-i="explore">EXPLORE THE GAMES ↓</a></div>
-  <div class="orbs rv d4"><a class="orb o-inf" href="#w1"><i></i>INFINITY</a><a class="orb o-pul" href="#w2"><i></i>PULSE</a></div>
+  <div class="orbs rv d4"><a class="orb o-inf" href="#w1"><i></i>INFINITY</a><a class="orb o-pri" href="#w2"><i></i>PRISM</a><a class="orb o-pul" href="#w3"><i></i>PULSE</a></div>
 </section>
 
 <section class="world" id="w1" data-s data-motif="inf">
@@ -189,10 +192,16 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
   <div class="in"><div class="wnum rv">01</div><div class="wk rv d1" data-i="w1k">EXPERIENCE ONE</div><h2 class="rv d1">INFINITY</h2><div class="uni rv d2" data-i="w1u">THE ARENA</div>
     <p class="d rv d2" data-i="w1d"></p><ul class="rv d3" data-l="w1l"></ul><a class="btn play rv d4" href="/cinematic/infinity/" data-go data-i="w1p">▶ PLAY INFINITY</a></div>
 </section>
-<section class="world" id="w2" data-s data-motif="pul">
+<section class="world" id="w2" data-s data-motif="pri">
+  <div class="lens"><img src="/cinematic/media/world-prism.webp" alt="" loading="lazy"><video muted playsinline loop preload="none" data-src="/cinematic/media/world-prism.mp4"></video></div>
+  <div class="in"><div class="wnum rv">02</div><div class="wk rv d1" data-i="w2k">EXPERIENCE TWO</div><h2 class="rv d1">PRISM</h2><div class="uni rv d2" data-i="w2u">THE ART OF PATTERN RECOGNITION</div>
+    <p class="d rv d2" data-i="w2d"></p><ul class="rv d3" data-l="w2l"></ul><a class="btn play rv d4" href="/cinematic/prism/" data-go data-i="w2p">▶ PLAY PRISM</a></div>
+</section>
+
+<section class="world" id="w3" data-s data-motif="pul">
   <div class="lens"><img src="/cinematic/media/world-pulse.webp" alt="" loading="lazy"><video muted playsinline loop preload="none" data-src="/cinematic/media/world-pulse.mp4"></video></div>
-  <div class="in"><div class="wnum rv">02</div><div class="wk rv d1" data-i="w2k">EXPERIENCE TWO</div><h2 class="rv d1">PULSE</h2><div class="uni rv d2" data-i="w2u">BASKETBALL MEETS RHYTHM</div>
-    <p class="d rv d2" data-i="w2d"></p><ul class="rv d3" data-l="w2l"></ul><a class="btn play rv d4" href="/cinematic/pulse/" data-go data-i="w2p">▶ PLAY PULSE</a></div>
+  <div class="in"><div class="wnum rv">03</div><div class="wk rv d1" data-i="w3k">EXPERIENCE THREE</div><h2 class="rv d1">PULSE</h2><div class="uni rv d2" data-i="w3u">BASKETBALL MEETS RHYTHM</div>
+    <p class="d rv d2" data-i="w3d"></p><ul class="rv d3" data-l="w3l"></ul><a class="btn play rv d4" href="/cinematic/pulse/" data-go data-i="w3p">▶ PLAY PULSE</a></div>
 </section>
 
 <section id="trailer" data-s><div class="in">
@@ -215,7 +224,7 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
   <div class="logo">HOOPORIA<span class="tm">™</span></div>
   <div class="gold" style="margin-top:12px;font-size:clamp(18px,3vw,28px)" data-i="tag">BASKETBALL BEYOND THE COURT.</div>
   <div class="made" data-i="made">A GOSTAR DIGITAL PRODUCTION · CREATED IN PUERTO RICO FOR THE WORLD</div>
-  <div class="links"><a href="#w1">INFINITY</a><a href="#w2">PULSE</a><a href="#trailer" data-i="nTrailer">TRAILER</a><a href="/cinematic/terms.html" data-i="nTerms">TERMS</a><a href="/cinematic/privacy.html" data-i="nPrivacy">PRIVACY</a></div>
+  <div class="links"><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a href="#trailer" data-i="nTrailer">TRAILER</a><a href="/cinematic/terms.html" data-i="nTerms">TERMS</a><a href="/cinematic/privacy.html" data-i="nPrivacy">PRIVACY</a></div>
   <small>HOOPORIA™ · GOSTAR DIGITAL™ · © 2026 Gostar Digital LLC · 18+</small>
 </section>
 </main>
@@ -229,20 +238,22 @@ var $=function(id){return document.getElementById(id)},RM=matchMedia('(prefers-r
 var T={
  en:{presents:'GOSTAR DIGITAL PRESENTS',enter:'ENTER',skip:'Skip ›',nTrailer:'TRAILER',nBuy:'BUY',nTerms:'TERMS',nPrivacy:'PRIVACY',music:'♪ Music',lang:'Español',cvg:'CINEMATIC VIDEO GAMING',tag:'BASKETBALL BEYOND THE COURT.',ped:'PLAY EVERY DAY.',watch:'▶ WATCH THE TRAILER',explore:'EXPLORE THE GAMES ↓',
   w1k:'EXPERIENCE ONE',w1u:'THE ARENA',w1d:'A night arena under the lights. Numbered basketballs orbit center court — find them in order, and every one you find is a swish.',w1l:['Basketballs that orbit center court','SWISH effects, golden energy and an arena score','Choose 10 to 40 balls and your speed'],w1p:'▶ PLAY INFINITY',
-  w2k:'EXPERIENCE TWO',w2u:'BASKETBALL MEETS RHYTHM',w2d:'Eight numbered basketballs around a bouncing center ball. Hear the call, answer it ball by ball on the beat, and the arena anthem builds as you play.',w2l:['Rhythm is the game: 60, 90 or 120 BPM','Bounce, sneakers, bass, horns and the crowd join in','Twelve rounds to the BUZZER BEATER'],w2p:'▶ PLAY PULSE',
+  w2k:'EXPERIENCE TWO',w2u:'THE ART OF PATTERN RECOGNITION',w2d:'Fifty basketballs under the arena lights. A pattern lights up in championship gold, then returns with exactly one ball changed. When the arena goes dark, find it, and the arena answers with a SWISH and the roar of the crowd.',w2l:['The Original · The Echo · The Recognition · The Revelation','Patterns that grow with every Ascension','Practice mode and personal achievements in the Trophy Room'],w2p:'▶ PLAY PRISM',
+  w3k:'EXPERIENCE THREE',w3u:'BASKETBALL MEETS RHYTHM',w3d:'Eight numbered basketballs around a bouncing center ball. Hear the call, answer it ball by ball on the beat, and the arena anthem builds as you play.',w3l:['Rhythm is the game: 60, 90 or 120 BPM','Bounce, sneakers, bass, horns and the crowd join in','Twelve rounds to the BUZZER BEATER'],w3p:'▶ PLAY PULSE',
   trK:'OFFICIAL TRAILER ▶',trH:'BEYOND THE GAME. BEYOND IMAGINATION.',
   buyK:'THE HOOPORIA PROMISE',buyH:'BUY ONCE. PLAY ANYTIME.',buyL:'Cinematic basketball video games you own. Free playable previews, one purchase, no subscriptions — then play whenever you want.',
   prom:[['FREE PREVIEW','Try every game first.'],['ONE PURCHASE','Pay once. It is yours.'],['NO SUBSCRIPTIONS','No monthly charges, ever.'],['YOUR RECORDS','Personal achievements only. No leaderboards.']],
-  shop:[['EXPERIENCE ONE','INFINITY','The arena. Every ball count and speed.','$4.99'],['EXPERIENCE TWO','PULSE','Basketball meets rhythm. All 12 rounds.','$4.99'],['INFINITY + PULSE','THE COMPLETE COLLECTION','Both cinematic experiences. Own all of HOOPORIA.','$7.99']],
+  shop:[['EXPERIENCE ONE','INFINITY','The arena. Every ball count and speed.','$4.99'],['EXPERIENCE TWO','PRISM','Pattern recognition. Every Ascension and every Practice length.','$4.99'],['EXPERIENCE THREE','PULSE','Basketball meets rhythm. All 12 rounds.','$4.99'],['INFINITY + PRISM + PULSE','THE COMPLETE TRILOGY','All three cinematic experiences. Own all of HOOPORIA.','$9.99']],
   once:'ONE TIME',best:'BEST VALUE',launch:'AVAILABLE AT LAUNCH',buy:'BUY',own:'OWNED · PLAY',restore:'Restore purchases',shopF:'Taxes included · One-time payments · No subscriptions · Secure checkout by Stripe',adult:'FOR ADULTS 18+',
   soon:'AVAILABLE SOON',made:'A GOSTAR DIGITAL PRODUCTION · CREATED IN PUERTO RICO FOR THE WORLD'},
  es:{presents:'GOSTAR DIGITAL PRESENTA',enter:'ENTRAR',skip:'Saltar ›',nTrailer:'TRÁILER',nBuy:'COMPRAR',nTerms:'TÉRMINOS',nPrivacy:'PRIVACIDAD',music:'♪ Música',lang:'English',cvg:'VIDEOJUEGOS CINEMATOGRÁFICOS',tag:'BALONCESTO MÁS ALLÁ DE LA CANCHA.',ped:'JUEGA TODOS LOS DÍAS.',watch:'▶ VER EL TRÁILER',explore:'EXPLORA LOS JUEGOS ↓',
   w1k:'EXPERIENCIA UNO',w1u:'LA ARENA',w1d:'Una arena de noche bajo las luces. Balones numerados giran alrededor del centro de la cancha: encuéntralos en orden, y cada uno que encuentras es un swish.',w1l:['Balones que giran alrededor del centro de la cancha','Efectos SWISH, energía dorada y música de arena','Escoge de 10 a 40 balones y tu velocidad'],w1p:'▶ JUGAR INFINITY',
-  w2k:'EXPERIENCIA DOS',w2u:'EL BALONCESTO SE UNE AL RITMO',w2d:'Ocho balones numerados alrededor de un balón central que rebota. Escucha la llamada, respóndela balón por balón a tiempo, y el himno de la arena crece mientras juegas.',w2l:['El ritmo es el juego: 60, 90 o 120 BPM','Rebote, tenis, bajo, metales y el público se unen','Doce rondas hasta el TIRO AL BUZZER'],w2p:'▶ JUGAR PULSE',
+  w2k:'EXPERIENCIA DOS',w2u:'EL ARTE DE RECONOCER PATRONES',w2d:'Cincuenta balones bajo las luces de la arena. Un patrón se enciende en oro de campeonato y regresa con un solo balón cambiado. Cuando la arena se apague, encuéntralo, y la arena responde con un SWISH y el rugido del público.',w2l:['El Original · El Eco · El Reconocimiento · La Revelación','Patrones que crecen con cada Ascensión','Modo de práctica y logros personales en la Sala de Trofeos'],w2p:'▶ JUGAR PRISM',
+  w3k:'EXPERIENCIA TRES',w3u:'EL BALONCESTO SE UNE AL RITMO',w3d:'Ocho balones numerados alrededor de un balón central que rebota. Escucha la llamada, respóndela balón por balón a tiempo, y el himno de la arena crece mientras juegas.',w3l:['El ritmo es el juego: 60, 90 o 120 BPM','Rebote, tenis, bajo, metales y el público se unen','Doce rondas hasta el TIRO AL BUZZER'],w3p:'▶ JUGAR PULSE',
   trK:'TRÁILER OFICIAL ▶',trH:'MÁS ALLÁ DEL JUEGO. MÁS ALLÁ DE LA IMAGINACIÓN.',
   buyK:'LA PROMESA HOOPORIA',buyH:'COMPRA UNA VEZ. JUEGA CUANDO QUIERAS.',buyL:'Videojuegos cinematográficos de baloncesto que son tuyos. Vistas previas gratis, una sola compra, sin suscripciones, y juegas cuando quieras.',
   prom:[['VISTA PREVIA GRATIS','Prueba cada juego primero.'],['UNA COMPRA','Pagas una vez. Es tuyo.'],['SIN SUSCRIPCIONES','Sin cargos mensuales, nunca.'],['TUS RÉCORDS','Solo logros personales. Sin tablas de posiciones.']],
-  shop:[['EXPERIENCIA UNO','INFINITY','La arena. Todos los balones y velocidades.','$4.99'],['EXPERIENCIA DOS','PULSE','El baloncesto se une al ritmo. Las 12 rondas.','$4.99'],['INFINITY + PULSE','LA COLECCIÓN COMPLETA','Las dos experiencias cinematográficas. Todo HOOPORIA es tuyo.','$7.99']],
+  shop:[['EXPERIENCIA UNO','INFINITY','La arena. Todos los balones y velocidades.','$4.99'],['EXPERIENCIA DOS','PRISM','Reconocer patrones. Todas las Ascensiones y todos los largos de Práctica.','$4.99'],['EXPERIENCIA TRES','PULSE','El baloncesto se une al ritmo. Las 12 rondas.','$4.99'],['INFINITY + PRISM + PULSE','LA TRILOGÍA COMPLETA','Las tres experiencias cinematográficas. Todo HOOPORIA es tuyo.','$9.99']],
   once:'PAGO ÚNICO',best:'MEJOR VALOR',launch:'DISPONIBLE AL LANZAMIENTO',buy:'COMPRAR',own:'TUYO · JUGAR',restore:'Restaurar compras',shopF:'Impuestos incluidos · Pagos únicos · Sin suscripciones · Pago seguro con Stripe',adult:'PARA ADULTOS 18+',
   soon:'DISPONIBLE PRONTO',made:'UNA PRODUCCIÓN DE GOSTAR DIGITAL · CREADO EN PUERTO RICO PARA EL MUNDO'}};
 var lang='en';try{var sl=localStorage.getItem('rp-lang');lang=sl==='es'||sl==='en'?sl:((navigator.language||'').slice(0,2)==='es'?'es':'en')}catch(e){}
@@ -254,10 +265,10 @@ function apply(){var t=T[lang];document.documentElement.lang=lang;
   $('promises').innerHTML=t.prom.map(function(p){return '<div class="pr"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>'}).join('');
   shop(t);
   $('lang').textContent=t.lang;$('music').textContent=t.music+(musicOn?' ✓':'')}
-var SHOP=[['infinity','hooporia-infinity','/cinematic/infinity/'],['pulse','hooporia-pulse','/cinematic/pulse/'],['all','hooporia-collection','#w1']];
+var SHOP=[['infinity','hooporia-infinity','/cinematic/infinity/'],['prism','hooporia-prism','/cinematic/prism/'],['pulse','hooporia-pulse','/cinematic/pulse/'],['all','hooporia-trilogy','#w1']];
 function shop(t){var GS=window.GostarStore,box=$('shop');
-  box.innerHTML=SHOP.map(function(x,i){var o=GS&&(x[0]==='all'?['infinity','pulse'].every(GS.owns):GS.owns(x[0])),s=t.shop[i];
-    return '<div class="it'+(i===2?' all':'')+(o?' own':'')+'">'+(i===2?'<span class="tag">'+esc(t.best)+'</span>':'')+'<div class="w">'+esc(s[0])+'</div><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p><div class="pz">'+esc(s[3])+'<small>'+esc(t.once)+'</small></div>'+
+  box.innerHTML=SHOP.map(function(x,i){var o=GS&&(x[0]==='all'?['infinity','prism','pulse'].every(GS.owns):GS.owns(x[0])),s=t.shop[i];
+    return '<div class="it'+(i===3?' all':'')+(o?' own':'')+'">'+(i===3?'<span class="tag">'+esc(t.best)+'</span>':'')+'<div class="w">'+esc(s[0])+'</div><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p><div class="pz">'+esc(s[3])+'<small>'+esc(t.once)+'</small></div>'+
       (!GS?'<button class="btn chrome" type="button" disabled>'+esc(t.launch)+'</button>':o?'<a class="btn chrome" href="'+x[2]+'">'+esc(t.own)+'</a>':'<button class="btn chrome" type="button" data-sku="'+x[1]+'">'+esc(t.buy)+'</button>')+'</div>'}).join('');
   box.querySelectorAll('[data-sku]').forEach(function(b){b.onclick=function(){GS.buy(b.dataset.sku)}})}
 if(window.GostarStore){GostarStore.onChange(function(){shop(T[lang])});$('restoreBtn').onclick=function(){GostarStore.restore()}}else{$('restoreBtn').style.display='none'}
@@ -281,6 +292,7 @@ function signature(){if(!ac())return;pad([38,50,57,62,66],0,6,.05);var t0=AC.cur
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.3,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+3);o.connect(g);out(g,.4);o.start(t0);o.stop(t0+3.1);SIG.forEach(function(s){bell(s[0],.3+s[1],.13)})}
 function kick(at,v){var t0=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(140,t0);o.frequency.exponentialRampToValueAtTime(42,t0+.16);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.3);o.connect(g);g.connect(master);o.start(t0);o.stop(t0+.35)}
 var MOT={inf:function(){[0,.5,.9,1.2].forEach(function(o,i){kick(o,.3+i*.04)});[74,78,81,86,90].forEach(function(m,i){bell(m,1.4+i*.18,.09)})},
+  pri:function(){[[74,0],[81,.28],[78,.56]].forEach(function(n){bell(n[0],n[1],.1)});kick(1,.34);[86,90,93].forEach(function(m,i){bell(m,1.08+i*.09,.08)})},
   pul:function(){for(var b=0;b<4;b++)kick(b*.5,b?.32:.42);[62,66,69,74].forEach(function(m,i){bell(m+12,.25+i*.5,.11)})}};
 var CH=[[38,50,57,62],[34,46,53,58],[41,53,57,60],[36,48,55,60]],pn=0;
 function setMusic(on){musicOn=on;$('music').setAttribute('aria-pressed',String(on));apply();if(!ac())return;master.gain.setTargetAtTime(on?.85:0,AC.currentTime,.3);clearInterval(padT);
