@@ -96,7 +96,9 @@
     } else {
       el.appendChild(node('div', 'fa-off', t('review')));
     }
-    if (done) {
+    /* Name registration is switched off (Dec 2026): rankings show PLAYER codes only. */
+    var NAME_REG = false;
+    if (done && NAME_REG) {
       var f = node('form', 'fa-nick'); f.setAttribute('autocomplete', 'off');
       var lab = node('label', null, t('nick')); var inp = node('input'); inp.maxLength = 16; inp.placeholder = t('ph'); inp.setAttribute('aria-label', t('nick'));
       var btn = node('button', null, t('save')); btn.type = 'submit'; var msg = node('div', 'fa-msg');
