@@ -17,3 +17,5 @@ jobs:
           node-version: '22'
       - name: Verify SHA-256 fingerprints of protected files
         run: node tests/production-integrity.cjs
+      - name: Public site excludes internal files (publish-public.sh)
+        run: node tests/publish-public.test.cjs
