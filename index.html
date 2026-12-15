@@ -27,6 +27,7 @@ html,body{height:100%;font-family:'Outfit',sans-serif;background:var(--dark);col
 .code-input.shake{animation:shake .35s}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 .enter-btn{width:100%;max-width:340px;margin-top:14px;padding:18px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#1a0f0f;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 24px rgba(255,107,53,.35)}
+@media (max-width:380px){.enter-btn{font-size:1.05rem;letter-spacing:.1em;padding:16px 10px}}
 .enter-btn:active{transform:scale(.98)}
 .err{margin-top:14px;color:#ff8888;font-size:.85rem;font-weight:700;min-height:18px;max-width:320px}
 
@@ -47,7 +48,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a1a07 0%,#07060a 62%)!impor
 .enter-btn{border-radius:14px!important;background:linear-gradient(135deg,#FFE27A,#FFC233 45%,#FF7A1A)!important;font-size:1.5rem!important;letter-spacing:3px!important;box-shadow:0 10px 28px rgba(255,122,26,.35)}
 @media (max-height:640px){.hx-covers{display:none}}
 .age{display:flex;gap:12px;align-items:flex-start;width:100%;max-width:340px;margin:2px 0 4px;padding:14px;border-radius:14px;border:1px solid rgba(255,194,51,.35);background:#120d07;text-align:left;cursor:pointer;-webkit-user-select:none;user-select:none}
-.age input{flex:none;width:26px;height:26px;margin:0;accent-color:#FFC233;cursor:pointer}
+.age-note{width:100%;max-width:340px;margin:2px 0 2px;font-size:.7rem;font-weight:700;line-height:1.4;color:var(--muted);text-align:center}
 .age span{font-size:.8rem;font-weight:700;line-height:1.35;color:#f3e6c8}
 .age small{display:block;margin-top:3px;font-size:.66rem;font-weight:600;color:var(--muted)}
 .lang{align-self:flex-end;display:flex;gap:6px;margin:-14px -6px 6px 0}
@@ -71,8 +72,8 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a1a07 0%,#07060a 62%)!impor
 
   <div class="four">THE FOUR<small data-t="ed">FOUR CHALLENGES. ONE CHAMPION.</small></div>
 
-  <label class="age" for="adult"><input type="checkbox" id="adult"><span><b data-t="adult">I am 18 or older</b><small data-t="adultSub">Required to play. Nothing else is asked.</small></span></label>
-  <button class="enter-btn" id="enterBtn" disabled data-t="play">Play THE FOUR →</button>
+  <div class="age-note" data-t="adultSub">THE FOUR is for players 18 or older. Tapping the button confirms it. Nothing else is asked.</div>
+  <button class="enter-btn" id="enterBtn" data-t="play">I AM 18 OR OLDER · ENTER →</button>
   <div class="err" id="gate-err"></div>
 
   <div class="brandmark">Powered by <b>Gostar Digital</b></div>
@@ -100,8 +101,8 @@ var $=function(id){return document.getElementById(id)};
 
 var L=(function(){ try { return localStorage.getItem('rp-lang') === 'es' ? 'es' : 'en' } catch(e){ return 'en' } })();
 var TX={
-  en:{tag:'BASKETBALL VIDEO GAMES',ed:'FOUR CHALLENGES. ONE CHAMPION.',adult:'I am 18 or older',adultSub:'Required to play. Nothing else is asked.',play:'Play THE FOUR →',legal1:'By playing you accept the',terms:'Terms',and:'and',privacy:'Privacy',need:'Please confirm you are 18 or older.'},
-  es:{tag:'VIDEOJUEGOS DE BALONCESTO',ed:'CUATRO RETOS. UN CAMPEÓN.',adult:'Tengo 18 años o más',adultSub:'Requisito para jugar. No se pide nada más.',play:'Jugar THE FOUR →',legal1:'Al jugar aceptas los',terms:'Términos',and:'y la',privacy:'Privacidad',need:'Confirma que tienes 18 años o más.'}
+  en:{tag:'BASKETBALL VIDEO GAMES',ed:'FOUR CHALLENGES. ONE CHAMPION.',adultSub:'THE FOUR is for players 18 or older. Tapping the button confirms it. Nothing else is asked.',play:'I AM 18 OR OLDER · ENTER →',legal1:'By playing you accept the',terms:'Terms',and:'and',privacy:'Privacy',need:'Please confirm you are 18 or older.'},
+  es:{tag:'VIDEOJUEGOS DE BALONCESTO',ed:'CUATRO RETOS. UN CAMPEÓN.',adultSub:'THE FOUR es para jugadores de 18 años o más. Al tocar el botón lo confirmas. No se pide nada más.',play:'TENGO 18 AÑOS O MÁS · ENTRAR →',legal1:'Al jugar aceptas los',terms:'Términos',and:'y la',privacy:'Privacidad',need:'Confirma que tienes 18 años o más.'}
 };
 function paint(){
   document.documentElement.lang=L;
@@ -113,12 +114,8 @@ document.querySelectorAll('.lang button').forEach(function(b){ b.onclick=functio
 paint();
 
 var KEY_AGE='hooporia-adult-confirmed';
-try { if (localStorage.getItem(KEY_AGE)) $('adult').checked = true; } catch(e){}
-function sync(){ $('enterBtn').disabled = !$('adult').checked; $('gate-err').textContent=''; }
-$('adult').addEventListener('change', sync); sync();
 
 $('enterBtn').onclick=function(){
-  if (!$('adult').checked){ $('gate-err').textContent=TX[L].need; return; }
   try {
     localStorage.setItem(KEY_AGE, new Date().toISOString().slice(0,10));   // the only thing kept: the date of the 18+ confirmation
     sessionStorage.setItem('hooporia-public', '1');
