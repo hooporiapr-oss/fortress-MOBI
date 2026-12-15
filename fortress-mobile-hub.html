@@ -3,7 +3,8 @@
 <head>
 <script>
 /* Access code (index.html): a sign-in lasts until this browser tab/app is closed, like vreaction.com */
-if (!(function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass') === '1' || sessionStorage.getItem('hooporia-public') === '1' } catch(e){ return false } })()) {
+/* Dec 2026: the training hub is for licensed programs only. Public THE FOUR visitors go to THE FOUR's entrance. */
+if (!(function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass') === '1' } catch(e){ return false } })()) {
   window.location.replace('index.html');
 }
 /* Public play (index.html): program-only links are hidden. */
