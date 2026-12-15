@@ -31,5 +31,8 @@ console.log('tracked files:', tracked.length, '| public files:', pubFiles.length
 if (broken.length) console.log('page references not found (also absent from the repository, not caused by publishing):', broken.length);
 const brokenCaused = broken.filter(b => fs.existsSync(path.join(root, path.relative(pub, path.join(pub, path.dirname(b.split(' -> ')[0]), b.split(' -> ')[1])))));
 assert.deepStrictEqual(brokenCaused, [], 'page references broken by publishing: ' + brokenCaused.join(', '));
+const R = 'ritnome/v0.1.0-dev/index.html';
+assert(/fortress-mobile-gate-pass/.test(fs.readFileSync(path.join(pub, R), 'utf8')), 'Ritnome public copy has no program guard');
+assert(!/fortress-mobile-gate-pass/.test(fs.readFileSync(path.join(root, R), 'utf8')), 'Ritnome source file must stay untouched');
 fs.rmSync(pub, { recursive: true, force: true });
 console.log('PASS: no internal files published, all public files present, no page reference broken by publishing');
