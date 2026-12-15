@@ -26,6 +26,39 @@
 -- ═══════════════════════════════════════════════════════════════════════
 begin;
 
+-- ── PRE-FLIGHT: stop, changing nothing, unless production is exactly what this file was written against ──
+-- Whitespace-normalised MD5 of each function body, read from production on 15 Dec 2026.
+do $$
+declare r record; got text; n int := 0;
+begin
+  if exists (select 1 from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.proname = 'require_admin') then
+    raise exception 'PRE-FLIGHT: require_admin() already exists; migration already applied or name in use. Nothing changed.';
+  end if;
+  for r in select * from (values
+    ('billing_queue','2c21c3e7a7b114dc98b94ebab3f70b93'),
+    ('bw_code_off','2d9fdad97ec6b59655e21b1e7323f94a'),
+    ('bw_codes_list','206c2c3c8a8933318f37abe890995703'),
+    ('bw_entry_drop','e4e95b1ce700ce0f2068c8e83bb774ea'),
+    ('bw_entry_list','b57a65901f7e0e4606b00167533781ef'),
+    ('bw_link_team','3ebe0a86854d30eb956dfd1862e448f8'),
+    ('bw_links','ba2fe451ba1e3ced7362b8ab2b696f93'),
+    ('bw_requests_pending','df2b7f13565347574b9fcacee6c5f028'),
+    ('bw_unlink_team','8c4a2dc7de4a322a7e1fa2da9a87ec5a'),
+    ('cancel_game','668578e69112f9563b74bdb48e70cf30')) v(fn, expected)
+  loop
+    select md5(btrim(regexp_replace(p.prosrc, '\s+', ' ', 'g'))) into got
+      from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.proname = r.fn;
+    if got is distinct from r.expected then
+      raise exception 'PRE-FLIGHT: % differs from the reviewed version (or is missing). Nothing changed.', r.fn;
+    end if;
+    n := n + 1;
+  end loop;
+  if not exists (select 1 from pg_proc where proname = 'is_admin') or not exists (select 1 from app_admins) then
+    raise exception 'PRE-FLIGHT: is_admin() or app_admins missing. Nothing changed.';
+  end if;
+  raise notice 'PRE-FLIGHT OK: % functions match, admin list present', n;
+end $$;
+
 create or replace function public.require_admin() returns void
  language plpgsql stable security definer set search_path to 'public'
 as $$

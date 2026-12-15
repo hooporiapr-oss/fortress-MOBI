@@ -1,3 +1,5 @@
+-- NOT APPROVED · DO NOT EXECUTE. Executive decision 15 Dec 2026: the pledge challenges are preserved.
+-- Kept only as a record of the finding. The open edit rules stay as they are.
 -- OPTIONAL · apply ONLY if the Cada Punto pledge-challenge program is retired.
 -- Today anyone holding the public key can EDIT any row of campaign_tryouts and
 -- challenge_practice (update using true). The challenge pages (004-replay.html in
