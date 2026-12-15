@@ -48,3 +48,37 @@ body.fc-champ .wn-dot.now{background:var(--fc-b,#FFD700)!important;box-shadow:0 
 body.fc-champ .wn-go{background:linear-gradient(135deg,#FFF0A8,#FFD700 45%,#FFB000)!important;color:#1a0f02!important;box-shadow:0 8px 26px rgba(255,190,40,.35)}
 body.fc-cine:not(.fc-rm) #warmNext.show .wn-score{animation:fcPop .5s cubic-bezier(.2,1.5,.4,1) .1s both}
 @keyframes fcPop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+
+/* THE FOUR — upright-phone fit (presentation only, phones only).
+   The same station screens, the same basketball court, fitted to an upright
+   phone: the court takes every pixel the strip and the numbers leave it, the
+   stat tiles stay on one row inside the width, and nothing crowds the sound
+   button. Sizes only: no rule here touches the game's logic, timing, sound
+   or scoring, and wide screens are not affected. */
+@media (max-width:600px){
+  body.fc-champ{--fit:min(calc(100vw - 14px),max(340px,calc(100dvh - 300px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+  body.fc-champ .play-court-wrap,body.fc-champ .court-slot{max-width:var(--fit)!important}
+  body.fc-champ .play-stats{gap:14px;margin-bottom:4px}
+  body.fc-champ .play-message{min-height:24px;margin-bottom:4px}
+  /* Fortress: the tempo label gave way to the sound button; the tiles fit one row. */
+  body.fc-champ .game-area{width:100%;box-sizing:border-box}
+  body.fc-champ .play-bpm{display:none!important}
+  body.fc-champ .info-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 6px;width:100%;max-width:var(--fit);padding:0 2px;box-sizing:border-box}
+  body.fc-champ .info-box{min-width:0;padding:8px 2px}
+  body.fc-champ .info-value{font-size:1.45rem}
+  body.fc-champ .info-label{letter-spacing:1px}
+}
+@media (max-width:360px){
+  body.fc-champ .nav-title,body.fc-champ .play-mode-name{font-size:1.05rem!important;letter-spacing:1px!important}
+}
+
+/* How to play for the next station, on the hand-off card. */
+#fcHow{list-style:none;margin:2px auto 14px;padding:0;max-width:340px;display:grid;gap:5px;text-align:left;pointer-events:none}
+#fcHow li{padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.05);border-left:3px solid var(--fc-b,#FFD700);font:600 .72rem/1.3 'Outfit',Arial,sans-serif;color:#efe5cc}
+#fcHow b{color:#fff}
+body.fc-champ #warmNext{overflow-y:auto}
+@media (max-height:640px){#fcHow{margin:0 auto 8px;gap:3px}#fcHow li{padding:4px 8px;font-size:.64rem}}
+/* Fortress: with the tempo label gone, the name sits centered like the other three. */
+@media (max-width:600px){body.fc-champ .play-header{position:fixed}
+  body.fc-champ .play-header .play-mode-name{position:absolute;left:84px;right:64px;text-align:center;pointer-events:none;white-space:nowrap;overflow:hidden}}
+@media (max-width:360px){body.fc-champ .play-header .play-mode-name{left:76px;right:auto;max-width:112px;text-align:left}}

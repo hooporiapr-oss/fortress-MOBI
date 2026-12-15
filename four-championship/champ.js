@@ -38,6 +38,8 @@
     { file: '004-replay.html',      key: 'replay',      name: 'THE REPLAY',      sub: 'THE MIXTAPE',  a: '#B6FF3B', b: '#FF2E93', sting: 'sting-c' },
     { file: '001-fortress.html',    key: 'fortress',    name: 'THE FORTRESS',    sub: 'GOLD ARENA',   a: '#FFD700', b: '#FFB000', sting: 'sting-am' }
   ];
+  var HOW = { en: {"recall": ["<b>Watch</b> the grid: numbered cells light up", "<b>Remember</b> which cell had which number", "<b>Tap</b> them back in order: 1, 2, 3…"], "recognition": ["<b>Watch</b> the original pattern, one spot per beat", "<b>Watch</b> the echo: the same pattern, but ONE spot moved", "<b>Tap</b> the spot that moved within 6 seconds"], "replay": ["<b>Watch</b> the chain: one cell lights at a time, each with a note", "<b>Listen</b> as well as look: the tune climbs as the chain grows", "<b>Replay it</b> in the same order within 6 seconds; every round adds one more"], "fortress": ["<b>Watch</b> the balls light up one at a time", "When you see <b>YOUR TURN</b>, <b>repeat</b> the exact order", "Every round adds <b>one more tap</b> to the chain"]},
+    es: {"recall": ["<b>Observa</b> la cuadrícula: se iluminan celdas numeradas", "<b>Recuerda</b> qué número tenía cada celda", "<b>Tócalas</b> en orden: 1, 2, 3…"], "recognition": ["<b>Observa</b> el patrón original, un punto por pulso", "<b>Observa</b> el eco: el mismo patrón, pero UN punto se movió", "<b>Toca</b> el punto que se movió en 6 segundos"], "replay": ["<b>Observa</b> la cadena: una celda se enciende a la vez, cada una con su nota", "<b>Escucha</b> además de mirar: la melodía sube según crece la cadena", "<b>Repítela</b> en el mismo orden en 6 segundos; cada ronda añade una más"], "fortress": ["<b>Mira</b> cómo se iluminan los balones uno a uno", "Cuando veas <b>TU TURNO</b>, <b>repite</b> el orden exacto", "Cada ronda añade <b>un toque más</b> a la cadena"]} };
   var FINAL = 'warmup-final.html';
   var KEY_ON = 'cg-warm-active', KEY_SC = 'cg-warm-scores';
   var KEY_BEST = 'hooporia-four-championship-best';
@@ -59,7 +61,7 @@
   var W = {
     en: { back: '← HOOPORIA', edition: 'CHAMPIONSHIP EDITION', rules: '📖 THE RULES', go: '▶ START CHAMPIONSHIP', skip: 'SKIP ›',
       cine: '🎬 CINEMATIC', classic: 'CLASSIC', soundOff: '🔇 SOUND OFF', soundOn: '🔊 SOUND ON', intro: '▶ INTRO',
-      secs: '60 SECONDS', foot: 'Powered by <b>GOSTAR DIGITAL</b>',
+      secs: '60 SECONDS', howT: 'HOW TO PLAY', startSt: '▶ START', gtBack: '← THE FOUR', foot: 'Powered by <b>GOSTAR DIGITAL</b>',
       best: 'YOUR BEST CHAMPIONSHIP', noBest: 'NO CHAMPIONSHIP TOTAL YET — PLAY ALL FOUR',
       rulesBody: '<p><b>Four stations, one after another:</b> The Recall, The Recognition, The Replay and The Fortress.</p>' +
         '<p>Every station counts you in <b>3-2-1</b>, then gives you <b>60 seconds</b>. The clock starts on GO!.</p>' +
@@ -77,7 +79,7 @@
       endP: 'The championship was left part-way, so it ended there. Championships never resume, and nothing more from this run was recorded. Start a new one whenever you are ready.' },
     es: { back: '← HOOPORIA', edition: 'EDICIÓN CAMPEONATO', rules: '📖 LAS REGLAS', go: '▶ EMPEZAR CAMPEONATO', skip: 'SALTAR ›',
       cine: '🎬 CINEMATIC', classic: 'CLASSIC', soundOff: '🔇 SONIDO OFF', soundOn: '🔊 SONIDO ON', intro: '▶ INTRO',
-      secs: '60 SEGUNDOS', foot: 'Impulsado por <b>GOSTAR DIGITAL</b>',
+      secs: '60 SEGUNDOS', howT: 'CÓMO SE JUEGA', startSt: '▶ EMPEZAR', gtBack: '← THE FOUR', foot: 'Impulsado por <b>GOSTAR DIGITAL</b>',
       best: 'TU MEJOR CAMPEONATO', noBest: 'AÚN NO HAY TOTAL — JUEGA LOS CUATRO',
       rulesBody: '<p><b>Cuatro estaciones, una tras otra:</b> The Recall, The Recognition, The Replay y The Fortress.</p>' +
         '<p>Cada estación cuenta <b>3-2-1</b> y te da <b>60 segundos</b>. El reloj arranca en GO!.</p>' +
@@ -151,7 +153,7 @@
 
   /* ── screens ───────────────────────────────── */
   function show(id) {
-    ['start', 'film', 'stage', 'ended', 'fin'].forEach(function (s) { $(s).classList.toggle('on', s === id); });
+    ['start', 'film', 'gate', 'stage', 'ended', 'fin'].forEach(function (s) { $(s).classList.toggle('on', s === id); });
     if (id !== 'start') heroStop(); else heroStart();
     if (id !== 'fin') finStop();
   }
@@ -231,7 +233,23 @@
   /* ── the run ───────────────────────────────── */
   var RUN = null;
 
+  /* The gate: how to play, and START, before the first station. The station
+     itself is not loaded until START, so its own count-in and 60 seconds
+     begin exactly as before. Stations 2-4 show the same how-to on the
+     hand-off card, which already waits for START STATION. */
   function startRun() {
+    stopAudio();
+    var s0 = ST[0];
+    $('gate').style.setProperty('--c', s0.a); $('gate').style.setProperty('--c2', s0.b);
+    $('gtK').textContent = t('stationOf').replace('{n}', 1);
+    $('gtName').textContent = s0.name; $('gtSub').textContent = s0.sub;
+    $('gtSteps').innerHTML = HOW[L][s0.key].map(function (x, n) { return '<li><i>' + (n + 1) + '</i><span>' + x + '</span></li>'; }).join('');
+    Array.prototype.forEach.call($('gate').querySelectorAll('[data-t]'), function (el) { el.innerHTML = t(el.getAttribute('data-t')); });
+    show('gate');
+  }
+  $('gtBack').addEventListener('click', function () { show('start'); });
+  $('gtGo').addEventListener('click', function () { audioUnlock(); beginRun(); });
+  function beginRun() {
     stopAudio();
     /* The page already in the frame (the final page after PLAY AGAIN)
        belongs to the run that just ended: it is noted as seen, so only
@@ -372,6 +390,8 @@
       var pr = d.createElement('div'); pr.id = 'fcPr'; pr.textContent = '★ ' + t('pr') + ' ★';
       var tt = d.createElement('div'); tt.id = 'fcTot'; tt.innerHTML = t('champTotal') + '<b id="fcTotV">0</b>';
       sc.parentNode.insertBefore(tt, sc.nextSibling); sc.parentNode.insertBefore(pr, tt);
+      var nmEl = d.getElementById('wnName');
+      if (nmEl && i < 3) { var hw = d.createElement('ul'); hw.id = 'fcHow'; nmEl.parentNode.insertBefore(hw, nmEl.nextSibling); }
     }
     var go2 = d.getElementById('wnGo');
     if (go2) go2.addEventListener('pointerdown', stopAudio, { passive: true });
@@ -389,6 +409,8 @@
     var tv = d.getElementById('fcTotV'); if (tv) tv.textContent = total;
     var tl = d.getElementById('fcTotalN'); if (tl) tl.textContent = total;
     var pr = d.getElementById('fcPr'); if (pr) pr.classList.toggle('on', RUN.pr[i]);
+    var hwEl = d.getElementById('fcHow');
+    if (hwEl && i < 3) hwEl.innerHTML = HOW[L][ST[i + 1].key].map(function (x) { return '<li>' + x + '</li>'; }).join('');
     var e = d.getElementById('fcEntrance'); if (e) e.classList.remove('on');
     if (i < 3 && ST[i + 1].sting) { var nm = ST[i + 1].sting; setTimeout(function () { if (RUN && RUN.state === 'running' && RUN.doc === d && RUN.expect === i + 1) play(nm, 0.75); }, 350); }
   }
