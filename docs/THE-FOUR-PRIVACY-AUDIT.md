@@ -51,5 +51,14 @@ No email, no name, no account, no precise location, no advertising or analytics 
 10. Future competitions: age proof, prize eligibility, sweepstakes and skill-contest rules, and parental consent.
 11. Not yet closed: gym-server name route and admin name tool (unused, no UI).
 
+## 5a. Review results (directive of 15 Dec 2026, 19:21)
+- Age eligibility stays per session. No birth data and no age-confirmation record is stored (verified in browser tests: only session flags written).
+- Device identifiers: one random id in the browser (gostar-device-id) and its HMAC hash on the server. Needed for one best total per device and rate limits. Kept, disclosed, 90-day deletion of championship rows (after the SQL). Not an advertising identifier; not shared. Counsel to confirm (COPPA persistent identifier).
+- Hosting logs: Render and Supabase log request IPs on their side. Not controllable from code; already disclosed in Privacy section 5. Retention periods are set by those providers and should be checked in their terms.
+- Google Fonts: 6 public-play pages (index, championship, 4 stations) load Bebas Neue and Outfit from Google, which receives the visitor IP. Already disclosed in Privacy section 5. Option, NOT done: self-host the two fonts (about 6 small files, no tracking), a separate small PR needing authorization.
+- Historical records (read-only count, 15 Dec 2026): four_runs 5 rows, all created 15 Dec 2026 (my own and the executive's tests), 0 names, 5 with ip_hash and client (cleared by the prepared SQL). four_station_scores 7. gym_jugadores 36 anonymous codes (not purged). Licensed-program tables (hooporia_mobi_players 28, hooporia_mobi_runs 251) are adult program records, unchanged. Earlier test-participant records (some under 18) stay private; counsel to advise.
+- Name registration: form hidden (PR #22); /four/nickname now returns 410 and never reaches the database (gym PR #3). The database function and the admin "Remove name" tool remain so any stored name can be removed; there are 0 stored names.
+- Licensed-program functionality: unchanged (program sign-in, hub, profiles, Coach View; no station file changed).
+
 ## 6. Unchanged
 Entrance design, branding, gameplay, cinematics, animations, sound and licensed-program functionality. Station files were not touched.
