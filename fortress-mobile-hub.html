@@ -3,9 +3,11 @@
 <head>
 <script>
 /* Access code (index.html): a sign-in lasts until this browser tab/app is closed, like vreaction.com */
-if ((function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass') } catch(e){ return null } })() !== '1') {
+if (!(function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass') === '1' || sessionStorage.getItem('hooporia-public') === '1' } catch(e){ return false } })()) {
   window.location.replace('index.html');
 }
+/* Public play (index.html): program-only links are hidden. */
+try { if (sessionStorage.getItem('hooporia-public') === '1') document.documentElement.className += ' hm-public'; } catch(e){}
 /* THE LOBBY IS NEVER INSIDE A RUN OF THE FOUR. The four stations hand off
    station to station and end on warmup-final.html; none of them passes
    through here. So reaching the lobby means any run in this tab is over —
@@ -128,6 +130,7 @@ if ((function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass'
   .court-line b{font-weight:800}
   .court-line i{display:block;font-style:normal;color:var(--muted);font-size:.7rem;margin-top:3px}
 #mp-summary{margin:12px 0;padding:16px;border:1px solid #ef914b;border-radius:14px;background:#172331;color:#fff;text-align:left}#mp-summary[hidden]{display:none}#mp-summary h2{font:800 20px system-ui;margin:6px 0;color:#ffab66}#mp-summary p{font:15px/1.5 system-ui;margin:8px 0}#mp-summary a{display:block;background:#ff9b43;color:#101c2a;font:800 14px system-ui;text-align:center;padding:14px;border-radius:9px;text-decoration:none;margin-top:12px}#mp-summary button{float:right;background:transparent;border:1px solid #8795a4;border-radius:6px;color:#fff;padding:8px;cursor:pointer}#mp-summary small{font:800 11px system-ui;letter-spacing:1px;color:#ffab66}#mp-summary a:focus-visible,#mp-summary button:focus-visible{outline:3px solid white;outline-offset:2px}
+.hm-public .lic-only,.hm-public #mp-summary,.hm-public #hm-pill{display:none!important}
 </style>
 
 <style id="hooporia-ui">
@@ -209,7 +212,7 @@ body{background:radial-gradient(120% 60% at 50% -10%,#2a1a07 0%,var(--hx-black) 
 
 <section id="mp-summary" hidden aria-live="polite"><button type="button" id="mp-lang" lang="en" aria-label="Switch to English">EN</button><small>MI PROGRESO · MY PROGRESS</small><h2 id="mp-head"></h2><p id="mp-body"></p><p id="mp-encourage"></p><a id="mp-link" href="report.html"></a></section>
   <!-- the player's own progress report (report.html): every station over time, to print or share -->
-  <a class="board-card" href="report.html" style="margin-bottom:12px">
+  <a class="board-card lic-only" href="report.html" style="margin-bottom:12px">
     <div class="board-name">📈 MY PROGRESS REPORT</div>
     <div class="board-desc">Your scores in every game over time — print it or save it as a PDF to share.</div>
   </a>
@@ -221,7 +224,7 @@ body{background:radial-gradient(120% 60% at 50% -10%,#2a1a07 0%,var(--hx-black) 
 
   <div class="hub-foot">Powered by <b>Gostar Digital</b></div>
   <!-- Coach View: opens only with a Coach code (no rankings for kids) -->
-  <div style="text-align:center;margin-top:14px"><a href="coach.html" style="display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#9aa3b2;font-size:.66rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">🧑‍🏫 Coach View</a></div>
+  <div class="lic-only" style="text-align:center;margin-top:14px"><a href="coach.html" style="display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#9aa3b2;font-size:.66rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">🧑‍🏫 Coach View</a></div>
   <div id="site-footer">
     <div class="footer-copy">© Copyright Gostar Digital LLC. All Rights Reserved.</div>
   </div>

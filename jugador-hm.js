@@ -49,7 +49,12 @@
     return n + s + ' grade';
   }
 
+  /* PUBLIC PLAY (Dec 2026): the open entrance (index.html) sets 'hooporia-public' for the tab.
+     No "Who's training?", and no named record is sent: the device keeps its own records,
+     and the anonymous gym board keeps working as before. Program sign-in (access.html) clears it. */
+  function pub(){ return get('hooporia-public', true) === '1' }
   var HM = window.HM_PLAYER = {
+    pub: pub,
     /* the player on this device, for this school — or null */
     get: function(){
       try {
@@ -63,7 +68,7 @@
     /* a score, saved with the player's info. Fire and forget: it never holds up a game. */
     score: function(game, points){
       record(points);   // personal records on this device (lobby: best, plays, achievements) — saved before anything else
-      if (HM.admin()) return;
+      if (HM.admin() || pub()) return;
       var p = HM.get(); if (!p || !adult(p)) return;   // under 18: nothing is sent
       try {
         fetch(SB + '/rest/v1/hooporia_mobi_runs', {
@@ -80,7 +85,7 @@
        no "Who's training?", and nothing it plays is saved to anyone's scores */
     admin: function(){ return get('hm-admin') === '1' },
     ensure: function(done){
-      if (HM.admin()){ del('hm-fresh-login', true); done && done(null); return }
+      if (HM.admin() || pub()){ del('hm-fresh-login', true); done && done(null); return }
       var p = HM.get(), fresh = get('hm-fresh-login', true) === '1';
       if (p && !adult(p)){ form(done); return }   // adults only: an earlier under-18 or unconfirmed profile must sign in again
       if (p && !fresh){ done && done(p); return }
