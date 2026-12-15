@@ -53,6 +53,20 @@ if (!(function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass
   <button type="button" class="film-skip" id="filmSkip" data-t="skip">SKIP ›</button>
 </section>
 
+<!-- THE STATION GATE: how to play, and a START button, before the first station. -->
+<section id="gate" class="fc-screen" aria-labelledby="gtName">
+  <div class="gt-in">
+    <button type="button" class="gt-back" id="gtBack" data-t="gtBack">← THE FOUR</button>
+    <div class="gt-k" id="gtK"></div>
+    <h2 class="gt-n" id="gtName"></h2>
+    <div class="gt-s" id="gtSub"></div>
+    <div class="gt-h" data-t="howT">HOW TO PLAY</div>
+    <ol class="gt-steps" id="gtSteps"></ol>
+    <div class="gt-secs" data-t="secs">60 SECONDS</div>
+    <button type="button" class="gt-go" id="gtGo" data-t="startSt">▶ START</button>
+  </div>
+</section>
+
 <!-- THE STATIONS: the four approved games, untouched, one after another. -->
 <section id="stage" class="fc-screen" aria-label="THE FOUR">
   <iframe id="frame" title="THE FOUR" allow="autoplay; fullscreen"></iframe>
