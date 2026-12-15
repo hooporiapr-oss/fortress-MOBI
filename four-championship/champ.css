@@ -93,3 +93,17 @@ body.cine:not(.rm) .fin-row.on{animation:finRow .45s cubic-bezier(.2,1.4,.4,1) b
 body.cine:not(.rm) .fin-rec .rib{animation:finRib .6s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes finRib{0%{transform:scale(.3) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* ── Tier 1 practice arena panel (four-rank.js) ── */
+.fin-arena:empty{display:none}
+.fin-arena{margin:12px auto 4px;max-width:420px;padding:12px 14px;border:1px solid rgba(255,194,51,.35);border-radius:14px;background:rgba(10,8,4,.72);text-align:center}
+.fin-arena .fa-k{font:900 .62rem/1 Outfit,Arial,sans-serif;letter-spacing:.24em;color:#c9ab6a;margin-bottom:6px}
+.fin-arena .fa-rec{font:700 .8rem Outfit,Arial,sans-serif;letter-spacing:.12em;color:#f3e6c8}.fin-arena .fa-rec b{font-size:1.4rem;color:#FFC233;margin-left:6px}
+.fin-arena .fa-off{font:600 .78rem/1.4 Outfit,Arial,sans-serif;color:#d9cfb8}
+.fin-arena .fa-nick{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;justify-content:center;margin-top:10px}
+.fin-arena .fa-nick label{display:flex;flex-direction:column;gap:4px;font:700 .62rem Outfit,Arial,sans-serif;letter-spacing:.1em;color:#c9ab6a;text-align:left}
+.fin-arena .fa-nick input{width:190px;padding:10px;border-radius:10px;border:1px solid rgba(255,194,51,.45);background:#120d07;color:#fff;font:700 .95rem Outfit,Arial,sans-serif}
+.fin-arena .fa-nick button{padding:10px 14px;border:0;border-radius:10px;background:linear-gradient(135deg,#FFE27A,#FFC233 45%,#FF7A1A);color:#1a0f0f;font:900 .8rem Outfit,Arial,sans-serif;letter-spacing:.1em}
+.fin-arena .fa-msg{width:100%;min-height:1em;font:600 .72rem Outfit,Arial,sans-serif;color:#ffb3a0}
+.fin-arena .fa-board{display:inline-block;margin-top:10px;color:#FFC233;font:900 .72rem Outfit,Arial,sans-serif;letter-spacing:.14em;text-decoration:none}
+.fin-arena .fa-note{margin-top:6px;font:600 .6rem Outfit,Arial,sans-serif;letter-spacing:.08em;color:#8a8172}

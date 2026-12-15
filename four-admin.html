@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>THE FOUR · Arena Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0c;color:#eee;font:14px/1.45 Arial,sans-serif;padding:16px}
+main{max-width:1100px;margin:0 auto}h1{font-size:1.2rem;letter-spacing:.12em;color:#C99A2E}
+.card{background:#141416;border:1px solid #2a2a2e;border-radius:12px;padding:14px;margin:12px 0}
+input,select,button{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid #3a3a40;background:#0f0f11;color:#eee}
+button{background:#C99A2E;color:#111;border:0;font-weight:700;cursor:pointer}button.ghost{background:#26262b;color:#eee}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.row label{display:flex;flex-direction:column;gap:4px;font-size:.75rem;color:#aaa}
+table{width:100%;border-collapse:collapse;font-size:.82rem}th,td{padding:7px 6px;border-bottom:1px solid #222;text-align:left;white-space:nowrap}
+th{color:#C99A2E;font-size:.72rem;letter-spacing:.06em}tr.flagged td{background:#2a1a10}tr.hidden td{opacity:.5}
+.msg{color:#f99;min-height:1.2em}.wrap{overflow-x:auto}.note{color:#999;font-size:.78rem}
+</style>
+</head>
+<body>
+<main>
+<h1>THE FOUR · ARENA ADMIN</h1>
+<p class="note">Tier 1 practice arena. Admin accounts only (the existing License Admin login). Nothing here is public; access is enforced by the database.</p>
+<section class="card" id="login">
+  <div class="row">
+    <label>Email<input id="em" type="email" autocomplete="username"></label>
+    <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+    <button id="go" type="button">Sign in</button>
+  </div><div class="msg" id="lmsg"></div>
+</section>
+<section class="card" id="panel" hidden>
+  <div class="row">
+    <label>From<input id="from" type="date"></label>
+    <label>To<input id="to" type="date"></label>
+    <label>Status<select id="st"><option value="">All</option><option>complete</option><option>flagged</option><option>hidden</option><option>running</option><option>abandoned</option></select></label>
+    <button id="load" type="button">Load</button>
+    <button id="csv" class="ghost" type="button">Export CSV</button>
+    <button id="out" class="ghost" type="button">Sign out</button>
+  </div>
+  <div class="msg" id="pmsg"></div>
+  <div class="wrap"><table><thead><tr><th>Started (PR)</th><th>Player</th><th>Nickname</th><th>Status</th><th>Flags</th><th>Recall</th><th>Recognition</th><th>Replay</th><th>Fortress</th><th>Total</th><th>Review</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<script>
+(function(){
+var SB='https://sdaphocueugzfvjovuxd.supabase.co';
+var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNkYXBob2N1ZXVnemZ2am92dXhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MjQyMDgsImV4cCI6MjA5OTIwMDIwOH0.pDAzf4P6dD9eNEBlnP95SdF5BI-R84-Rdc0vKzYcn7M';
+var TOKEN=null,ROWS=[],$=function(i){return document.getElementById(i)};   // the session lives in memory only
+function rpc(fn,body){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body:JSON.stringify(body||{})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(r.status===403||r.status===401||/not authorized/.test(JSON.stringify(j))?'This account is not an admin.':'Request failed.');return j})})}
+function pr(ts){if(!ts)return '';try{return new Date(ts).toLocaleString('en-US',{timeZone:'America/Puerto_Rico',hour12:false})}catch(e){return ts}}
+$('go').onclick=function(){$('lmsg').textContent='Signing in…';
+  fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:$('em').value.trim(),password:$('pw').value})})
+  .then(function(r){return r.json()}).then(function(j){if(!j.access_token){$('lmsg').textContent='Sign-in failed.';return}
+    TOKEN=j.access_token;$('pw').value='';$('login').hidden=true;$('panel').hidden=false;load()}).catch(function(){$('lmsg').textContent='Connection problem.'})};
+function load(){$('pmsg').textContent='Loading…';
+  var f=$('from').value,t=$('to').value;
+  rpc('four_admin_runs',{p_from:f?f+'T00:00:00-04:00':null,p_to:t?t+'T24:00:00-04:00':null,p_status:$('st').value||null})
+  .then(function(rows){ROWS=rows;$('pmsg').textContent=rows.length+' runs';var tb=$('rows');tb.innerHTML='';
+    rows.forEach(function(x){var tr=document.createElement('tr');tr.className=x.status;
+      [pr(x.started_at),x.player,x.nickname||'',x.status,(x.flags||[]).join(' '),x.s1,x.s2,x.s3,x.s4,x.total].forEach(function(v){var td=document.createElement('td');td.textContent=v==null?'':v;tr.appendChild(td)});
+      var td=document.createElement('td');
+      if(x.total!=null){[['complete','Approve'],['hidden','Hide'],['flagged','Flag']].forEach(function(a){if(a[0]===x.status)return;var b=document.createElement('button');b.className='ghost';b.textContent=a[1];
+        b.onclick=function(){rpc('four_admin_review',{p_run:x.run_id,p_status:a[0]}).then(load).catch(function(e){$('pmsg').textContent=e.message})};td.appendChild(b)})}
+      tr.appendChild(td);tb.appendChild(tr)})}).catch(function(e){$('pmsg').textContent=e.message})}
+$('load').onclick=load;
+$('csv').onclick=function(){var head=['run_id','started_pr','finished_pr','player','nickname','status','flags','recall','recognition','replay','fortress','total','tier','reviewed_pr'];
+  var q=function(v){v=v==null?'':String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};   // no spreadsheet formulas
+  var lines=[head.join(',')].concat(ROWS.map(function(x){return [x.run_id,pr(x.started_at),pr(x.finished_at),x.player,x.nickname,x.status,(x.flags||[]).join(' '),x.s1,x.s2,x.s3,x.s4,x.total,x.tier,pr(x.reviewed_at)].map(q).join(',')}));
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download='the-four-arena-'+new Date().toISOString().slice(0,10)+'.csv';a.click()};
+$('out').onclick=function(){TOKEN=null;ROWS=[];$('rows').innerHTML='';$('panel').hidden=true;$('login').hidden=false};
+})();
+</script>
+</body>
+</html>
