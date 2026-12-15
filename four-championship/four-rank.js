@@ -55,7 +55,7 @@
     start: function () {
       var g = ++S.gen;
       S.status = 'starting'; S.run = S.token = S.last = null;
-      S.q = post('/four/start', { device: device(), client: 'the-four-web' }).then(function (j) {
+      S.q = post('/four/start', { device: device() }).then(function (j) {
         if (g !== S.gen) return;
         if (j && j.ok && j.run && j.token) { S.run = j.run; S.token = j.token; S.status = 'on'; }
         else S.status = 'off';

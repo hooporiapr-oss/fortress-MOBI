@@ -53,6 +53,16 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a1a07 0%,#07060a 62%)!impor
 .enter-btn[disabled]{opacity:.45;box-shadow:none}
 .four{margin:0 0 14px;font-family:'Bebas Neue',sans-serif;font-size:2.1rem;letter-spacing:6px;line-height:1;background:linear-gradient(135deg,#FFE27A,#FFC233 45%,#FF7A1A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .four small{display:block;margin-top:4px;font-family:'Outfit',sans-serif;font-size:.62rem;font-weight:900;letter-spacing:.24em;-webkit-text-fill-color:#c9ab6a;color:#c9ab6a}
+#enterBtn{margin-top:18px;margin-bottom:6px}
+.agebox{width:100%;max-width:340px;text-align:center}
+.age-q{display:block;font-size:.74rem;font-weight:700;line-height:1.4;color:#d9c9a3;margin-bottom:10px}
+.age-row{display:flex;gap:8px}
+.age-row select{flex:1;min-width:0;height:50px;padding:0 10px;border-radius:14px;border:1px solid rgba(255,194,51,.45);background:#120d07;color:#f3e6c8;font:700 1rem Outfit,sans-serif;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#FFC233 50%),linear-gradient(135deg,#FFC233 50%,transparent 50%);background-position:calc(100% - 18px) 22px,calc(100% - 13px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.age-row select:focus{outline:2px solid #FFC233;outline-offset:2px}
+.age-err{min-height:18px;margin-top:8px;color:#ffb3a0;font-size:.78rem;font-weight:700}
+.age-stop{width:100%;max-width:340px;text-align:center;padding:18px 16px;border-radius:14px;border:1px solid rgba(255,194,51,.35);background:#120d07;color:#f3e6c8}
+.age-stop b{display:block;font-size:.95rem;line-height:1.35}.age-stop span{display:block;margin-top:6px;font-size:.78rem;color:#c9ab6a}
+.age-stop[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -68,6 +78,15 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a1a07 0%,#07060a 62%)!impor
 
   <div class="four">THE FOUR<small data-t="ed">FOUR CHALLENGES. ONE CHAMPION.</small></div>
 
+  <div class="agebox" id="ageBox">
+    <label class="age-q" for="ageM" data-t="ageQ">Enter your month and year of birth to continue.</label>
+    <div class="age-row">
+      <select id="ageM" aria-label="Month of birth"></select>
+      <select id="ageY" aria-label="Year of birth"></select>
+    </div>
+    <div class="age-err" id="ageErr" role="alert"></div>
+  </div>
+  <div class="age-stop" id="ageStop" role="alert" hidden><b data-t="stopT">THE FOUR is not available to you right now.</b><span data-t="stopP">Thank you for stopping by.</span></div>
   <button class="enter-btn" id="enterBtn" data-t="play">Play THE FOUR →</button>
 
   <div class="brandmark">Powered by <b>Gostar Digital</b></div>
@@ -76,10 +95,11 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a1a07 0%,#07060a 62%)!impor
 
 <script>
 /* ══════════════════════════════════════════════════════
-   PUBLIC ENTRANCE (Dec 2026) — THE FOUR, open to everyone.
+   PUBLIC ENTRANCE (Dec 2026) — THE FOUR, open to public players.
 
-   No access code, no registration, no sign-in, no questions. One tap
-   starts THE FOUR. It sets 'hooporia-public' for this tab: the games
+   No access code, no registration, no sign-in, no name, no email. A
+   neutral age screen (month and year of birth, never stored or sent)
+   comes first. It sets 'hooporia-public' for this tab: the games
    then ask nobody's name and send nothing named. Scores stay on the
    device and on the anonymous gym board, as before.
 
@@ -94,12 +114,25 @@ var $=function(id){return document.getElementById(id)};
 
 var L=(function(){ try { return localStorage.getItem('rp-lang') === 'es' ? 'es' : 'en' } catch(e){ return 'en' } })();
 var TX={
-  en:{tag:'BASKETBALL VIDEO GAMES',ed:'FOUR CHALLENGES. ONE CHAMPION.',play:'Play THE FOUR →',legal1:'By playing you accept the',terms:'Terms',and:'and',privacy:'Privacy',need:'Please confirm you are 18 or older.'},
-  es:{tag:'VIDEOJUEGOS DE BALONCESTO',ed:'CUATRO RETOS. UN CAMPEÓN.',play:'Jugar THE FOUR →',legal1:'Al jugar aceptas los',terms:'Términos',and:'y la',privacy:'Privacidad',need:'Confirma que tienes 18 años o más.'}
+  en:{tag:'BASKETBALL VIDEO GAMES',ed:'FOUR CHALLENGES. ONE CHAMPION.',play:'Play THE FOUR →',legal1:'By playing you accept the',terms:'Terms',and:'and',privacy:'Privacy',ageQ:'Enter your month and year of birth to continue.',month:'Month',year:'Year',ageBad:'Please choose your month and year of birth.',ageFuture:'Please check your date of birth.',stopT:'THE FOUR is not available to you right now.',stopP:'Thank you for stopping by.'},
+  es:{tag:'VIDEOJUEGOS DE BALONCESTO',ed:'CUATRO RETOS. UN CAMPEÓN.',play:'Jugar THE FOUR →',legal1:'Al jugar aceptas los',terms:'Términos',and:'y la',privacy:'Privacidad',ageQ:'Indica tu mes y año de nacimiento para continuar.',month:'Mes',year:'Año',ageBad:'Elige tu mes y año de nacimiento.',ageFuture:'Revisa tu fecha de nacimiento.',stopT:'THE FOUR no está disponible para ti en este momento.',stopP:'Gracias por pasar por aquí.'}
 };
+var MONTHS={en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+  es:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre']};
+function fillAge(){
+  var m=$('ageM'), y=$('ageY'), vm=m.value, vy=y.value, now=new Date().getFullYear(), i, o;
+  m.innerHTML=''; y.innerHTML='';
+  o=document.createElement('option'); o.value=''; o.textContent=TX[L].month; m.appendChild(o);
+  for(i=0;i<12;i++){ o=document.createElement('option'); o.value=String(i+1); o.textContent=MONTHS[L][i]; m.appendChild(o) }
+  o=document.createElement('option'); o.value=''; o.textContent=TX[L].year; y.appendChild(o);
+  for(i=now;i>=now-100;i--){ o=document.createElement('option'); o.value=String(i); o.textContent=String(i); y.appendChild(o) }
+  m.value=vm; y.value=vy;
+  m.setAttribute('aria-label',TX[L].month); y.setAttribute('aria-label',TX[L].year);
+}
 function paint(){
   document.documentElement.lang=L;
   document.querySelectorAll('[data-t]').forEach(function(e){ e.textContent=TX[L][e.getAttribute('data-t')] });
+  fillAge(); $('ageErr').textContent='';
   document.querySelector('.hx-logo').alt = L==='es' ? 'Hooporia — Baloncesto más allá de la cancha' : 'Hooporia — Basketball beyond the court';
   document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-l')===L)) });
 }
@@ -107,7 +140,31 @@ document.querySelectorAll('.lang button').forEach(function(b){ b.onclick=functio
 paint();
 
 
+/* AGE SCREEN (neutral). It asks only for a month and year of birth, and never says what age is needed.
+   The answer is used once, here, and is never stored or sent: the only thing kept is the tab-session
+   flag 'hooporia-public' (eligible) or 'hooporia-age-stop' (not eligible, this session only).
+   Someone born in the month exactly 13 years ago is treated as not yet eligible (only month and year
+   are asked, so the day is unknown). */
+var MIN_MONTHS = 13*12;
+function eligible(m, y){
+  var now=new Date(); return ((now.getFullYear()-y)*12 + (now.getMonth()+1-m)) > MIN_MONTHS;
+}
+function stopped(){ try { return sessionStorage.getItem('hooporia-age-stop')==='1' } catch(e){ return false } }
+function showStop(){ $('ageBox').style.display='none'; $('enterBtn').style.display='none'; $('ageStop').hidden=false; }
+function alreadyOk(){ try { return sessionStorage.getItem('hooporia-public')==='1' } catch(e){ return false } }
+if (stopped()) showStop(); else if (alreadyOk()) $('ageBox').style.display='none';
 $('enterBtn').onclick=function(){
+  if (stopped()) { showStop(); return; }
+  if (!alreadyOk()) {
+    var m=parseInt($('ageM').value,10), y=parseInt($('ageY').value,10);
+    if (!m || !y) { $('ageErr').textContent=TX[L].ageBad; return; }
+    var now=new Date();
+    if ((now.getFullYear()-y)*12 + (now.getMonth()+1-m) < 0) { $('ageErr').textContent=TX[L].ageFuture; return; }
+    if (!eligible(m,y)) {
+      try { sessionStorage.removeItem('hooporia-public'); sessionStorage.setItem('hooporia-age-stop','1') } catch(e){}
+      $('ageM').value=''; $('ageY').value=''; showStop(); return;
+    }
+  }
   try {
     sessionStorage.setItem('hooporia-public', '1');
     localStorage.setItem('rp-lang', L);   // the games speak the language chosen here
