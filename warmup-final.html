@@ -102,6 +102,11 @@ html,body{min-height:100%;font-family:'Outfit',sans-serif;background:var(--dark)
   <a class="board" href="tablero-gym.html">◴ See Your Board</a>
   <button class="again" id="again">▶ Go Again</button>
   <a class="home" href="fortress-mobile-hub.html">← Back to the gym</a>
+  <script>/* Public THE FOUR visitors: rankings instead of the gym board, and back to THE FOUR, never the training hub. */
+  (function(){ try { if (sessionStorage.getItem('hooporia-public') === '1' && sessionStorage.getItem('fortress-mobile-gate-pass') !== '1') {
+    var b = document.querySelector('a.board'), h = document.querySelector('a.home');
+    if (b) { b.href = 'four-leaderboard.html'; b.textContent = '◴ Practice Rankings'; }
+    if (h) { h.href = 'index.html'; h.textContent = '← Back to THE FOUR'; } } } catch(e){} })();</script>
 
   <div class="foot">Powered by <b>Gostar Digital</b></div>
 </div>

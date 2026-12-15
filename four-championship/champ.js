@@ -71,6 +71,7 @@
       champTotal: 'CHAMPIONSHIP TOTAL', pr: 'PERSONAL RECORD',
       complete: 'CHAMPIONSHIP COMPLETE', final: 'FINAL SCORE', line: 'FOUR GAMES · FOUR WORLDS · ONE CHAMPIONSHIP',
       again: '↻ PLAY AGAIN', board: '◴ SEE YOUR BOARD', home: '← RETURN TO HOOPORIA',
+      backPub: '← THE FOUR', boardPub: '◴ PRACTICE RANKINGS', homePub: '← RETURN TO THE FOUR',
       newRec: '★ NEW PERSONAL RECORD ★', firstRec: 'FIRST CHAMPIONSHIP TOTAL', yourBest: 'YOUR BEST',
       endK: 'THE FOUR', endT: 'CHAMPIONSHIP STOPPED',
       endP: 'The championship was left part-way, so it ended there. Championships never resume, and nothing more from this run was recorded. Start a new one whenever you are ready.' },
@@ -88,6 +89,7 @@
       champTotal: 'TOTAL DEL CAMPEONATO', pr: 'RÉCORD PERSONAL',
       complete: 'CAMPEONATO COMPLETADO', final: 'PUNTUACIÓN FINAL', line: 'CUATRO JUEGOS · CUATRO MUNDOS · UN CAMPEONATO',
       again: '↻ JUGAR OTRA VEZ', board: '◴ VER TU TABLERO', home: '← VOLVER A HOOPORIA',
+      backPub: '← THE FOUR', boardPub: '◴ RANKING DE PRÁCTICA', homePub: '← VOLVER A THE FOUR',
       newRec: '★ NUEVO RÉCORD PERSONAL ★', firstRec: 'PRIMER TOTAL DE CAMPEONATO', yourBest: 'TU MEJOR',
       endK: 'THE FOUR', endT: 'CAMPEONATO DETENIDO',
       endP: 'Saliste del campeonato a mitad, así que terminó ahí. Un campeonato nunca se reanuda y no se registró nada más de esta corrida. Empieza otro cuando quieras.' }
@@ -158,7 +160,9 @@
   function paintStart() {
     document.documentElement.lang = L;
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
-      var k = el.getAttribute('data-t'); if (W[L][k] === undefined) return;
+      var k = el.getAttribute('data-t');
+      if (PUB && (k === 'back' || k === 'home' || k === 'board')) { el.setAttribute('href', k === 'board' ? 'four-leaderboard.html' : 'index.html'); k += 'Pub'; }
+      if (W[L][k] === undefined) return;
       if (k === 'foot') el.innerHTML = W[L][k]; else el.textContent = W[L][k];
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-l]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === L)); });
@@ -263,7 +267,13 @@
 
   /* Pages the championship hands back to the whole screen (the lobby,
      the access page, the board, anything else that is not a station). */
+  /* PUBLIC PLAY (Dec 2026): THE FOUR is its own experience. A public visitor (no program
+     sign-in) never leaves it for the training platform: everything but THE FOUR's own pages
+     goes back to THE FOUR's entrance (index.html). Licensed programs are unchanged. */
+  var PUB = (function () { try { return sessionStorage.getItem('hooporia-public') === '1' && sessionStorage.getItem('fortress-mobile-gate-pass') !== '1'; } catch (e) { return false; } })();
+  var PUB_PAGES = ['index.html', 'four-championship.html', 'four-leaderboard.html', 'four-rules.html', 'terms.html', 'privacy.html'];
   function breakOut(file, href) {
+    if (PUB && PUB_PAGES.indexOf(file) < 0) href = 'index.html';
     stopAudio();
     if (RUN && RUN.state === 'running') { RUN.state = 'stopped'; SS.del(KEY_ON); SS.del(KEY_SC); }
     location.href = href || file;
