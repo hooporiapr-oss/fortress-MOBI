@@ -236,6 +236,7 @@
     RUN = { state: 'running', expect: 0, done: [false, false, false, false], scores: [0, 0, 0, 0],
             base: readRecords(), prevBest: readBest(), doc: prevDoc, skinned: false, entranceAt: 0, recorded: false, pr: [false, false, false, false] };
     SS.set(KEY_ON, '1'); SS.del(KEY_SC);
+    if (window.FOUR_RANK) FOUR_RANK.start();   // Tier 1 practice arena (four-rank.js): reports only
     show('stage');
     nav(ST[0].file + '?warm=1' + (SEG ? '&seg=' + SEG : ''));
   }
@@ -253,6 +254,7 @@
   function abandon() {
     stopAudio();
     if (RUN) RUN.state = 'stopped';
+    if (window.FOUR_RANK) FOUR_RANK.stop();
     SS.del(KEY_ON); SS.del(KEY_SC);
     blank();
     paintStart();
@@ -369,6 +371,7 @@
     RUN.done[i] = true;
     var sc = readScores();
     RUN.scores[i] = sc[i];
+    if (window.FOUR_RANK) FOUR_RANK.station(i + 1, sc[i]);
     RUN.expect = i + 1;
     var prev = RUN.base[ST[i].key];
     RUN.pr[i] = !!(prev && prev.plays > 0 && sc[i] > (prev.best || 0));
@@ -406,6 +409,7 @@
     $('finRows').innerHTML = rows;
     $('finTotal').textContent = '0';
     $('finRec').innerHTML = '';
+    if (window.FOUR_RANK) FOUR_RANK.finish($('finArena'));
     var recHtml = RUN.kind === 'new' ? '<span class="rib">' + t('newRec') + '</span>' :
                   RUN.kind === 'first' ? '<span class="note">' + t('firstRec') + '</span>' :
                   '<span class="note">' + t('yourBest') + '<b>' + Math.max(prev ? prev.best : 0, total) + '</b></span>';
