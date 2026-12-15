@@ -46,6 +46,16 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a1a07 0%,#07060a 62%)!impor
 .code-input{border-color:rgba(255,194,51,.45)!important;background:#120d07!important;border-radius:14px!important}
 .enter-btn{border-radius:14px!important;background:linear-gradient(135deg,#FFE27A,#FFC233 45%,#FF7A1A)!important;font-size:1.5rem!important;letter-spacing:3px!important;box-shadow:0 10px 28px rgba(255,122,26,.35)}
 @media (max-height:640px){.hx-covers{display:none}}
+.age{display:flex;gap:12px;align-items:flex-start;width:100%;max-width:340px;margin:2px 0 4px;padding:14px;border-radius:14px;border:1px solid rgba(255,194,51,.35);background:#120d07;text-align:left;cursor:pointer;-webkit-user-select:none;user-select:none}
+.age input{flex:none;width:26px;height:26px;margin:0;accent-color:#FFC233;cursor:pointer}
+.age span{font-size:.8rem;font-weight:700;line-height:1.35;color:#f3e6c8}
+.age small{display:block;margin-top:3px;font-size:.66rem;font-weight:600;color:var(--muted)}
+.lang{align-self:flex-end;display:flex;gap:6px;margin:-14px -6px 6px 0}
+.lang button{padding:7px 11px;border-radius:999px;border:1px solid rgba(255,194,51,.4);background:#120d07;color:#c9ab6a;font:900 .7rem Outfit,sans-serif;letter-spacing:.08em;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#FFC233;color:#1a0f0f}
+.enter-btn[disabled]{opacity:.45;box-shadow:none}
+.four{margin:0 0 14px;font-family:'Bebas Neue',sans-serif;font-size:2.1rem;letter-spacing:6px;line-height:1;background:linear-gradient(135deg,#FFE27A,#FFC233 45%,#FF7A1A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.four small{display:block;margin-top:4px;font-family:'Outfit',sans-serif;font-size:.62rem;font-weight:900;letter-spacing:.24em;-webkit-text-fill-color:#c9ab6a;color:#c9ab6a}
 </style>
 </head>
 <body>
@@ -54,118 +64,68 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a1a07 0%,#07060a 62%)!impor
 <div id="dots"></div>
 
 <div id="center">
-  <img class="hx-logo" src="brand/hooporia-wordmark.svg" alt="Hooporia — Basketball beyond the court"><script>try{if(localStorage.getItem('rp-lang')==='es')document.currentScript.previousElementSibling.alt='Hooporia — Baloncesto más allá de la cancha'}catch(e){}</script>
-  <div class="hx-tag">BASKETBALL VIDEO GAMES</div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div>
+  <img class="hx-logo" src="brand/hooporia-wordmark.svg" alt="Hooporia — Basketball beyond the court">
+  <div class="hx-tag" data-t="tag">BASKETBALL VIDEO GAMES</div>
   <div class="hx-covers" aria-hidden="true"><img src="brand/covers/recall.svg" alt=""><img src="brand/covers/fortress.svg" alt=""><img src="brand/covers/replay.svg" alt=""></div>
 
-  <div class="code-label">Access Code</div>
-  <input class="code-input" id="gate-code" maxlength="40" placeholder="• • • •" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter')tryEnter()">
-  <button class="enter-btn" id="enterBtn" onclick="tryEnter()">Play →</button>
+  <div class="four">THE FOUR<small data-t="ed">FOUR CHALLENGES. ONE CHAMPION.</small></div>
+
+  <label class="age" for="adult"><input type="checkbox" id="adult"><span><b data-t="adult">I am 18 or older</b><small data-t="adultSub">Required to play. Nothing else is asked.</small></span></label>
+  <button class="enter-btn" id="enterBtn" disabled data-t="play">Play THE FOUR →</button>
   <div class="err" id="gate-err"></div>
-  <a class="coach-link" href="programas.html" style="margin-right:6px">🏆 Para programas · For programs</a>
-  <a class="coach-link" href="coach.html">🧑‍🏫 Coach View</a>
 
   <div class="brandmark">Powered by <b>Gostar Digital</b></div>
-  <div class="brandmark" style="margin-top:8px">18+ · Al entrar aceptas los <a href="terms.html" style="color:inherit">Términos</a> y la <a href="privacy.html" style="color:inherit">Privacidad</a> · By entering you accept the <a href="terms.html" style="color:inherit">Terms</a> and <a href="privacy.html" style="color:inherit">Privacy</a></div>
+  <div class="brandmark" style="margin-top:8px"><span data-t="legal1">By playing you accept the</span> <a href="terms.html" style="color:inherit" data-t="terms">Terms</a> <span data-t="and">and</span> <a href="privacy.html" style="color:inherit" data-t="privacy">Privacy</a></div>
 </div>
 
 <script>
+/* ══════════════════════════════════════════════════════
+   PUBLIC ENTRANCE (Dec 2026) — THE FOUR, open to everyone 18+.
+
+   No access code, no registration, no sign-in. One tap confirms the
+   player is 18 or older; that confirmation is the only thing kept
+   (on this device). It sets 'hooporia-public' for this tab: the games
+   then ask nobody's name and send nothing named. Scores stay on the
+   device and on the anonymous gym board, as before.
+
+   Licensed programs sign in at access.html (the former entrance),
+   which keeps their hub, player profiles, Coach View and reports.
+   A device that already signed in there with its program code
+   ('hm-remember') is sent back there, so a program's players keep
+   landing on their own board.
+   ══════════════════════════════════════════════════════ */
 var $=function(id){return document.getElementById(id)};
+(function(){ var r=null; try { r = localStorage.getItem('hm-remember') } catch(e){} if (r) location.replace('access.html'); })();
 
-// ══════════════════════════════════════════════════════
-//  ACCESS CODE — the same way in as vreaction.com.
-//
-//  Codes are issued in License Admin → "Hooporia Mobi" tab (product
-//  key 'fortress-mobile', kept from the old name so codes already
-//  issued keep working). The database's check_access answers yes or
-//  no plus the school name, judges expiry on its own clock and counts
-//  devices for codes with a device limit.
-//
-//  The pass lives in sessionStorage ('fortress-mobile-gate-pass'):
-//  a sign-in lasts until the browser tab or app is closed, then the
-//  code is asked again. Every game page checks that key first. The
-//  old open-entry key ('rct-mobile-pass', still set by The Reset,
-//  which stays open to everyone) no longer opens the games.
-//
-//  The code's school goes to 'rct-mobile-school', which The Fortress
-//  board already reads, so each school has its own board again.
-// ══════════════════════════════════════════════════════
-var SUPABASE_URL = 'https://sdaphocueugzfvjovuxd.supabase.co';
-var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNkYXBob2N1ZXVnemZ2am92dXhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MjQyMDgsImV4cCI6MjA5OTIwMDIwOH0.pDAzf4P6dD9eNEBlnP95SdF5BI-R84-Rdc0vKzYcn7M';
-var PRODUCT = 'fortress-mobile';
-function deviceId(){
-  var id = null;
-  try { id = localStorage.getItem('gostar-device-id'); } catch(e){}
-  if (!id){
-    id = 'd-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
-    try { localStorage.setItem('gostar-device-id', id); } catch(e){}
-  }
-  return id;
+var L=(function(){ try { return localStorage.getItem('rp-lang') === 'es' ? 'es' : 'en' } catch(e){ return 'en' } })();
+var TX={
+  en:{tag:'BASKETBALL VIDEO GAMES',ed:'FOUR CHALLENGES. ONE CHAMPION.',adult:'I am 18 or older',adultSub:'Required to play. Nothing else is asked.',play:'Play THE FOUR →',legal1:'By playing you accept the',terms:'Terms',and:'and',privacy:'Privacy',need:'Please confirm you are 18 or older.'},
+  es:{tag:'VIDEOJUEGOS DE BALONCESTO',ed:'CUATRO RETOS. UN CAMPEÓN.',adult:'Tengo 18 años o más',adultSub:'Requisito para jugar. No se pide nada más.',play:'Jugar THE FOUR →',legal1:'Al jugar aceptas los',terms:'Términos',and:'y la',privacy:'Privacidad',need:'Confirma que tienes 18 años o más.'}
+};
+function paint(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(function(e){ e.textContent=TX[L][e.getAttribute('data-t')] });
+  document.querySelector('.hx-logo').alt = L==='es' ? 'Hooporia — Baloncesto más allá de la cancha' : 'Hooporia — Basketball beyond the court';
+  document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-l')===L)) });
 }
-function rpc(name, body){
-  return fetch(SUPABASE_URL + '/rest/v1/rpc/' + name, {
-    method: 'POST',
-    headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
-  });
-}
-var checking = false;
-/* auto = the code this device remembered: it signs itself in, so a player types the
-   code only the first time. It is still checked every time — a code turned off in
-   License Admin stops working here too, and the box comes back. */
-function tryEnter(auto){
-  if (checking) return;
-  var input = typeof auto === 'string' ? auto : $('gate-code').value.trim();
-  var silent = typeof auto === 'string';
-  if (!input) return;
-  checking = true;
-  $('gate-err').style.color = 'var(--muted)';
-  $('gate-err').textContent = 'Checking…';
-  rpc('check_access', { p_code: input, p_product: PRODUCT, p_device: deviceId() })
-  .then(function(r){ if (!r.ok) throw new Error('lookup failed'); return r.json(); })
-  .then(function(lic){
-    if (!lic || !lic.ok){
-      checking = false;
-      if (silent){ try { localStorage.removeItem('hm-remember') } catch(e){} $('gate-err').textContent = ''; return; }
-      if (lic && lic.reason === 'devices') return reject('This code is already in use on ' + (lic.max_devices || 5) + ' devices. Ask your administrator to reset it.');
-      if (lic && lic.reason === 'expired') return reject('This license has expired');
-      if (lic && lic.reason === 'revoked') return reject('This code is no longer active.');
-      return reject('Invalid code — check with your administrator');
-    }
-    try {
-      sessionStorage.setItem('fortress-mobile-gate-pass', '1');
-      if (!silent) sessionStorage.setItem('hm-fresh-login', '1');   // the hub asks "Is this you?" (jugador-hm.js) — not on a remembered sign-in
-      localStorage.setItem('hm-remember', input.toUpperCase());       // this device signs itself in next time
-      sessionStorage.setItem('fortress-mobile-license', input.toUpperCase());
-      localStorage.setItem('rct-mobile-school', lic.school_name || '');
-      localStorage.removeItem('rct-mobile-license');
-    } catch(e){}
-    // The code's age group (License Admin), if it has one. No answer = none, never a block.
-    return rpc('license_category', { p_code: input, p_product: PRODUCT })
-      .then(function(r){ return r.ok ? r.json() : null })
-      .catch(function(){ return null })
-      .then(function(cat){
-        try { sessionStorage.setItem('fortress-mobile-category', (typeof cat === 'string' ? cat : '') || ''); } catch(e){}
-        // an admin code (category "Admin") skips "Who's training?" — and saves no scores
-        try { if (typeof cat === 'string' && /^\s*admin\s*$/i.test(cat)) localStorage.setItem('hm-admin', '1'); else localStorage.removeItem('hm-admin'); } catch(e){}
-        window.location.href = 'fortress-mobile-hub.html';
-      });
-  })
-  .catch(function(){ checking = false; if (silent){ $('gate-err').textContent = ''; return; } reject('Connection problem — please try again'); });
-}
-// A device that signed in before goes straight in
-(function(){
-  var r = null; try { r = localStorage.getItem('hm-remember') } catch(e){}
-  if (r){ $('gate-err').style.color = 'var(--muted)'; $('gate-err').textContent = 'Signing in…'; tryEnter(r); }
-})();
-function reject(msg){
-  $('gate-err').style.color = '#ff8888';
-  $('gate-err').textContent = msg;
-  var box = $('gate-code');
-  box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
-  box.value = ''; box.focus();
-}
+document.querySelectorAll('.lang button').forEach(function(b){ b.onclick=function(){ L=b.getAttribute('data-l'); try { localStorage.setItem('rp-lang', L) } catch(e){} paint(); if($('gate-err').textContent) $('gate-err').textContent=TX[L].need; } });
+paint();
 
+var KEY_AGE='hooporia-adult-confirmed';
+try { if (localStorage.getItem(KEY_AGE)) $('adult').checked = true; } catch(e){}
+function sync(){ $('enterBtn').disabled = !$('adult').checked; $('gate-err').textContent=''; }
+$('adult').addEventListener('change', sync); sync();
+
+$('enterBtn').onclick=function(){
+  if (!$('adult').checked){ $('gate-err').textContent=TX[L].need; return; }
+  try {
+    localStorage.setItem(KEY_AGE, new Date().toISOString().slice(0,10));   // the only thing kept: the date of the 18+ confirmation
+    sessionStorage.setItem('hooporia-public', '1');
+    localStorage.setItem('rp-lang', L);   // the games speak the language chosen here
+  } catch(e){}
+  location.href='four-championship.html';
+};
 // ── 120 beat: visual (strobe + flying gold dots), matching the hub's own ambient effect ──
 var BPM = 120, beatMs = 60000/BPM;
 function beatTick(){

@@ -3,7 +3,7 @@
 <head>
 <script>
 /* Access code (index.html): the same check the lobby makes. */
-if ((function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass') } catch(e){ return null } })() !== '1') {
+if (!(function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass') === '1' || sessionStorage.getItem('hooporia-public') === '1' } catch(e){ return false } })()) {
   window.location.replace('index.html');
 }
 /* A championship page that has just opened is never in the middle of a

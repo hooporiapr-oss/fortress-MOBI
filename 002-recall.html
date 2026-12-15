@@ -6,11 +6,11 @@
 window.RITNOME_INST = /(^|[#&])rl=/.test(location.hash);
 /* Access code (index.html): a sign-in lasts until this browser tab/app is closed, like vreaction.com */
 if (window.RITNOME_INST) { /* institutional: nothing to redirect */ }
-else if ((function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass') } catch(e){ return null } })() !== '1') {
+else if (!(function(){ try { return sessionStorage.getItem('fortress-mobile-gate-pass') === '1' || sessionStorage.getItem('hooporia-public') === '1' } catch(e){ return false } })()) {
   window.location.replace('index.html');
 }
 /* No player info yet (name, age, grade): the hub asks for it first (jugador-hm.js) */
-else if (!(function(){ try { if (localStorage.getItem('hm-admin') === '1') return true; var p = JSON.parse(localStorage.getItem('hooporia-player') || 'null'); return p && p.name && (p.school || '') === (localStorage.getItem('rct-mobile-school') || '') } catch(e){ return false } })()) {
+else if (!(function(){ try { if (localStorage.getItem('hm-admin') === '1' || sessionStorage.getItem('hooporia-public') === '1') return true; var p = JSON.parse(localStorage.getItem('hooporia-player') || 'null'); return p && p.name && (p.school || '') === (localStorage.getItem('rct-mobile-school') || '') } catch(e){ return false } })()) {
   window.location.replace('fortress-mobile-hub.html');
 }
 </script>
