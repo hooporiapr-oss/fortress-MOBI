@@ -62,6 +62,8 @@ function load(){$('pmsg').textContent='Loading…';
       var td=document.createElement('td');
       if(x.total!=null){[['complete','Approve'],['hidden','Hide'],['flagged','Flag']].forEach(function(a){if(a[0]===x.status)return;var b=document.createElement('button');b.className='ghost';b.textContent=a[1];
         b.onclick=function(){rpc('four_admin_review',{p_run:x.run_id,p_status:a[0]}).then(load).catch(function(e){$('pmsg').textContent=e.message})};td.appendChild(b)})}
+      if(x.nickname){var n=document.createElement('button');n.className='ghost';n.textContent='Remove name';   // PURE PLAY moderation: name gone, run shows PLAYER-XXXX, cannot be renamed
+        n.onclick=function(){rpc('four_admin_nickname',{p_run:x.run_id}).then(load).catch(function(e){$('pmsg').textContent=e.message})};td.appendChild(n)}
       tr.appendChild(td);tb.appendChild(tr)})}).catch(function(e){$('pmsg').textContent=e.message})}
 $('load').onclick=load;
 $('csv').onclick=function(){var head=['run_id','started_pr','finished_pr','player','nickname','status','flags','recall','recognition','replay','fortress','total','tier','reviewed_pr'];

@@ -44,6 +44,7 @@ li.r1{border-color:rgba(255,215,0,.55);background:rgba(255,215,0,.08)}li.r2{bord
   <div class="msg" id="msg"></div>
   <a class="play" href="index.html" data-t="play"></a>
   <div class="foot" data-t="foot"></div>
+  <div class="foot"><a href="four-rules.html" data-t="rules" style="color:#c9ab6a"></a></div>
 </main>
 <script>
 /* THE FOUR · Practice rankings (Tier 1). Reads only the public function four_leaderboard:
@@ -55,10 +56,10 @@ var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6In
 var L=(function(){try{return localStorage.getItem('rp-lang')==='en'?'en':'es'}catch(e){return 'es'}})();
 var TX={en:{back:'← HOOPORIA',sub:'FOUR CHALLENGES. ONE CHAMPION.',badge:'PRACTICE RANKINGS · NOT OFFICIAL',day:'TODAY',week:'THIS WEEK',month:'THIS MONTH',all:'ALL TIME',
   play:'▶ PLAY THE FOUR',loading:'Loading…',empty:'No practice totals yet. Be the first on the board.',err:'The rankings are not available right now. Try again soon.',
-  foot:'Best complete championship per player. Practice results are recorded by the server and reviewed; they are not verified championship results. Puerto Rico time.'},
+  foot:'Best complete championship per player. Practice results are recorded by the server and reviewed; they are not verified championship results. Puerto Rico time.',rules:'PURE PLAY Code · competitor rules'},
  es:{back:'← HOOPORIA',sub:'CUATRO RETOS. UN CAMPEÓN.',badge:'RANKING DE PRÁCTICA · NO OFICIAL',day:'HOY',week:'ESTA SEMANA',month:'ESTE MES',all:'HISTÓRICO',
   play:'▶ JUGAR THE FOUR',loading:'Cargando…',empty:'Aún no hay totales de práctica. Sé el primero en el tablero.',err:'El ranking no está disponible ahora. Intenta pronto.',
-  foot:'Mejor campeonato completo por jugador. Los resultados de práctica los registra el servidor y se revisan; no son resultados verificados de campeonato. Hora de Puerto Rico.'}};
+  foot:'Mejor campeonato completo por jugador. Los resultados de práctica los registra el servidor y se revisan; no son resultados verificados de campeonato. Hora de Puerto Rico.',rules:'Código PURE PLAY · reglas de competidores'}};
 var P='day',$=function(i){return document.getElementById(i)};
 function paint(){document.documentElement.lang=L;
   document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=TX[L][e.getAttribute('data-t')]});

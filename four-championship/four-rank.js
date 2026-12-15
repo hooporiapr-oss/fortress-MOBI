@@ -21,12 +21,12 @@
           off: 'NOT RANKED — the arena could not be reached. Your total is saved on this device.',
           nick: 'Name on the rankings (optional)', ph: '3–16 characters', save: 'SAVE', saved: 'Saved: ', board: '◴ PRACTICE RANKINGS',
           note: 'Practice rankings · not official championship results',
-          err: { format: 'Use 3–16 letters, numbers, spaces, . _ -', reserved: 'That name is reserved. Try another.', set: 'A name is already saved for this run.', any: 'Could not save right now.' } },
+          err: { format: 'Use 3–16 letters, numbers, spaces, . _ -', reserved: 'That name is reserved. Try another.', set: 'A name is already saved for this run.', blocked: 'That name breaks the PURE PLAY Code. Choose a respectful name.', removed: 'Names for this run are closed.', any: 'Could not save right now.' }, rules: 'PURE PLAY Code · rules' },
     es: { k: 'ARENA DE PRÁCTICA', rec: 'TOTAL REGISTRADO', review: 'Registrado. En revisión antes de aparecer en el ranking de práctica.',
           off: 'SIN RANKING — no se pudo conectar con la arena. Tu total quedó guardado en este dispositivo.',
           nick: 'Nombre en el ranking (opcional)', ph: '3–16 caracteres', save: 'GUARDAR', saved: 'Guardado: ', board: '◴ RANKING DE PRÁCTICA',
           note: 'Ranking de práctica · no son resultados oficiales de campeonato',
-          err: { format: 'Usa 3–16 letras, números, espacios, . _ -', reserved: 'Ese nombre está reservado. Prueba otro.', set: 'Ya hay un nombre guardado para esta corrida.', any: 'No se pudo guardar ahora.' } }
+          err: { format: 'Usa 3–16 letras, números, espacios, . _ -', reserved: 'Ese nombre está reservado. Prueba otro.', set: 'Ya hay un nombre guardado para esta corrida.', blocked: 'Ese nombre rompe el Código PURE PLAY. Escoge un nombre respetuoso.', removed: 'Los nombres para esta corrida están cerrados.', any: 'No se pudo guardar ahora.' }, rules: 'Código PURE PLAY · reglas' }
   };
   function t(k) { return TX[L][k]; }
 
@@ -111,5 +111,6 @@
     }
     var a = node('a', 'fa-board', t('board')); a.href = 'four-leaderboard.html'; el.appendChild(a);
     el.appendChild(node('div', 'fa-note', t('note')));
+    var r = node('a', 'fa-note', t('rules')); r.href = 'four-rules.html'; r.style.display = 'block'; el.appendChild(r);
   }
 })();
