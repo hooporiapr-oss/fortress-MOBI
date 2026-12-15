@@ -28,7 +28,8 @@ html,body{height:100%;font-family:'Outfit',sans-serif;background:var(--dark);col
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 .enter-btn{width:100%;max-width:340px;margin-top:14px;padding:18px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#1a0f0f;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 24px rgba(255,107,53,.35)}
 .enter-btn:active{transform:scale(.98)}
-.err{margin-top:14px;color:#ff8888;font-size:.85rem;font-weight:700;min-height:18px;max-width:320px}
+#enterBtn{margin-top:30px;margin-bottom:6px}
+@media (max-width:380px){#enterBtn{font-size:.95rem;letter-spacing:.06em;padding:16px 8px;white-space:nowrap}}
 
 .coach-link{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#9aa3b2;font-size:.66rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 .brandmark{margin-top:40px;font-size:.68rem;font-weight:900;letter-spacing:.3em;text-transform:uppercase;color:#4a5058}
@@ -46,10 +47,6 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a1a07 0%,#07060a 62%)!impor
 .code-input{border-color:rgba(255,194,51,.45)!important;background:#120d07!important;border-radius:14px!important}
 .enter-btn{border-radius:14px!important;background:linear-gradient(135deg,#FFE27A,#FFC233 45%,#FF7A1A)!important;font-size:1.5rem!important;letter-spacing:3px!important;box-shadow:0 10px 28px rgba(255,122,26,.35)}
 @media (max-height:640px){.hx-covers{display:none}}
-.age{display:flex;gap:12px;align-items:flex-start;width:100%;max-width:340px;margin:2px 0 4px;padding:14px;border-radius:14px;border:1px solid rgba(255,194,51,.35);background:#120d07;text-align:left;cursor:pointer;-webkit-user-select:none;user-select:none}
-.age input{flex:none;width:26px;height:26px;margin:0;accent-color:#FFC233;cursor:pointer}
-.age span{font-size:.8rem;font-weight:700;line-height:1.35;color:#f3e6c8}
-.age small{display:block;margin-top:3px;font-size:.66rem;font-weight:600;color:var(--muted)}
 .lang{align-self:flex-end;display:flex;gap:6px;margin:-14px -6px 6px 0}
 .lang button{padding:7px 11px;border-radius:999px;border:1px solid rgba(255,194,51,.4);background:#120d07;color:#c9ab6a;font:900 .7rem Outfit,sans-serif;letter-spacing:.08em;cursor:pointer}
 .lang button[aria-pressed="true"]{background:#FFC233;color:#1a0f0f}
@@ -71,9 +68,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a1a07 0%,#07060a 62%)!impor
 
   <div class="four">THE FOUR<small data-t="ed">FOUR CHALLENGES. ONE CHAMPION.</small></div>
 
-  <label class="age" for="adult"><input type="checkbox" id="adult"><span><b data-t="adult">I am 18 or older</b><small data-t="adultSub">Required to play. Nothing else is asked.</small></span></label>
-  <button class="enter-btn" id="enterBtn" disabled data-t="play">Play THE FOUR →</button>
-  <div class="err" id="gate-err"></div>
+  <button class="enter-btn" id="enterBtn" data-t="play">Play THE FOUR →</button>
 
   <div class="brandmark">Powered by <b>Gostar Digital</b></div>
   <div class="brandmark" style="margin-top:8px"><span data-t="legal1">By playing you accept the</span> <a href="terms.html" style="color:inherit" data-t="terms">Terms</a> <span data-t="and">and</span> <a href="privacy.html" style="color:inherit" data-t="privacy">Privacy</a></div>
@@ -81,11 +76,10 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a1a07 0%,#07060a 62%)!impor
 
 <script>
 /* ══════════════════════════════════════════════════════
-   PUBLIC ENTRANCE (Dec 2026) — THE FOUR, open to everyone 18+.
+   PUBLIC ENTRANCE (Dec 2026) — THE FOUR, open to everyone.
 
-   No access code, no registration, no sign-in. One tap confirms the
-   player is 18 or older; that confirmation is the only thing kept
-   (on this device). It sets 'hooporia-public' for this tab: the games
+   No access code, no registration, no sign-in, no questions. One tap
+   starts THE FOUR. It sets 'hooporia-public' for this tab: the games
    then ask nobody's name and send nothing named. Scores stay on the
    device and on the anonymous gym board, as before.
 
@@ -100,8 +94,8 @@ var $=function(id){return document.getElementById(id)};
 
 var L=(function(){ try { return localStorage.getItem('rp-lang') === 'es' ? 'es' : 'en' } catch(e){ return 'en' } })();
 var TX={
-  en:{tag:'BASKETBALL VIDEO GAMES',ed:'FOUR CHALLENGES. ONE CHAMPION.',adult:'I am 18 or older',adultSub:'Required to play. Nothing else is asked.',play:'Play THE FOUR →',legal1:'By playing you accept the',terms:'Terms',and:'and',privacy:'Privacy',need:'Please confirm you are 18 or older.'},
-  es:{tag:'VIDEOJUEGOS DE BALONCESTO',ed:'CUATRO RETOS. UN CAMPEÓN.',adult:'Tengo 18 años o más',adultSub:'Requisito para jugar. No se pide nada más.',play:'Jugar THE FOUR →',legal1:'Al jugar aceptas los',terms:'Términos',and:'y la',privacy:'Privacidad',need:'Confirma que tienes 18 años o más.'}
+  en:{tag:'BASKETBALL VIDEO GAMES',ed:'FOUR CHALLENGES. ONE CHAMPION.',play:'Play THE FOUR →',legal1:'By playing you accept the',terms:'Terms',and:'and',privacy:'Privacy',need:'Please confirm you are 18 or older.'},
+  es:{tag:'VIDEOJUEGOS DE BALONCESTO',ed:'CUATRO RETOS. UN CAMPEÓN.',play:'Jugar THE FOUR →',legal1:'Al jugar aceptas los',terms:'Términos',and:'y la',privacy:'Privacidad',need:'Confirma que tienes 18 años o más.'}
 };
 function paint(){
   document.documentElement.lang=L;
@@ -109,18 +103,12 @@ function paint(){
   document.querySelector('.hx-logo').alt = L==='es' ? 'Hooporia — Baloncesto más allá de la cancha' : 'Hooporia — Basketball beyond the court';
   document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-l')===L)) });
 }
-document.querySelectorAll('.lang button').forEach(function(b){ b.onclick=function(){ L=b.getAttribute('data-l'); try { localStorage.setItem('rp-lang', L) } catch(e){} paint(); if($('gate-err').textContent) $('gate-err').textContent=TX[L].need; } });
+document.querySelectorAll('.lang button').forEach(function(b){ b.onclick=function(){ L=b.getAttribute('data-l'); try { localStorage.setItem('rp-lang', L) } catch(e){} paint() } });
 paint();
 
-var KEY_AGE='hooporia-adult-confirmed';
-try { if (localStorage.getItem(KEY_AGE)) $('adult').checked = true; } catch(e){}
-function sync(){ $('enterBtn').disabled = !$('adult').checked; $('gate-err').textContent=''; }
-$('adult').addEventListener('change', sync); sync();
 
 $('enterBtn').onclick=function(){
-  if (!$('adult').checked){ $('gate-err').textContent=TX[L].need; return; }
   try {
-    localStorage.setItem(KEY_AGE, new Date().toISOString().slice(0,10));   // the only thing kept: the date of the 18+ confirmation
     sessionStorage.setItem('hooporia-public', '1');
     localStorage.setItem('rp-lang', L);   // the games speak the language chosen here
   } catch(e){}
