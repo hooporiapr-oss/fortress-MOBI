@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{try{
   if(location.pathname!=='/'+hub)return;
   sessionStorage.setItem(hub==='mobile-hub.html'?'rm-gate-pass':'fortress-mobile-gate-pass','1');
   sessionStorage.setItem('gym-player-ok','1');localStorage.setItem('gym-player','Synthetic Test');
-  if(hub==='fortress-mobile-hub.html'){localStorage.setItem('hooporia-player',JSON.stringify({name:'Synthetic Test',age:12,grade:'6',school:localStorage.getItem('rct-mobile-school')||'',key:'synthetic-test-only'}));sessionStorage.removeItem('hm-fresh-login')}
+  if(hub==='fortress-mobile-hub.html'){localStorage.setItem('hooporia-player',JSON.stringify({name:'Synthetic Test',age:25,grade:'Adult',adult:true,school:localStorage.getItem('rct-mobile-school')||'',key:'synthetic-test-only'}));sessionStorage.removeItem('hm-fresh-login')}
  },{hub});
  await page.goto(origin+'/'+hub);
  const link=page.locator('a[href^="'+prefix+'index.html"]');await link.waitFor({state:'visible'});
@@ -41,5 +41,17 @@ const server=http.createServer((req,res)=>{try{
  await page.locator('#stop').click();assert.equal(await page.locator('.beat.on').count(),0);
  inRitnome=false;await page.goBack();await page.waitForURL(u=>u.origin===origin&&u.pathname==='/'+hub);await link.waitFor({state:'visible'});
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
- console.log('PASS: installed package integrity, synthetic hub navigation, real Web Audio playback, storage isolation and browser return');
+ // Adults only (18+): an under-18 profile on the flagship hub is never accepted. The hub must ask for the
+ // 18+ player form again and must not show the under-18 player as signed in.
+ if(hub==='fortress-mobile-hub.html'){
+  const minor=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  await minor.route('**/*',route=>new URL(route.request().url()).origin!==origin?route.abort():route.continue());
+  await minor.addInitScript(()=>{if(location.pathname!=='/fortress-mobile-hub.html')return;sessionStorage.setItem('fortress-mobile-gate-pass','1');
+   localStorage.setItem('hooporia-player',JSON.stringify({name:'Synthetic Minor',age:12,grade:'6',adult:true,school:'',key:'synthetic-minor-only'}))});
+  await minor.goto(origin+'/fortress-mobile-hub.html');
+  await minor.locator('#hm-box').waitFor({state:'visible'});
+  assert.equal(await minor.evaluate(()=>{var w=document.getElementById('hm-who');return !!w&&/Synthetic Minor/.test(w.textContent)}),false);
+  await minor.close();
+ }
+ console.log('PASS: installed package integrity, synthetic adult hub navigation, under-18 profile refused, real Web Audio playback, storage isolation and browser return');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}})().catch(e=>{console.error(e);process.exitCode=1});
