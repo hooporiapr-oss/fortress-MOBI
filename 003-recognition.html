@@ -305,7 +305,7 @@ body.warm .play-screen{padding-top:calc(var(--nav-height) + 46px + env(safe-area
 /* BORN SEALED. The tap that was chasing a cell a second ago must not
    land on this button and start the next station before the player
    has read his own score. */
-.wn-go[disabled]{opacity:.45}
+.wn-go[disabled],.wn-go.wn-seal{opacity:.45}
 
 /* 3 · 2 · 1 — the lead-in to a station.
    Ported from The Fortress, which already had it: the same 7rem gold
@@ -1157,14 +1157,29 @@ function warmFinishStation(){
      starting the next station. */
   var ir = $('wnGo');
   ir.textContent = last ? 'SEE YOUR SCORE' : ('START STATION ' + next.n);
-  ir.disabled = true;
-  ir.onclick = function(){
-    if (ir.disabled) return;
+
+  /* THE SEAL IS A CLOCK CHECK AT TAP TIME, NOT A DISABLED BUTTON WAITING
+     ON A TIMER. The button used to stay disabled until a one-second timer
+     switched it on; if that timer never ran, the button was dead for good.
+     Now the button is always live and simply ignores a tap that lands
+     inside the first second. It answers a touch as well as a click, and
+     only the first valid tap leaves; if the page has not moved after two
+     seconds it can be tapped again. */
+  var shownAt = Date.now(), went = false;
+  ir.disabled = false;
+  ir.classList.add('wn-seal');
+  function goOn(){
+    if (went || Date.now() - shownAt < 1000) return;
+    went = true;
+    setTimeout(function(){ went = false }, 2000);
     location.href = (last ? WARM.FINAL : next.file) + warmQuery();
-  };
+  }
+  ir.onclick = goOn;
+  ir.addEventListener('pointerup', goOn);
+  ir.addEventListener('touchend', goOn);
 
   $('warmNext').classList.add('show');
-  setTimeout(function(){ ir.disabled = false }, 1000);
+  setTimeout(function(){ ir.classList.remove('wn-seal') }, 1000);
 }
 
 /* Starting the whole thing. Called from the hub, not from here. */
