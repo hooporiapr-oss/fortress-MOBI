@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#03050f">
 <title>HOOPORIA™ · Cinematic Video Gaming</title>
-<meta name="description" content="HOOPORIA™ — cinematic basketball video gaming by Gostar Digital. INFINITY, PRISM and PULSE. Basketball beyond the court. Choose your experience. Choose your access.">
+<meta name="description" content="HOOPORIA™ — cinematic basketball video gaming by Gostar Digital. INFINITY, PRISM and PULSE. Basketball beyond the court. Three games, 90 days, $1.99.">
 <style>
 /* HOOPORIA™ — the cinematic basketball destination.
    Identity: a night arena. Deep navy, stadium lights, gold energy and chrome-gold type;
@@ -116,11 +116,20 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 #trailer .tbox span{display:inline-block;transform:skewX(12deg);font-weight:800;font-size:15px;letter-spacing:.38em;text-indent:.38em;color:#fff}
 #trailer .in{width:min(1200px,100% - 28px);margin:0 auto;padding:100px 0 60px;text-align:center}
 #trailer h2{margin-top:12px;font-weight:800;font-size:clamp(32px,5vw,64px);text-wrap:balance;letter-spacing:.08em;color:#fff}
-.screen{position:relative;margin-top:30px;border-radius:18px;padding:2px;background:linear-gradient(90deg,#7fb2ff,#FFD27A,#FF9A1A);box-shadow:0 30px 100px rgba(0,0,0,.8),0 0 120px rgba(255,170,40,.15)}
-.screen video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000}
-.bigplay{position:absolute;inset:2px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(ellipse,rgba(3,3,8,.1),rgba(3,3,8,.5));transition:opacity .4s}
+.bigplay{display:grid;place-items:center}
 .bigplay span{width:clamp(92px,13vw,130px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;padding-left:8px;font-size:clamp(34px,5vw,48px);color:#0b0a14;background:linear-gradient(180deg,#fff,#d8d5ea);box-shadow:0 0 0 10px rgba(255,255,255,.12),0 0 70px rgba(255,255,255,.35)}
-.bigplay.gone{opacity:0;pointer-events:none}
+/* the official trailer: a full-bleed cover, then its own full-screen theater. LANDSCAPE or PORTRAIT is chosen by the device and can change mid-film: both editions share one timeline */
+#trailer .cover{position:absolute;inset:0;z-index:-1}#trailer .cover img{width:100%;height:100%;object-fit:cover}
+#trailer .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,15,.5) 0%,rgba(3,5,15,.05) 40%,rgba(3,5,15,.6) 100%)}
+#trailer .bigplay{position:static;margin:44px auto 0;background:none;cursor:pointer;border-radius:50%}
+#theater{position:fixed;inset:0;z-index:200;background:#000;display:none;touch-action:manipulation}#theater.on{display:block}
+#theater video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#theater .tx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(3,3,8,.5);color:#fff;font-size:26px;line-height:1;opacity:1;transition:opacity .5s}
+#theater .tp{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#FFD27A,#FF9A1A)}
+#theater .th{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-size:64px;color:#fff;opacity:0;transition:opacity .3s;text-shadow:0 0 30px #000}#theater.held .th{opacity:.9}
+#theater.quiet .tx{opacity:0}#theater.quiet{cursor:none}#theater.done .tx{opacity:1}
+#theater .te{position:absolute;left:16px;right:16px;bottom:calc(5.5vh + env(safe-area-inset-bottom));display:none;flex-wrap:wrap;gap:12px;justify-content:center}#theater.done .te{display:flex;animation:teIn .8s ease both}
+#theater .te .btn{min-width:min(300px,100%)}@media (orientation:portrait){#theater .te{gap:2px;bottom:calc(1.4vh + env(safe-area-inset-bottom))}#theater .te .btn{min-height:54px}#theater .te .line{min-height:44px;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:14px;text-decoration:underline;text-underline-offset:5px}}@media (orientation:landscape) and (max-height:520px){#theater .te{bottom:calc(2vh + env(safe-area-inset-bottom))}#theater .te .btn{min-height:44px;font-size:13px}}@keyframes teIn{from{opacity:0;transform:translateY(16px)}}
 
 /* ═════ CHOOSE YOUR EXPERIENCE. CHOOSE YOUR ACCESS. ═════ */
 .it .until{margin-top:6px;font-size:13px;letter-spacing:.06em;color:#ffd77e}
@@ -204,12 +213,17 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
     <p class="d rv d2" data-i="w3d"></p><ul class="rv d3" data-l="w3l"></ul><a class="btn play rv d4" href="/cinematic/pulse/" data-go data-i="w3p">▶ PLAY PULSE</a></div>
 </section>
 
-<section id="trailer" data-s><div class="in">
+<section id="trailer" data-s><picture class="cover" aria-hidden="true"><source media="(orientation:portrait)" srcset="/cinematic/media/trailer-cover-portrait.webp"><img src="/cinematic/media/trailer-cover-landscape.webp" alt="" loading="lazy"></picture><div class="in">
   <div class="tbox rv"><span data-i="trK">OFFICIAL TRAILER ▶</span></div>
   <h2 class="gold rv d1" data-i="trH">BEYOND THE GAME. BEYOND IMAGINATION.</h2>
-  <div class="screen rv d2"><video id="video" preload="none" playsinline controls poster="/cinematic/media/trailer-poster.webp"><source src="/cinematic/media/hooporia-trailer.mp4" type="video/mp4"></video>
-    <button class="bigplay" id="bigplay" aria-label="Play"><span>▶</span></button></div>
+  <button class="bigplay rv d2" id="bigplay" aria-label="Play"><span>▶</span></button>
 </div></section>
+
+<div id="theater" role="dialog" aria-modal="true" aria-label="HOOPORIA trailer" data-dir="/cinematic/media/">
+  <video id="video" preload="none" playsinline></video><div class="th" aria-hidden="true">▶</div><div class="tp" id="tProg"></div>
+  <div class="te"><button class="btn chrome" type="button" id="tBuy"></button><button class="btn line" type="button" id="tAgain" data-i="tAgain">WATCH AGAIN</button></div>
+  <button class="tx" type="button" id="tClose" aria-label="Close">×</button>
+</div>
 
 <section id="buy" data-s><div class="in">
   <div class="k rv" data-i="buyK">THE HOOPORIA PROMISE</div>
@@ -245,7 +259,7 @@ var T={
   buyK:'THE HOOPORIA PROMISE',buyH:'THREE EXTRAORDINARY GAMES.\nONE EXTRAORDINARY PRICE.',buyL:'Cinematic basketball video games with free playable previews. One payment opens INFINITY, PRISM and PULSE, with 90 days of unlimited play.',per90:'90-DAY ACCESS',until:'Access until',
   prom:[['FREE PREVIEW','Try every game first.'],['90 DAYS','Prepaid access. Unlimited play.'],['NO SUBSCRIPTIONS','No automatic renewal, ever.'],['YOUR RECORDS','Personal achievements only. No leaderboards.']],
   shop:[['INFINITY + PRISM + PULSE','THE COMPLETE TRILOGY','All three cinematic experiences. All of HOOPORIA.','$1.99']],
-  once:'ONE TIME',best:'ALL THREE GAMES',launch:'AVAILABLE AT LAUNCH',buy:'BUY',own:'ACTIVE · PLAY',restore:'Restore purchases',shopF:'Taxes included · Prepaid access · No subscriptions · No automatic renewal · Access starts when your payment succeeds · Secure checkout by Stripe',adult:'FOR ADULTS 18+',
+  once:'ONE TIME',tBuy:'GET ALL THREE GAMES · $1.99',tPlay:'PLAY NOW',tAgain:'WATCH AGAIN',best:'ALL THREE GAMES',launch:'AVAILABLE AT LAUNCH',buy:'BUY',own:'ACTIVE · PLAY',restore:'Restore purchases',shopF:'Taxes included · Prepaid access · No subscriptions · No automatic renewal · Access starts when your payment succeeds · Secure checkout by Stripe',adult:'FOR ADULTS 18+',
   soon:'AVAILABLE SOON',made:'A GOSTAR DIGITAL PRODUCTION · CREATED IN PUERTO RICO FOR THE WORLD'},
  es:{presents:'GOSTAR DIGITAL PRESENTA',enter:'ENTRAR',skip:'Saltar ›',nTrailer:'TRÁILER',nBuy:'COMPRAR',nTerms:'TÉRMINOS',nPrivacy:'PRIVACIDAD',music:'♪ Música',lang:'English',cvg:'VIDEOJUEGOS CINEMATOGRÁFICOS',tag:'BALONCESTO MÁS ALLÁ DE LA CANCHA.',ped:'JUEGA TODOS LOS DÍAS.',watch:'▶ VER EL TRÁILER',explore:'EXPLORA LOS JUEGOS ↓',
   w1k:'EXPERIENCIA UNO',w1u:'LA ARENA',w1d:'Una arena de noche bajo las luces. Balones numerados giran alrededor del centro de la cancha: encuéntralos en orden, y cada uno que encuentras es un swish.',w1l:['Balones que giran alrededor del centro de la cancha','Efectos SWISH, energía dorada y música de arena','Escoge de 10 a 40 balones y tu velocidad'],w1p:'▶ JUGAR INFINITY',
@@ -255,7 +269,7 @@ var T={
   buyK:'LA PROMESA HOOPORIA',buyH:'TRES JUEGOS EXTRAORDINARIOS.\nUN PRECIO EXTRAORDINARIO.',buyL:'Videojuegos cinematográficos de baloncesto con vistas previas gratis. Un solo pago abre INFINITY, PRISM y PULSE, con 90 días de juego ilimitado.',per90:'ACCESO POR 90 DÍAS',until:'Acceso hasta el',
   prom:[['VISTA PREVIA GRATIS','Prueba cada juego primero.'],['90 DÍAS','Acceso prepagado. Juego ilimitado.'],['SIN SUSCRIPCIONES','Sin renovación automática, nunca.'],['TUS RÉCORDS','Solo logros personales. Sin tablas de posiciones.']],
   shop:[['INFINITY + PRISM + PULSE','LA TRILOGÍA COMPLETA','Las tres experiencias cinematográficas. Todo HOOPORIA.','$1.99']],
-  once:'PAGO ÚNICO',best:'LOS TRES JUEGOS',launch:'DISPONIBLE AL LANZAMIENTO',buy:'COMPRAR',own:'ACTIVO · JUGAR',restore:'Restaurar compras',shopF:'Impuestos incluidos · Acceso prepagado · Sin suscripciones · Sin renovación automática · El acceso comienza cuando tu pago se completa · Pago seguro con Stripe',adult:'PARA ADULTOS 18+',
+  once:'PAGO ÚNICO',tBuy:'COMPRAR LOS TRES JUEGOS · $1.99',tPlay:'JUGAR AHORA',tAgain:'VER OTRA VEZ',best:'LOS TRES JUEGOS',launch:'DISPONIBLE AL LANZAMIENTO',buy:'COMPRAR',own:'ACTIVO · JUGAR',restore:'Restaurar compras',shopF:'Impuestos incluidos · Acceso prepagado · Sin suscripciones · Sin renovación automática · El acceso comienza cuando tu pago se completa · Pago seguro con Stripe',adult:'PARA ADULTOS 18+',
   soon:'DISPONIBLE PRONTO',made:'UNA PRODUCCIÓN DE GOSTAR DIGITAL · CREADO EN PUERTO RICO PARA EL MUNDO'}};
 var lang='en';try{var sl=localStorage.getItem('rp-lang');lang=sl==='es'||sl==='en'?sl:((navigator.language||'').slice(0,2)==='es'?'es':'en')}catch(e){}
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -337,9 +351,25 @@ document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('c
 addEventListener('pageshow',function(){$('iris').style.opacity=0});
 
 /* ═════ THEATER ═════ */
-var v=$('video');function playT(){if(musicOn)setMusic(false);$('bigplay').classList.add('gone');v.play().catch(function(){})}
-$('bigplay').onclick=playT;v.addEventListener('play',function(){$('bigplay').classList.add('gone');if(musicOn)setMusic(false)});
-$('heroTrailer').onclick=function(){$('trailer').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(playT,RM?0:900)};
+var v=$('video'),th=$('theater'),qT=0,back=null,PORT=matchMedia('(orientation:portrait)');
+function edition(){return th.dataset.dir+'hooporia-trailer-'+(PORT.matches?'portrait':'landscape')+'.mp4'}
+function load(at){v.poster='';v.src=edition();if(at)v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);v.currentTime=at})}
+function quiet(){th.classList.remove('quiet');clearTimeout(qT);qT=setTimeout(function(){if(!v.paused)th.classList.add('quiet')},2200)}
+function own(){var G=window.GostarStore;return !!G&&['infinity','prism','pulse'].every(G.owns)}
+function playT(){if(musicOn)setMusic(false);back=document.activeElement;th.classList.remove('done','held');th.classList.add('on');document.documentElement.style.overflow='hidden';load(0);
+  var p=v.play();if(p)p.catch(function(){th.classList.add('held')});try{var r=th.requestFullscreen&&th.requestFullscreen();if(r&&r.catch)r.catch(function(){})}catch(e){}$('tClose').focus({preventScroll:true});quiet()}
+function closeT(){if(!th.classList.contains('on'))return;v.pause();v.removeAttribute('src');v.load();th.classList.remove('on','done','held','quiet');document.documentElement.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(function(){});if(back&&back.focus)back.focus({preventScroll:true})}
+function turn(){if(!th.classList.contains('on'))return;var at=v.currentTime,run=!v.paused,done=th.classList.contains('done');load(done?67.36:at);if(run)v.play().catch(function(){th.classList.add('held')})}
+if(PORT.addEventListener)PORT.addEventListener('change',turn);else PORT.addListener(turn);
+v.addEventListener('ended',function(){$('tBuy').textContent=T[lang][own()?'tPlay':'tBuy'];th.classList.remove('quiet','held');th.classList.add('done')});
+v.addEventListener('timeupdate',function(){if(v.duration)$('tProg').style.width=v.currentTime/v.duration*100+'%'});
+v.addEventListener('play',function(){th.classList.remove('held');quiet()});
+v.onclick=function(){if(th.classList.contains('done'))return;if(v.paused)v.play().catch(function(){});else{v.pause();th.classList.add('held');th.classList.remove('quiet')}};th.addEventListener('pointermove',quiet);
+$('tAgain').onclick=function(){th.classList.remove('done');v.currentTime=0;v.play().catch(function(){});quiet()};
+$('tBuy').onclick=function(){var o=own(),G=window.GostarStore;closeT();if(!o&&G)G.buy(G.sku('all',PLAN));else $(o?'w1':'buy').scrollIntoView()};
+$('tClose').onclick=closeT;addEventListener('keydown',function(e){if(e.key==='Escape')closeT()});
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&th.classList.contains('on')&&!th.classList.contains('done')&&th._fs)closeT();th._fs=!!document.fullscreenElement});
+$('bigplay').onclick=playT;$('heroTrailer').onclick=playT;
 apply();
 })();
 </script>
