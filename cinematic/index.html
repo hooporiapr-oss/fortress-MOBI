@@ -123,9 +123,6 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 .bigplay.gone{opacity:0;pointer-events:none}
 
 /* ═════ CHOOSE YOUR EXPERIENCE. CHOOSE YOUR ACCESS. ═════ */
-.plan{display:inline-grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:34px;padding:5px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3)}
-.plan button{min-height:48px;min-width:min(150px,38vw);border:0;border-radius:999px;background:transparent;color:#cfd6ea;font:inherit;font-weight:700;font-size:14px;letter-spacing:.16em;cursor:pointer}
-.plan button.on{background:linear-gradient(90deg,#FFD27A,#FF9A1A);color:#1a0f02}
 .it .until{margin-top:6px;font-size:13px;letter-spacing:.06em;color:#ffd77e}
 #buy{display:flex;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 30%,#101c40,var(--ink) 70%)}
 #buy .in{width:min(1100px,100% - 32px);margin:0 auto;padding:110px 0 80px}
@@ -221,7 +218,6 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 CHOOSE YOUR ACCESS.</h2>
   <p class="lead rv d2" data-i="buyL"></p>
   <div class="promises rv d3" id="promises"></div>
-  <div class="plan rv d4" id="plan" role="group"></div>
   <div class="shop rv d4" id="shop"></div>
   <div class="shopf rv d4"><span data-i="shopF"></span><br><span class="adult" data-i="adult">FOR ADULTS 18+</span><br><button type="button" class="restore" id="restoreBtn" data-i="restore">Restore purchases</button></div>
 </div></section>
@@ -247,9 +243,9 @@ var T={
   w2k:'EXPERIENCE TWO',w2u:'THE ART OF PATTERN RECOGNITION',w2d:'Fifty basketballs under the arena lights on larger screens, twenty-five on phones. A pattern lights up in championship gold, then returns with exactly one ball changed. When the arena goes dark, find it, and the arena answers with a SWISH and the roar of the crowd.',w2l:['The Original · The Echo · The Recognition · The Revelation','Patterns that grow with every Ascension','Practice mode and personal achievements in the Trophy Room'],w2p:'▶ PLAY PRISM',
   w3k:'EXPERIENCE THREE',w3u:'BASKETBALL MEETS RHYTHM',w3d:'Eight numbered basketballs around a bouncing center ball. Hear the call, answer it ball by ball on the beat, and the arena anthem builds as you play.',w3l:['Rhythm is the game: 60, 90 or 120 BPM','Bounce, sneakers, bass, horns and the crowd join in','Twelve rounds to the BUZZER BEATER'],w3p:'▶ PLAY PULSE',
   trK:'OFFICIAL TRAILER ▶',trH:'BEYOND THE GAME. BEYOND IMAGINATION.',
-  buyK:'THE HOOPORIA PROMISE',buyH:'CHOOSE YOUR EXPERIENCE.\nCHOOSE YOUR ACCESS.',buyL:'Cinematic basketball video games with free playable previews. Choose an experience or the complete trilogy, then choose 30 days or a full year of unlimited play.',d30:'30 DAYS',d365:'365 DAYS',per30:'30-DAY ACCESS',per365:'365-DAY ACCESS',until:'Access until',
-  prom:[['FREE PREVIEW','Try every game first.'],['30 DAYS OR 1 YEAR','Prepaid access. Unlimited play.'],['NO SUBSCRIPTIONS','No automatic renewal, ever.'],['YOUR RECORDS','Personal achievements only. No leaderboards.']],
-  shop:[['EXPERIENCE ONE','INFINITY','The arena. Every ball count and speed.','$4.99'],['EXPERIENCE TWO','PRISM','Pattern recognition. Every Ascension and every Practice length.','$4.99'],['EXPERIENCE THREE','PULSE','Basketball meets rhythm. All 12 rounds.','$4.99'],['INFINITY + PRISM + PULSE','THE COMPLETE TRILOGY','All three cinematic experiences. All of HOOPORIA.','$9.99']],
+  buyK:'THE HOOPORIA PROMISE',buyH:'CHOOSE YOUR EXPERIENCE.\nCHOOSE YOUR ACCESS.',buyL:'Cinematic basketball video games with free playable previews. Choose an experience or the complete trilogy, with 30 days of unlimited play.',per30:'30-DAY ACCESS',until:'Access until',
+  prom:[['FREE PREVIEW','Try every game first.'],['30 DAYS','Prepaid access. Unlimited play.'],['NO SUBSCRIPTIONS','No automatic renewal, ever.'],['YOUR RECORDS','Personal achievements only. No leaderboards.']],
+  shop:[['EXPERIENCE ONE','INFINITY','The arena. Every ball count and speed.','$1.99'],['EXPERIENCE TWO','PRISM','Pattern recognition. Every Ascension and every Practice length.','$1.99'],['EXPERIENCE THREE','PULSE','Basketball meets rhythm. All 12 rounds.','$1.99'],['INFINITY + PRISM + PULSE','THE COMPLETE TRILOGY','All three cinematic experiences. All of HOOPORIA.','$4.99']],
   once:'ONE TIME',best:'BEST VALUE',launch:'AVAILABLE AT LAUNCH',buy:'BUY',own:'ACTIVE · PLAY',restore:'Restore purchases',shopF:'Taxes included · Prepaid access · No subscriptions · No automatic renewal · Access starts when your payment succeeds · Secure checkout by Stripe',adult:'FOR ADULTS 18+',
   soon:'AVAILABLE SOON',made:'A GOSTAR DIGITAL PRODUCTION · CREATED IN PUERTO RICO FOR THE WORLD'},
  es:{presents:'GOSTAR DIGITAL PRESENTA',enter:'ENTRAR',skip:'Saltar ›',nTrailer:'TRÁILER',nBuy:'COMPRAR',nTerms:'TÉRMINOS',nPrivacy:'PRIVACIDAD',music:'♪ Música',lang:'English',cvg:'VIDEOJUEGOS CINEMATOGRÁFICOS',tag:'BALONCESTO MÁS ALLÁ DE LA CANCHA.',ped:'JUEGA TODOS LOS DÍAS.',watch:'▶ VER EL TRÁILER',explore:'EXPLORA LOS JUEGOS ↓',
@@ -257,9 +253,9 @@ var T={
   w2k:'EXPERIENCIA DOS',w2u:'EL ARTE DE RECONOCER PATRONES',w2d:'Cincuenta balones bajo las luces de la arena en pantallas grandes, veinticinco en teléfonos. Un patrón se enciende en oro de campeonato y regresa con un solo balón cambiado. Cuando la arena se apague, encuéntralo, y la arena responde con un SWISH y el rugido del público.',w2l:['El Original · El Eco · El Reconocimiento · La Revelación','Patrones que crecen con cada Ascensión','Modo de práctica y logros personales en la Sala de Trofeos'],w2p:'▶ JUGAR PRISM',
   w3k:'EXPERIENCIA TRES',w3u:'EL BALONCESTO SE UNE AL RITMO',w3d:'Ocho balones numerados alrededor de un balón central que rebota. Escucha la llamada, respóndela balón por balón a tiempo, y el himno de la arena crece mientras juegas.',w3l:['El ritmo es el juego: 60, 90 o 120 BPM','Rebote, tenis, bajo, metales y el público se unen','Doce rondas hasta el TIRO AL BUZZER'],w3p:'▶ JUGAR PULSE',
   trK:'TRÁILER OFICIAL ▶',trH:'MÁS ALLÁ DEL JUEGO. MÁS ALLÁ DE LA IMAGINACIÓN.',
-  buyK:'LA PROMESA HOOPORIA',buyH:'ELIGE TU EXPERIENCIA.\nELIGE TU ACCESO.',buyL:'Videojuegos cinematográficos de baloncesto con vistas previas gratis. Elige una experiencia o la trilogía completa, y luego elige 30 días o un año completo de juego ilimitado.',d30:'30 DÍAS',d365:'365 DÍAS',per30:'ACCESO POR 30 DÍAS',per365:'ACCESO POR 365 DÍAS',until:'Acceso hasta el',
-  prom:[['VISTA PREVIA GRATIS','Prueba cada juego primero.'],['30 DÍAS O 1 AÑO','Acceso prepagado. Juego ilimitado.'],['SIN SUSCRIPCIONES','Sin renovación automática, nunca.'],['TUS RÉCORDS','Solo logros personales. Sin tablas de posiciones.']],
-  shop:[['EXPERIENCIA UNO','INFINITY','La arena. Todos los balones y velocidades.','$4.99'],['EXPERIENCIA DOS','PRISM','Reconocer patrones. Todas las Ascensiones y todos los largos de Práctica.','$4.99'],['EXPERIENCIA TRES','PULSE','El baloncesto se une al ritmo. Las 12 rondas.','$4.99'],['INFINITY + PRISM + PULSE','LA TRILOGÍA COMPLETA','Las tres experiencias cinematográficas. Todo HOOPORIA.','$9.99']],
+  buyK:'LA PROMESA HOOPORIA',buyH:'ELIGE TU EXPERIENCIA.\nELIGE TU ACCESO.',buyL:'Videojuegos cinematográficos de baloncesto con vistas previas gratis. Elige una experiencia o la trilogía completa, con 30 días de juego ilimitado.',per30:'ACCESO POR 30 DÍAS',until:'Acceso hasta el',
+  prom:[['VISTA PREVIA GRATIS','Prueba cada juego primero.'],['30 DÍAS','Acceso prepagado. Juego ilimitado.'],['SIN SUSCRIPCIONES','Sin renovación automática, nunca.'],['TUS RÉCORDS','Solo logros personales. Sin tablas de posiciones.']],
+  shop:[['EXPERIENCIA UNO','INFINITY','La arena. Todos los balones y velocidades.','$1.99'],['EXPERIENCIA DOS','PRISM','Reconocer patrones. Todas las Ascensiones y todos los largos de Práctica.','$1.99'],['EXPERIENCIA TRES','PULSE','El baloncesto se une al ritmo. Las 12 rondas.','$1.99'],['INFINITY + PRISM + PULSE','LA TRILOGÍA COMPLETA','Las tres experiencias cinematográficas. Todo HOOPORIA.','$4.99']],
   once:'PAGO ÚNICO',best:'MEJOR VALOR',launch:'DISPONIBLE AL LANZAMIENTO',buy:'COMPRAR',own:'ACTIVO · JUGAR',restore:'Restaurar compras',shopF:'Impuestos incluidos · Acceso prepagado · Sin suscripciones · Sin renovación automática · El acceso comienza cuando tu pago se completa · Pago seguro con Stripe',adult:'PARA ADULTOS 18+',
   soon:'DISPONIBLE PRONTO',made:'UNA PRODUCCIÓN DE GOSTAR DIGITAL · CREADO EN PUERTO RICO PARA EL MUNDO'}};
 var lang='en';try{var sl=localStorage.getItem('rp-lang');lang=sl==='es'||sl==='en'?sl:((navigator.language||'').slice(0,2)==='es'?'es':'en')}catch(e){}
@@ -271,11 +267,8 @@ function apply(){var t=T[lang];document.documentElement.lang=lang;
   $('promises').innerHTML=t.prom.map(function(p){return '<div class="pr"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>'}).join('');
   shop(t);
   $('lang').textContent=t.lang;$('music').textContent=t.music+(musicOn?' ✓':'')}
-var SHOP=[['infinity','/cinematic/infinity/'],['prism','/cinematic/prism/'],['pulse','/cinematic/pulse/'],['all','#w1']],PLAN=30,PZ={30:['$4.99','$9.99'],365:['$19.99','$39.99']};
-function plan(t){var b=$('plan');if(!b)return;b.setAttribute('aria-label',t.d30+' / '+t.d365);
-  b.innerHTML=[30,365].map(function(d){return '<button type="button" data-d="'+d+'" class="'+(d===PLAN?'on':'')+'" aria-pressed="'+(d===PLAN)+'">'+esc(t['d'+d])+'</button>'}).join('');
-  b.querySelectorAll('button').forEach(function(x){x.onclick=function(){PLAN=+x.dataset.d;shop(T[lang])}})}
-function shop(t){var GS=window.GostarStore,box=$('shop');plan(t);
+var SHOP=[['infinity','/cinematic/infinity/'],['prism','/cinematic/prism/'],['pulse','/cinematic/pulse/'],['all','#w1']],PLAN=30,PZ={30:['$1.99','$4.99']};
+function shop(t){var GS=window.GostarStore,box=$('shop');
   box.innerHTML=SHOP.map(function(x,i){var all=x[0]==='all',o=GS&&(all?['infinity','prism','pulse'].every(GS.owns):GS.owns(x[0])),s=t.shop[i],e=o&&!all&&GS.expires?GS.expires(x[0]):null;
     return '<div class="it'+(all?' all':'')+(o?' own':'')+'">'+(all?'<span class="tag">'+esc(t.best)+'</span>':'')+'<div class="w">'+esc(s[0])+'</div><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p><div class="pz">'+esc(PZ[PLAN][all?1:0])+'<small>'+esc(t['per'+PLAN])+'</small></div>'+(e?'<div class="until">'+esc(t.until)+' '+esc(GS.date(e))+'</div>':'')+
       (!GS?'<button class="btn chrome" type="button" disabled>'+esc(t.launch)+'</button>':o?'<a class="btn chrome" href="'+x[1]+'">'+esc(t.own)+'</a>':'<button class="btn chrome" type="button" data-sku="'+esc(GS.sku(x[0],PLAN))+'">'+esc(t.buy)+'</button>')+'</div>'}).join('');

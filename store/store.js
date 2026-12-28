@@ -1,7 +1,7 @@
 /* GOSTAR STORE — "CHOOSE YOUR EXPERIENCE. CHOOSE YOUR ACCESS."
    One shared, reusable purchase engine for Gostar Digital games. Identical file in every brand's site.
    <script src="/store/store.js" data-brand="focus40" data-mode="live"></script>
-   Prepaid access: 30 days or 365 days, per experience or THE COMPLETE TRILOGY. No subscriptions, no automatic renewal.
+   Prepaid access per experience or THE COMPLETE TRILOGY: FOCUS40 30 or 365 days, HOOPORIA 30 days. No subscriptions, no automatic renewal.
    Access starts when the payment succeeds; restoring keeps the original end date. Earlier one-time purchases keep no end date.
    When access ends the game returns to its free preview; personal achievements and records are never touched.
    API: GostarStore.owns(game) · .expires(game) · .buy(sku) · .open(game,{preview:true}) · .restore() · .badge(el,game) · .onChange(fn)
@@ -13,13 +13,13 @@ var LEGAL=me.dataset.legal||'/',BRAND=me.dataset.brand||'focus40',MODE=me.datase
 var API='https://sdaphocueugzfvjovuxd.supabase.co/functions/v1/'+(me.dataset.api||'gostar-store')+'/';
 
 /* ── Catalog (display only; prices and access periods are enforced on the server) ── */
-var CATALOG={focus40:{lang:'focus40-lang',name:'FOCUS40™',code:'F40-XXXX-XXXX-XXXX'},
-  hooporia:{lang:'rp-lang',name:'HOOPORIA™',code:'HPR-XXXX-XXXX-XXXX'}};
+var CATALOG={focus40:{lang:'focus40-lang',name:'FOCUS40™',code:'F40-XXXX-XXXX-XXXX',price:{30:{one:'$4.99',all:'$9.99'},365:{one:'$19.99',all:'$39.99'}}},
+  hooporia:{lang:'rp-lang',name:'HOOPORIA™',code:'HPR-XXXX-XXXX-XXXX',price:{30:{one:'$1.99',all:'$4.99'}}}};
 var C=CATALOG[BRAND];
 C.games={infinity:'INFINITY',prism:'PRISM',pulse:'PULSE'};C.all={en:'THE COMPLETE TRILOGY',es:'LA TRILOGÍA COMPLETA'};
-var PLANS=[30,365],PRICE={30:{one:'$4.99',all:'$9.99'},365:{one:'$19.99',all:'$39.99'}};
+var PRICE=C.price,PLANS=Object.keys(PRICE).map(Number);
 function sku(game,days){return BRAND+'-'+(game==='all'?'trilogy':game)+'-'+days}
-function price(s){var m=/-(30|365)$/.exec(s||'');return m?PRICE[m[1]][/-trilogy-/.test(s)?'all':'one']:''}
+function price(s){var m=/-(30|365)$/.exec(s||'');return m&&PRICE[m[1]]?PRICE[m[1]][/-trilogy-/.test(s)?'all':'one']:''}
 
 var TX={
  en:{full:'UNLOCK THE FULL EXPERIENCE',previewEnd:'FREE PREVIEW COMPLETE',ended:'YOUR ACCESS HAS ENDED',unlock:'UNLOCK',allSub:'All three experiences · Best value',
@@ -114,7 +114,7 @@ function open(game,o){o=o||{};var L=lang();
     var h=el('h2','gs-h',game&&C.games[game]?C.games[game]:C.name);h.appendChild(el('small',null,C.name));card.appendChild(h);
     if(ended)card.appendChild(el('p','gs-p',accLine(game)));
     card.appendChild(el('div','gs-cy',t('choose')));
-    var seg=el('div','gs-seg');PLANS.forEach(function(d){var b=el('button',d===plan?'on':'',t('d'+d));b.type='button';b.setAttribute('aria-pressed',String(d===plan));b.onclick=function(){plan=d;draw()};seg.appendChild(b)});card.appendChild(seg);
+    var seg=el('div','gs-seg');PLANS.forEach(function(d){var b=el('button',d===plan?'on':'',t('d'+d));b.type='button';b.setAttribute('aria-pressed',String(d===plan));b.onclick=function(){plan=d;draw()};seg.appendChild(b)});if(PLANS.length>1)card.appendChild(seg);
     var box=el('div');card.appendChild(box);
     function draw(){seg.querySelectorAll('button').forEach(function(b,i){var on=PLANS[i]===plan;b.className=on?'on':'';b.setAttribute('aria-pressed',String(on))});
       box.replaceChildren();var p=t('p'+plan);
@@ -151,7 +151,7 @@ function done(head,text,code,ent,endedOnly){sheet(function(card){card.appendChil
     card.appendChild(el('div','gs-f',t('codeP')))}
   var p=el('button','gs-cta',endedOnly?t('back').replace('‹ ',''):t('play'));p.onclick=function(){endedOnly?open(null):close()};card.appendChild(p)})}
 
-/* ── Badges: "FREE PREVIEW · UNLOCK FROM $4.99" or "★ FULL GAME · UNTIL …" in each game menu ── */
+/* ── Badges: "FREE PREVIEW · UNLOCK FROM …" or "★ FULL GAME · UNTIL …" in each game menu ── */
 var badges=[];
 function paint(e,g){e.replaceChildren();var o=owns(g),b=el('button','gs-badge'+(o?' own':''));
   if(o){var x=expires(g);b.textContent='★ '+t('fullGame')+(x?' · '+t('until')+' '+date(x):'');b.disabled=true}
