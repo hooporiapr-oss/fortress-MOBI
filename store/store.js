@@ -1,7 +1,7 @@
 /* GOSTAR STORE — "CHOOSE YOUR EXPERIENCE. CHOOSE YOUR ACCESS."
    One shared, reusable purchase engine for Gostar Digital games. Identical file in every brand's site.
    <script src="/store/store.js" data-brand="focus40" data-mode="live"></script>
-   Prepaid access per experience or THE COMPLETE TRILOGY: FOCUS40 30 or 365 days, HOOPORIA 30 days. No subscriptions, no automatic renewal.
+   Prepaid access per experience or THE COMPLETE TRILOGY: FOCUS40 30 or 365 days, HOOPORIA 90 days. No subscriptions, no automatic renewal.
    Access starts when the payment succeeds; restoring keeps the original end date. Earlier one-time purchases keep no end date.
    When access ends the game returns to its free preview; personal achievements and records are never touched.
    API: GostarStore.owns(game) · .expires(game) · .buy(sku) · .open(game,{preview:true}) · .restore() · .badge(el,game) · .onChange(fn)
@@ -14,17 +14,17 @@ var API='https://sdaphocueugzfvjovuxd.supabase.co/functions/v1/'+(me.dataset.api
 
 /* ── Catalog (display only; prices and access periods are enforced on the server) ── */
 var CATALOG={focus40:{lang:'focus40-lang',name:'FOCUS40™',code:'F40-XXXX-XXXX-XXXX',price:{30:{one:'$4.99',all:'$9.99'},365:{one:'$19.99',all:'$39.99'}}},
-  hooporia:{lang:'rp-lang',name:'HOOPORIA™',code:'HPR-XXXX-XXXX-XXXX',price:{30:{one:'$1.99',all:'$4.99'}}}};
+  hooporia:{lang:'rp-lang',name:'HOOPORIA™',code:'HPR-XXXX-XXXX-XXXX',price:{90:{one:'$1.99',all:'$4.99'}}}};
 var C=CATALOG[BRAND];
 C.games={infinity:'INFINITY',prism:'PRISM',pulse:'PULSE'};C.all={en:'THE COMPLETE TRILOGY',es:'LA TRILOGÍA COMPLETA'};
 var PRICE=C.price,PLANS=Object.keys(PRICE).map(Number);
 function sku(game,days){return BRAND+'-'+(game==='all'?'trilogy':game)+'-'+days}
-function price(s){var m=/-(30|365)$/.exec(s||'');return m&&PRICE[m[1]]?PRICE[m[1]][/-trilogy-/.test(s)?'all':'one']:''}
+function price(s){var m=/-(30|90|365)$/.exec(s||'');return m&&PRICE[m[1]]?PRICE[m[1]][/-trilogy-/.test(s)?'all':'one']:''}
 
 var TX={
  en:{full:'UNLOCK THE FULL EXPERIENCE',previewEnd:'FREE PREVIEW COMPLETE',ended:'YOUR ACCESS HAS ENDED',unlock:'UNLOCK',allSub:'All three experiences · Best value',
    choose:'CHOOSE YOUR EXPERIENCE.\nCHOOSE YOUR ACCESS.',terms1:'Prepaid access · Unlimited play during your period · No subscription · No automatic renewal',
-   d30:'30 DAYS',d365:'365 DAYS',p30:'30-day access',p365:'365-day access',starts:'Access starts when your payment succeeds.',
+   d30:'30 DAYS',d365:'365 DAYS',p30:'30-day access',p90:'90-day access',p365:'365-day access',starts:'Access starts when your payment succeeds.',
    secure:'Secure checkout by Stripe · Taxes included',until:'Access until',endedOn:'Access ended',lifetime:'Full access',from:'from',
    restoreQ:'Already purchased? Restore',restoreH:'RESTORE PURCHASES',restoreP:'Enter the restore code from your purchase screen or Stripe receipt. Your original access dates are kept.',
    restoreBtn:'RESTORE',back:'‹ Back',opening:'Opening secure checkout…',confirming:'Confirming your purchase…',
@@ -36,7 +36,7 @@ var TX={
    test:'TEST MODE — NO REAL CHARGES',preview:'FREE PREVIEW',fullGame:'FULL GAME',close:'Close',terms:'Terms',privacy:'Privacy'},
  es:{full:'DESBLOQUEA LA EXPERIENCIA COMPLETA',previewEnd:'VISTA PREVIA GRATIS COMPLETADA',ended:'TU ACCESO TERMINÓ',unlock:'DESBLOQUEAR',allSub:'Las tres experiencias · Mejor valor',
    choose:'ELIGE TU EXPERIENCIA.\nELIGE TU ACCESO.',terms1:'Acceso prepagado · Juego ilimitado durante tu periodo · Sin suscripción · Sin renovación automática',
-   d30:'30 DÍAS',d365:'365 DÍAS',p30:'Acceso por 30 días',p365:'Acceso por 365 días',starts:'El acceso comienza cuando tu pago se completa.',
+   d30:'30 DÍAS',d365:'365 DÍAS',p30:'Acceso por 30 días',p90:'Acceso por 90 días',p365:'Acceso por 365 días',starts:'El acceso comienza cuando tu pago se completa.',
    secure:'Pago seguro con Stripe · Impuestos incluidos',until:'Acceso hasta el',endedOn:'El acceso terminó el',lifetime:'Acceso completo',from:'desde',
    restoreQ:'¿Ya compraste? Restaurar',restoreH:'RESTAURAR COMPRAS',restoreP:'Escribe el código para restaurar de tu pantalla de compra o de tu recibo de Stripe. Se conservan tus fechas de acceso originales.',
    restoreBtn:'RESTAURAR',back:'‹ Volver',opening:'Abriendo el pago seguro…',confirming:'Confirmando tu compra…',
@@ -94,7 +94,7 @@ var css='.gs-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-ite
 '.gs-msg{min-height:22px;margin-top:12px;font-size:14px;color:#ff9b9b}.gs-spin{width:38px;height:38px;margin:26px auto 6px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#C99A2E;animation:gs-r .9s linear infinite}@keyframes gs-r{to{transform:rotate(360deg)}}'+
 '.gs-badge{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 18px;border-radius:999px;border:1px solid rgba(201,154,46,.55);background:rgba(201,154,46,.1);color:#ffd77e;font:inherit;font-weight:600;font-size:13px;letter-spacing:.14em;cursor:pointer}'+
 '.gs-badge.own{border-color:rgba(255,255,255,.18);background:transparent;color:#cfcbe0;cursor:default}';
-var ov=null,plan=30;
+var ov=null,plan=PLANS[0];
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function sheet(build){close(true);var st0=document.getElementById('gs-css');if(!st0){st0=el('style');st0.id='gs-css';st0.textContent=css;document.head.appendChild(st0)}
   ov=el('div','gs-ov');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');var card=el('div','gs-card');ov.appendChild(card);
@@ -155,7 +155,7 @@ function done(head,text,code,ent,endedOnly){sheet(function(card){card.appendChil
 var badges=[];
 function paint(e,g){e.replaceChildren();var o=owns(g),b=el('button','gs-badge'+(o?' own':''));
   if(o){var x=expires(g);b.textContent='★ '+t('fullGame')+(x?' · '+t('until')+' '+date(x):'');b.disabled=true}
-  else{b.textContent=t('preview')+' · '+t('unlock')+' '+t('from')+' '+PRICE[30].one;b.onclick=function(){open(g)}}e.appendChild(b)}
+  else{b.textContent=t('preview')+' · '+t('unlock')+' '+t('from')+' '+PRICE[PLANS[0]].one;b.onclick=function(){open(g)}}e.appendChild(b)}
 function badge(e,g){if(!e)return;badges.push([e,g]);paint(e,g)}
 
 /* ── Return from Stripe, and background re-verification ── */
