@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;background:#04060f;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}
+.l{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;transform-origin:50% 50%}
+.logo{font-family:"Liberation Sans",Arial,sans-serif;font-weight:700;letter-spacing:.05em;text-indent:.05em;line-height:1}
+.logo>span{background:linear-gradient(180deg,#fff 0%,#e8ecf6 40%,#9aa3bd 56%,#fff3d6 58%,#FFD27A 78%,#b3700a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;position:relative}
+.logo i{position:absolute;left:100%;top:.5em;font-style:normal;font-size:.2em;letter-spacing:0;text-indent:0;color:#FFD27A;-webkit-text-fill-color:#FFD27A;margin-left:.1em}
+.gold{font-family:"Liberation Sans",Arial,sans-serif;font-style:italic;font-weight:700;letter-spacing:.03em;line-height:1.16}
+.gold>span{background:linear-gradient(180deg,#fff3d6,#FFD27A 45%,#FF9A1A 80%,#c8640e);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:0 .12em}
+.in{font-family:Inter,sans-serif;font-weight:600;color:#e9eefc}.wh{font-family:Inter,sans-serif;font-weight:800;color:#fff;text-shadow:0 0 26px rgba(255,255,255,.35)}
+</style></head><body><canvas id="c"></canvas><div id="t"></div><div id="k" style="position:absolute;inset:0;background:#000"></div><script>
+const W=innerWidth,H=innerHeight,P=H>W,D=devicePixelRatio,c=document.getElementById('c'),x=c.getContext('2d');c.width=W*D;c.height=H*D;
+let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+const stars=Array.from({length:P?150:190},()=>({x:rnd(),y:rnd(),r:.5+rnd()*1.3,p:rnd()*6.28,v:.4+rnd()}));
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>1-Math.pow(1-cl(v),3),hit=(t,a,d)=>t<a?0:Math.exp(-(t-a)/d);
+function bg(t,I){x.setTransform(D,0,0,D,0,0);x.globalCompositeOperation='source-over';
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#050a1c');g.addColorStop(.6,'#0a1440');g.addColorStop(1,'#03050d');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const R=Math.max(W,H)*.62;g=x.createRadialGradient(W/2,H*.46,0,W/2,H*.46,R);g.addColorStop(0,`rgba(${38+40*I},${66+50*I},${150+60*I},${.42+.3*I})`);g.addColorStop(1,'rgba(4,8,24,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ g=x.createRadialGradient(W/2,H*.5,Math.min(W,H)*.45,W/2,H*.5,Math.hypot(W,H)*.56);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,8,.62)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.globalCompositeOperation='lighter';
+ [[.17,-.24,0],[.83,.24,2.1]].concat(P?[]:[]).forEach(([px,a,ph],i)=>{const an=Math.PI/2+(i?-1:1)*.2+Math.sin(t*.5+ph)*.09,L=Math.hypot(W,H)*1.1,w=P?.1:.13,ox=W*px,oy=-H*.04;const q=x.createLinearGradient(ox,oy,ox+Math.cos(an)*L,oy+Math.sin(an)*L);q.addColorStop(0,`rgba(170,200,255,${.2+.26*I})`);q.addColorStop(1,'rgba(120,160,255,0)');x.fillStyle=q;x.beginPath();x.moveTo(ox-9,oy);x.lineTo(ox+9,oy);x.lineTo(ox+Math.cos(an-w)*L,oy+Math.sin(an-w)*L);x.lineTo(ox+Math.cos(an+w)*L,oy+Math.sin(an+w)*L);x.fill()});
+ const n=P?8:14;for(let i=0;i<n;i++){const lx=W*(i+.5)/n,ly=H*(P?.045:.075)+(i%2?1:-1)*H*(P?.011:.025),b=.35+.3*Math.sin(t*1.3+i*1.7)+.5*I,r=P?44:46;const q=x.createRadialGradient(lx,ly,0,lx,ly,r);q.addColorStop(0,`rgba(225,236,255,${cl(b)})`);q.addColorStop(.14,`rgba(150,180,255,${cl(b*.5)})`);q.addColorStop(1,'rgba(60,100,220,0)');x.fillStyle=q;x.fillRect(lx-r,ly-r,r*2,r*2)}
+ for(const p of stars){const a=(.25+.55*Math.abs(Math.sin(t*p.v+p.p)))*(.7+.5*I);x.fillStyle=`rgba(230,236,255,${cl(a)})`;x.beginPath();x.arc(((p.x+t*.004*p.v)%1)*W,((p.y+1-t*.006*p.v)%1)*H,p.r,0,7);x.fill()}
+ const y0=H*(t>60?(P?.9:.87):P?.84:.78);for(let k=0;k<6;k++){const am=H*(P?.022:.05)*(1+k*.16);x.beginPath();for(let i=0;i<=60;i++){const u=i/60,X=u*W,Y=y0+(k-2.5)*H*(P?.012:.02)+Math.sin(u*3.4+t*(.55+k*.06)+k*1.15)*am+Math.sin(u*6.2-t*.4+k)*am*.25;i?x.lineTo(X,Y):x.moveTo(X,Y)}
+  const q=x.createLinearGradient(0,0,W,0),o=.3+.4*I+(k<2?.15:0);q.addColorStop(0,'rgba(255,170,60,.1)');q.addColorStop(.5,`rgba(255,196,100,${cl(o)})`);q.addColorStop(1,'rgba(255,150,40,.14)');x.strokeStyle=q;x.lineWidth=k<2?1.9:1.1;x.stroke()}
+ x.globalCompositeOperation='source-over'}
+function ball(cx,cy,r,rot){x.save();x.translate(cx,cy);x.shadowColor='rgba(255,150,40,.55)';x.shadowBlur=26*D;let g=x.createRadialGradient(-r*.3,-r*.4,0,0,0,r*1.05);g.addColorStop(0,'#ffc27a');g.addColorStop(.45,'#f08a34');g.addColorStop(.85,'#c65a14');g.addColorStop(1,'#7c3208');x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.shadowBlur=0;x.clip();x.rotate(rot);x.strokeStyle='rgba(50,18,4,.78)';x.lineWidth=r*.05;x.beginPath();x.moveTo(-r,0);x.lineTo(r,0);x.moveTo(0,-r);x.lineTo(0,r);x.stroke();for(const q of[-1,1]){x.beginPath();x.ellipse(q*r*1.28,0,r*.82,r*1.0,0,0,7);x.stroke()}x.restore()}
+function emblem(i,cx,cy,r,t,a){if(a<=0)return;x.save();x.globalAlpha=a;x.filter=a<1?`blur(${(1-a)*9}px)`:'none';const R=r*1.72;
+ if(i<2){x.strokeStyle='rgba(255,196,90,.85)';x.lineWidth=1.8;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke()}
+ if(i===0)for(let k=0;k<3;k++){const an=t*1.5+k*2.094;x.fillStyle='#FFD23a';x.shadowColor='#FFB000';x.shadowBlur=16*D;x.beginPath();x.arc(cx+Math.cos(an)*R,cy+Math.sin(an)*R,r*.16,0,7);x.fill();x.shadowBlur=0}
+ if(i===1){const on=Math.floor(t*3.2)%8;for(let k=0;k<8;k++){const an=k*.785-1.571,l=k===on||k===(on+3)%8;x.fillStyle=l?(k===on?'#FFD23a':'#8fd4ff'):'rgba(200,150,80,.7)';x.shadowColor=l?'#fff':'transparent';x.shadowBlur=l?14*D:0;x.beginPath();x.arc(cx+Math.cos(an)*R,cy+Math.sin(an)*R,r*(l?.15:.11),0,7);x.fill()}x.shadowBlur=0}
+ if(i===2){for(let k=0;k<3;k++){const u=(t*2+k/3)%1;x.strokeStyle=`rgba(110,170,255,${.85*(1-u)})`;x.lineWidth=2;x.beginPath();x.arc(cx,cy,r*(1.15+u*.62),0,7);x.stroke()}x.strokeStyle='rgba(110,160,255,.6)';x.lineWidth=1.8;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke()}
+ const b=i===2?1+.05*Math.max(0,Math.cos(t*Math.PI*4)):1;ball(cx,cy,r*b,i===0?t*.35:0);x.restore()}
+const box=document.getElementById('t');let html='';
+function L(cls,txt,y,size,a,st,sc){if(a<=0)return;html+=`<div class="l ${cls}" style="top:${y}px;font-size:${size}px;opacity:${a};filter:blur(${(1-a)*10}px);transform:scale(${sc||1});${st||''}">${txt}</div>`}
+const LOGO='<span>HOOPORIA<i>™</i></span>';
+window.draw=(t,black)=>{html='';
+ if(t<30){const I=cl(.1+.12*ease(t/2)+.9*hit(t,2.36,1.5)*1+(t>2.36?.28:0),0,1.2);bg(t,I);
+  const p=cl((t-.5)/.7)*cl((2.3-t)/.35);L('in','GOSTAR DIGITAL PRESENTS',H*.5-10,P?16:18,p,'letter-spacing:.5em;text-indent:.5em');
+  const a=cl((t-2.33)/.12);if(a>0){const z=1+.5*Math.pow(1-ease((t-2.33)/.45),2)+.012*(t-2.4);
+   const y=H*(P?.41:.35),f=P?74:134;const g=x;x.save();x.globalCompositeOperation='lighter';const fl=hit(t,2.36,.28);const q=x.createRadialGradient(W/2,y+f/2,0,W/2,y+f/2,W*.75);q.addColorStop(0,`rgba(190,215,255,${fl*.75})`);q.addColorStop(1,'rgba(120,160,255,0)');x.fillStyle=q;x.fillRect(0,0,W,H);x.restore();
+   L('logo',LOGO,y,f,a,'',z);const w=ease((t-3.25)/.7)*(P?300:500);if(w>1){const yy=y+f*1.27;const q=x.createLinearGradient(W/2-w/2,0,W/2+w/2,0);q.addColorStop(0,'rgba(255,170,60,0)');q.addColorStop(.5,'rgba(255,214,130,1)');q.addColorStop(1,'rgba(255,170,60,0)');x.fillStyle=q;x.fillRect(W/2-w/2,yy,w,3)}
+   L('in','CINEMATIC VIDEO GAMING',y+f*1.27+(P?30:30),P?17:25,cl((t-3.9)/.6),'letter-spacing:.38em;text-indent:.38em')}}
+ else if(t<60){const I=.22+.5*hit(t,55.25,.7)+.6*hit(t,57.27,.8);bg(t,I);const out=cl((59.75-t)/.35);
+  const N=[['INFINITY','THE ARENA'],['PRISM','THE ART OF PATTERN RECOGNITION'],['PULSE','BASKETBALL MEETS RHYTHM']],T0=[53.75,54.3,54.85];
+  N.forEach(([n,d],i)=>{const a=cl((t-T0[i])/.45)*out;if(P){const cy=H*(.17+i*.175),r=43,cx=128;emblem(i,cx,cy,r,t,a);if(a>0)html+=`<div style="position:absolute;left:232px;top:${cy-33}px;opacity:${a};filter:blur(${(1-a)*9}px)"><div class="wh" style="font-size:38px;letter-spacing:.09em">${n}</div><div class="in" style="font-size:12px;letter-spacing:.13em;margin-top:8px;white-space:nowrap">${d}</div></div>`}
+   else{const cx=W*(.228+i*.272),cy=H*.33;emblem(i,cx,cy,56,t,a);if(a>0)html+=`<div style="position:absolute;left:${cx-200}px;width:400px;text-align:center;top:${H*.49}px;opacity:${a};filter:blur(${(1-a)*9}px)"><div class="wh" style="font-size:44px;letter-spacing:.1em;text-indent:.1em">${n}</div><div class="in" style="font-size:13px;letter-spacing:.18em;text-indent:.18em;margin-top:10px">${d}</div></div>`}});
+  const a1=cl((t-55.2)/.25)*cl((57.0-t)/.25),a2=cl((t-57.2)/.2)*out,y=P?H*.695:H*.7;
+  const G=(q,a,t0)=>P?L('gold',q.replace('|','</span><br><span>').replace(/^/,'<span>')+'</span>',y,62,a,'',1+.16*Math.pow(1-ease((t-t0)/.5),2)):L('gold','<span>'+q.replace('|',' ')+'</span>',y,72,a,'',1+.16*Math.pow(1-ease((t-t0)/.5),2));
+  G('BEYOND|THE GAME.',a1,55.2);G('BEYOND|IMAGINATION.',a2,57.2)}
+ else{const I=cl(.12+.34*cl((t-60.1)/.05)+.85*hit(t,60.17,1.3)+.35*hit(t,61.2,.7)+.35*hit(t,62.45,.7)+.3*hit(t,63.7,.8),0,1.25);bg(t,I);
+  const z=t0=>1+.3*Math.pow(1-ease((t-t0)/.5),2),A=(t0,d=.18)=>cl((t-t0)/d);
+  const fl=hit(t,60.17,.28);x.save();x.globalCompositeOperation='lighter';const q=x.createRadialGradient(W/2,H*.4,0,W/2,H*.4,W*.8);q.addColorStop(0,`rgba(190,215,255,${fl*.8})`);q.addColorStop(1,'rgba(120,160,255,0)');x.fillStyle=q;x.fillRect(0,0,W,H);x.restore();
+  if(P){L('logo',LOGO,H*.225,74,A(60.14,.1),'',z(60.14));
+   L('gold','<span>ONE WORLD.</span><br><span>ONE PASSION.</span>',H*.35,52,A(61.18),'',z(61.18));
+   L('wh','THREE GAMES.<br>90 DAYS.',H*.497,44,A(62.42),'letter-spacing:.06em;text-indent:.06em;line-height:1.24',z(62.42));
+   L('logo','<span style="background-image:linear-gradient(180deg,#fff3d6,#FFD27A 45%,#FF9A1A 82%,#c8640e)">$1.99.</span>',H*.617,122,A(62.42),'letter-spacing:0;text-indent:0',z(62.42));
+   L('wh','HOOPORIA.COM',H*.765,34,A(63.67),'letter-spacing:.14em;text-indent:.14em',z(63.67))}
+  else{L('logo',LOGO,H*.155,136,A(60.14,.1),'',z(60.14));
+   L('gold','<span>ONE WORLD. ONE PASSION.</span>',H*.4,58,A(61.18),'',z(61.18));
+   L('wh','THREE GAMES. 90 DAYS. <span style="font-family:Liberation Sans;font-size:1.32em;letter-spacing:0;background:linear-gradient(180deg,#fff3d6,#FFD27A 45%,#FF9A1A 82%,#c8640e);-webkit-background-clip:text;color:transparent;text-shadow:none;margin-left:.1em">$1.99.</span>',H*.52,48,A(62.42),'letter-spacing:.08em;text-indent:.08em',z(62.42));
+   L('wh','HOOPORIA.COM',H*.685,38,A(63.67),'letter-spacing:.24em;text-indent:.24em',z(63.67))}}
+ box.innerHTML=html;document.getElementById('k').style.opacity=black};
+</script></body></html>

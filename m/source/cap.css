@@ -1,0 +1,10 @@
+.skip,#skip,#back,#pauseBtn,#finale,#homeM,.controls{visibility:hidden!important}
+.gbar>button{display:none!important}
+.__cap{font-family:Inter,sans-serif;text-align:left;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.__cap b{display:block;font-weight:800;font-size:30px;letter-spacing:.14em;background:linear-gradient(180deg,#fff3d6,#FFD27A 45%,#FF9A1A);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.__cap span{display:block;margin-top:8px;font-weight:600;font-size:13px;letter-spacing:.3em;line-height:1.7;color:#fff6ea}
+.__fix{position:fixed;left:64px;bottom:64px;z-index:50}
+.port .__cap{text-align:center}.port .__cap b{font-size:34px;text-indent:.14em}.port .__cap span{font-size:14px;letter-spacing:.24em;text-indent:.24em}
+.port .__fix{left:0;right:0;bottom:auto;top:VTOPpx}
+
+html.port.g-pri #game{padding-top:58px!important;padding-bottom:205px!important}html.port.g-pul #game{padding-top:44px!important}html:not(.port).g-pul .__fix{bottom:150px}
