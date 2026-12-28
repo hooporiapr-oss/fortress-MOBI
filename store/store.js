@@ -1,7 +1,7 @@
 /* GOSTAR STORE — "CHOOSE YOUR EXPERIENCE. CHOOSE YOUR ACCESS."
    One shared, reusable purchase engine for Gostar Digital games. Identical file in every brand's site.
    <script src="/store/store.js" data-brand="focus40" data-mode="live"></script>
-   Prepaid access per experience or THE COMPLETE TRILOGY: FOCUS40 30 or 365 days, HOOPORIA 90 days. No subscriptions, no automatic renewal.
+   Prepaid access: FOCUS40 per experience or THE COMPLETE TRILOGY, 30 or 365 days; HOOPORIA THE COMPLETE TRILOGY only, 90 days. No subscriptions, no automatic renewal.
    Access starts when the payment succeeds; restoring keeps the original end date. Earlier one-time purchases keep no end date.
    When access ends the game returns to its free preview; personal achievements and records are never touched.
    API: GostarStore.owns(game) · .expires(game) · .buy(sku) · .open(game,{preview:true}) · .restore() · .badge(el,game) · .onChange(fn)
@@ -14,10 +14,11 @@ var API='https://sdaphocueugzfvjovuxd.supabase.co/functions/v1/'+(me.dataset.api
 
 /* ── Catalog (display only; prices and access periods are enforced on the server) ── */
 var CATALOG={focus40:{lang:'focus40-lang',name:'FOCUS40™',code:'F40-XXXX-XXXX-XXXX',price:{30:{one:'$4.99',all:'$9.99'},365:{one:'$19.99',all:'$39.99'}}},
-  hooporia:{lang:'rp-lang',name:'HOOPORIA™',code:'HPR-XXXX-XXXX-XXXX',price:{90:{one:'$1.99',all:'$4.99'}}}};
+  hooporia:{lang:'rp-lang',name:'HOOPORIA™',code:'HPR-XXXX-XXXX-XXXX',price:{90:{all:'$1.99'}},
+    tx:{en:{choose:'THREE EXTRAORDINARY GAMES.\nONE EXTRAORDINARY PRICE.',allSub:'INFINITY, PRISM and PULSE'},es:{choose:'TRES JUEGOS EXTRAORDINARIOS.\nUN PRECIO EXTRAORDINARIO.',allSub:'INFINITY, PRISM y PULSE'}}}};
 var C=CATALOG[BRAND];
 C.games={infinity:'INFINITY',prism:'PRISM',pulse:'PULSE'};C.all={en:'THE COMPLETE TRILOGY',es:'LA TRILOGÍA COMPLETA'};
-var PRICE=C.price,PLANS=Object.keys(PRICE).map(Number);
+var PRICE=C.price,PLANS=Object.keys(PRICE).map(Number),SINGLES=!!PRICE[PLANS[0]].one; /* SINGLES: games are also sold one by one */
 function sku(game,days){return BRAND+'-'+(game==='all'?'trilogy':game)+'-'+days}
 function price(s){var m=/-(30|90|365)$/.exec(s||'');return m&&PRICE[m[1]]?PRICE[m[1]][/-trilogy-/.test(s)?'all':'one']:''}
 
@@ -47,7 +48,7 @@ var TX={
    pending:'El pago aún se procesa. Usa Restaurar en un momento con tu código.',
    test:'MODO DE PRUEBA — SIN CARGOS REALES',preview:'VISTA PREVIA GRATIS',fullGame:'JUEGO COMPLETO',close:'Cerrar',terms:'Términos',privacy:'Privacidad'}};
 function lang(){var l=(document.documentElement.lang||'').slice(0,2);if(l!=='es'&&l!=='en'){try{l=localStorage.getItem(C.lang)}catch(e){}}return l==='es'?'es':'en'}
-function t(k){return TX[lang()][k]}
+function t(k){var l=lang(),x=C.tx&&C.tx[l];return x&&x[k]||TX[l][k]}
 function date(iso){try{return new Date(iso).toLocaleDateString(lang()==='es'?'es':'en-US',{year:'numeric',month:'long',day:'numeric'})}catch(e){return String(iso).slice(0,10)}}
 
 /* ── Local cache: access plays offline until its end date; codes re-verify with the server on every visit ──
@@ -118,7 +119,7 @@ function open(game,o){o=o||{};var L=lang();
     var box=el('div');card.appendChild(box);
     function draw(){seg.querySelectorAll('button').forEach(function(b,i){var on=PLANS[i]===plan;b.className=on?'on':'';b.setAttribute('aria-pressed',String(on))});
       box.replaceChildren();var p=t('p'+plan);
-      if(game&&C.games[game]&&!owns(game))offer(box,sku(game,plan),t('unlock')+' '+C.games[game],p,false,card);
+      if(SINGLES&&game&&C.games[game]&&!owns(game))offer(box,sku(game,plan),t('unlock')+' '+C.games[game],p,false,card);
       if(!Object.keys(C.games).every(owns))offer(box,sku('all',plan),C.all[L],p+' · '+t('allSub'),true,card);
       if(game&&owns(game)){var a=el('div','gs-acc');a.appendChild(el('b',null,C.games[game]));a.appendChild(document.createTextNode(accLine(game)));box.appendChild(a)}}
     draw();
@@ -155,7 +156,7 @@ function done(head,text,code,ent,endedOnly){sheet(function(card){card.appendChil
 var badges=[];
 function paint(e,g){e.replaceChildren();var o=owns(g),b=el('button','gs-badge'+(o?' own':''));
   if(o){var x=expires(g);b.textContent='★ '+t('fullGame')+(x?' · '+t('until')+' '+date(x):'');b.disabled=true}
-  else{b.textContent=t('preview')+' · '+t('unlock')+' '+t('from')+' '+PRICE[PLANS[0]].one;b.onclick=function(){open(g)}}e.appendChild(b)}
+  else{b.textContent=t('preview')+' · '+t('unlock')+' '+(SINGLES?t('from')+' '+PRICE[PLANS[0]].one:PRICE[PLANS[0]].all);b.onclick=function(){open(g)}}e.appendChild(b)}
 function badge(e,g){if(!e)return;badges.push([e,g]);paint(e,g)}
 
 /* ── Return from Stripe, and background re-verification ── */
