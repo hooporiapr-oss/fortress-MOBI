@@ -1,7 +1,7 @@
 """derive.py <edominos> eval first. HOOPORIA basketball dominoes in a real browser: basketballs, complete games at the three speeds, penalties, THE FINAL SHOT, BRUNO's whole lesson in both languages, the written rules, every screen size, and nothing live."""
 import asyncio, pathlib, re, sys
 from playwright.async_api import async_playwright
-P = 'file:///tmp/dominoes-eval/index.html'; O = pathlib.Path('/tmp/dd'); O.mkdir(exist_ok=True); ok = bad = 0
+P = 'file:///tmp/dominoes-eval/index.html?opening=0'; O = pathlib.Path('/tmp/dd'); O.mkdir(exist_ok=True); ok = bad = 0
 def check(c, m, i=''):
     global ok, bad; ok += bool(c); bad += not c; print(('PASS ' if c else 'FAIL ') + m, '' if c else i, flush=True)
 BOT = """async()=>{const rs=t=>new Promise(r=>setTimeout(r,t));const S={swaps:0,maxCh:0,seen:new Set(),caps:0};while(G&&!G.over){await rs(25);if(!G||G.over)break;if(G.stalling||G.paused||locked())continue;if(G.imp){const i=G.hand.findIndex(Boolean);if(i>=0&&impOk(G.hand[i],elapsed())){tapAt(i);S.caps++}continue}

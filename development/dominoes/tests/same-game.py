@@ -8,7 +8,7 @@ norm = lambda l: re.sub(r"const (I18N|SIG)=.*", r"const \1", re.sub(r"rgba\(\d+,
 H = 2166136261
 for ch in 'EDOMINOS-TUTORIAL': H = ((H ^ ord(ch)) * 16777619) & 0xffffffff
 d = [x for x in difflib.ndiff([norm(l) for l in A], [norm(l) for l in B]) if x[:2] in ('- ', '+ ')]
-ok = [r'function domMed\(', r"return '<g data-v=", r"'<(path|circle|defs|radialGradient|linearGradient)", r"DOM_DEFS", r"<rect x=\"2\" y=\"2\" width=\"196\"", r'domMed\(a,100', r"const API=", r"const (LESSON_API|VOICE)=", r"fetch\((LESSON_API|VOICE)", r"!tutAudioOn\(\)\|\|!tutVoice\(\)", r'^. const keys=TSTEPS', r'^. for\(const k of (keys|TSTEPS)', r'^. $']
+ok = [r'function domMed\(', r"return '<g data-v=", r"'<(path|circle|defs|radialGradient|linearGradient)", r"DOM_DEFS", r"<rect x=\"2\" y=\"2\" width=\"196\"", r'domMed\(a,100', r"const API=", r"const (LESSON_API|VOICE)=", r"fetch\((LESSON_API|VOICE)", r"!tutAudioOn\(\)\|\|!tutVoice\(\)", r'^. const keys=TSTEPS', r'^. for\(const k of (keys|TSTEPS)', r"^. let lang=", r'TA\.onended=\(\)=>tutHeard|TA\.onended=TA\.onerror=\(\)=>tutHeard', r'^. $']
 bad = [x for x in d if not any(re.search(o, x) for o in ok)]; assert not bad, '\n'.join(x[:300] for x in bad)
 print('PASS', len(A), 'lines of approved code compared;', len(d), 'differ, all of them the drawing of the basketball, BRUNO recordings or the unopened championship server')
 for f in 'playable arenaView domCenter domDeal impBeat capicu impOpp impVals impStart impTick impOk play invalid start newGame countdown tick subStart shuffle mulberry pieces layoutOrbit orbitPlace snd sigPlay'.split():

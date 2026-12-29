@@ -20,8 +20,9 @@ for ch in 'EDOMINOS-TUTORIAL': h = ((h ^ ord(ch)) * 16777619) & 0xffffffff
 sub("hash('EDOMINOS-TUTORIAL')", str(h)); sub("'EDOMINOS-DEAL-DAILY-'", "'HOOPORIA-DEAL-DAILY-'"); sub("'EDOMINOS-DEAL-CHAMP-'", "'HOOPORIA-DEAL-CHAMP-'"); sub("'EDOMINOS-DAILY-'", "'HOOPORIA-DAILY-'"); sub("'EDOMINOS-CHAMP-'", "'HOOPORIA-CHAMP-'")   # the lesson plays exactly the approved deal; daily and shared deals are HOOPORIA's own
 sub("const API='https://edominos-championships.onrender.com/';", "const API='';")                                                    # official championships: a later phase
 # ---- BRUNO™: his recordings, one file per line, recorded once
-cut("const LESSON_API=", "\n", "const VOICE=" + json.dumps(None if EVAL else 'https://heybori.app/bruno-hooporia/audio/') + ";") if 'const LESSON_API=' in s else None
-i = s.index("const keys=TSTEPS.map(s=>s.k).concat(['im_done']);"); j = s.index("\nlet TUT=null;", i); s = s[:i] + "for(const k of TSTEPS.map(s=>s.k).concat(['im_done']))CZA[L][k]=VOICE+k.toLowerCase()+'-'+L+'.mp3'}" + s[j:]; sub("if(!tutAudioOn()||!tutVoice())return;", "if(!VOICE||!tutAudioOn()||!tutVoice())return;"); assert 'LESSON_API' not in s
+cut("const LESSON_API=", "\n", "const VOICE=" + json.dumps(None if EVAL else 'https://heybori.app/bruno-hooporia/audio/') + ",VSAME=['im_modes-es','im_chiva-en','im_chiva-es','im_conquer-en','im_conquer-es'];") if 'const LESSON_API=' in s else None
+i = s.index("const keys=TSTEPS.map(s=>s.k).concat(['im_done']);"); j = s.index("\nlet TUT=null;", i); s = s[:i] + "for(const k of TSTEPS.map(s=>s.k).concat(['im_done']))CZA[L][k]=(VSAME.includes(k+'-'+L)?VOICE.replace('hooporia','edominos'):VOICE)+k.toLowerCase()+'-'+L+'.mp3'}" + s[j:]; sub("if(!tutAudioOn()||!tutVoice())return;", "if(!VOICE||!tutAudioOn()||!tutVoice())return;"); assert 'LESSON_API' not in s   # VSAME: the words are identical in both games, so BRUNO's existing recording is used and nothing is recorded twice
+sub("TA.onended=TA.onerror=()=>tutHeard(n);tutPlay()", "TA.muted=false;TA.onended=()=>tutHeard(n);TA.onerror=()=>{$('tutHear').hidden=true;tutReadLater(n)};tutPlay()")   # a recording that cannot load leaves time to read
 # ---- the basketball: ONE design and ONE palette for every number, so only the number tells
 cut("function domMed(n,cx,cy,r){", "const DOM_DEFS=", r"""function domMed(n,cx,cy,r){const [p,x0,y0,x1,y1]=DIG[n],h=r*1.26,s=h/(y1-y0),f=x=>x.toFixed(1);
  return '<g data-v="'+n+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#bb)"/><path d="M'+f(cx-r)+' '+cy+'H'+f(cx+r)+'M'+cx+' '+f(cy-r)+'V'+f(cy+r)+'M'+f(cx-r*.68)+' '+f(cy-r*.73)+'Q'+f(cx-r*.1)+' '+cy+' '+f(cx-r*.68)+' '+f(cy+r*.73)+'M'+f(cx+r*.68)+' '+f(cy-r*.73)+'Q'+f(cx+r*.1)+' '+cy+' '+f(cx+r*.68)+' '+f(cy+r*.73)+'" fill="none" stroke="#2b0e02" stroke-opacity=".85" stroke-width="'+f(r*.05)+'"/>'+
@@ -46,7 +47,9 @@ I = json.loads(re.sub(r'<b>(\d[–-]\d)</b>', r"<b class='ph'>\1</b>", json.dump
 # ---- MY PERSONAL BEST™, the universal standard, with HOOPORIA's own records
 B = rd(E / 'site-imperial/park/best.js').replace("'gs.best.edominos'", "'gs.best.hoopdom'").replace('^rxcards', '^hoopdom'); b = json.loads(rd(E / 'site-imperial/park/best-i18n.json')); B = B.replace('__BEST__', json.dumps({l: b[l] for l in ('en', 'es')}, ensure_ascii=False))
 for a, c in (('226,185,78', '240,181,69'), ('47,227,160', '143,180,255'), ('2,8,7', '3,5,15'), ('58,43,12', '78,40,8'), ('159,196,182', '165,180,218')): B = B.replace('rgba(' + a, 'rgba(' + c)
-assert 'EDS.' in B; i = s.rindex('</script>'); s = s[:i] + 'const EDS={push(){},on(){}};\n' + B + s[i:]
+assert 'EDS.' in B; i = s.rindex('</script>'); s = s[:i] + 'const EDS={push(){},on(){}};\n' + B + '\n' + rd(H / 'opening.js') + s[i:]
+sub('<!-- START -->', rd(H / 'opening.html') + '<!-- START -->')
+sub("return T[l]?l:'en'}", "return T[l]?l:(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en'}")   # a first visit begins in the visitor's language
 if EVAL: s = re.sub(r' <a class="link" id="hubLink".*?</a>\n', ' <a id="hubLink" hidden></a>\n', s)
 # ---- one page
 a, z = s.index("<script>\n'use strict';"), s.rindex('</script>'); head, js, tail = s[:a], s[a:z], s[z:]   # the comments of the original are not published
@@ -56,5 +59,5 @@ D = 'HOOPORIA basketball dominoes: 28 dominoes, each with two numbered basketbal
 meta = f'<meta name="claude:search" content="{D} A dark navy basketball arena with orange balls and large white numbers. Evaluation copy.">' if EVAL else f'<link rel="canonical" href="https://hooporia.com/dominoes/"><meta name="robots" content="noindex"><link rel="icon" href="/brand/hooporia-icon.svg" type="image/svg+xml"><meta name="description" content="{D}">'
 sub('__META__', meta); sub('__FONTS__', fonts); sub('__I18N__', json.dumps(I, ensure_ascii=False, separators=(',', ':'))); sub('__SIGNAL__', 'data:audio/mpeg;base64,' + base64.b64encode((E / 'speed/sounds/REAXIFIC-VELOCITY-FINAL-SIGNAL.mp3').read_bytes()).decode())
 t = re.sub(r'base64,[A-Za-z0-9+/=]+', '', s); m = re.search(r'.{40}(eDOMINOS|edominos|CINCAZO|REAXIFIC|IMPERIAL|ASK BRUNO|getUserMedia|speechSynthesis|rxcards|LEGENDS).{40}', t); assert not m, m.group(0)
-O = pathlib.Path('/tmp/dominoes-eval') if EVAL else H.parent.parent / 'dominoes'; shutil.rmtree(O, ignore_errors=True); (O / 'media').mkdir(parents=True); shutil.copyfile(H / 'media/bruno.jpg', O / 'media/bruno.jpg'); (O / 'index.html').write_text(s, encoding='utf-8')
+O = pathlib.Path('/tmp/dominoes-eval') if EVAL else H.parent.parent / 'dominoes'; shutil.rmtree(O, ignore_errors=True); (O / 'media').mkdir(parents=True); [shutil.copyfile(f, O / 'media' / f.name) for f in [H / 'media/bruno.jpg', *sorted((H / 'film').glob('OPENING-*'))]]; (O / 'index.html').write_text(s, encoding='utf-8')
 print(O, len(s.encode()) // 1024, 'KB', hashlib.sha256(s.encode()).hexdigest()[:16])
