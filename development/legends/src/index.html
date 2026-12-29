@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#05081a"><title>HOOPORIA™ LEGENDS</title>
-<meta name="description" content="ONE WORLD. ONE PASSION. A basketball speed competition with 52 legendary cards.">
+<meta name="theme-color" content="#05081a"><title>HOOPORIA™ LEGENDS · 52 Masterpieces. One Passion.</title>
+<meta name="description" content="52 masterpieces. One passion. Admire the art in the free gallery. Experience the competition in the arena.">
+__SOCIAL__
 <style>
 @font-face{font-family:LG;font-weight:600;src:url(__F600__) format('woff2')}
 @font-face{font-family:LG;font-weight:800;src:url(__F800__) format('woff2')}
 :root{--night:#080d26;--deep:#03050f;--cream:#fff3da;--gold:#f0b545;--pale:#ffe2a0;--mist:#aeb9d8;--red:#d3222f}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--deep);color:var(--cream);font:600 18px/1.35 LG,"Avenir Next Condensed",sans-serif;-webkit-text-size-adjust:100%}
+html.arena,html.arena body{height:100%;overflow:hidden;overscroll-behavior:none}
+html,body{background:var(--deep);color:var(--cream);font:600 18px/1.35 LG,"Avenir Next Condensed",sans-serif;-webkit-text-size-adjust:100%}
 /* the arena at night: two beams and a dark floor */
-body{background:linear-gradient(100deg,transparent 0 9%,rgba(126,160,255,.10) 13%,transparent 25%),linear-gradient(260deg,transparent 0 9%,rgba(126,160,255,.10) 13%,transparent 25%),radial-gradient(90% 46% at 50% 0,#1b2f7c 0,transparent 100%),radial-gradient(120% 50% at 50% 104%,#3a1c08 0,transparent 100%),linear-gradient(var(--night),var(--deep))}
+html.arena body{background:linear-gradient(100deg,transparent 0 9%,rgba(126,160,255,.10) 13%,transparent 25%),linear-gradient(260deg,transparent 0 9%,rgba(126,160,255,.10) 13%,transparent 25%),radial-gradient(90% 46% at 50% 0,#1b2f7c 0,transparent 100%),radial-gradient(120% 50% at 50% 104%,#3a1c08 0,transparent 100%),linear-gradient(var(--night),var(--deep))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .scr{position:fixed;inset:0;padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));overflow:auto;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -34,6 +36,7 @@ h1 .l{display:block;font-size:clamp(62px,19.5vw,104px);letter-spacing:.02em;back
 .tempo .on{border-color:var(--gold);background:rgba(240,181,69,.17);color:var(--cream)}
 .pbn{font-size:17px;color:var(--mist)}.pbn b{color:var(--cream);font-size:22px;font-weight:800}
 .bar{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;margin-top:4px}.bar button,.bar a{padding:10px 10px;min-height:44px;color:var(--mist);text-decoration:underline;text-underline-offset:4px;font-size:17px;display:inline-flex;align-items:center}
+#home .pass{font-size:16px;line-height:1.25;color:var(--pale);text-wrap:balance}
 #home .hc{flex:none;width:100%;display:flex;flex-direction:column;align-items:center}
 /* arena */
 #game{padding:max(6px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -43,7 +46,7 @@ h1 .l{display:block;font-size:clamp(62px,19.5vw,104px);letter-spacing:.02em;back
 .hud .bpm{font-size:18px;color:var(--pale)}.hud .r{justify-self:end;display:flex;gap:4px}
 .hud .r button{width:44px;height:44px;display:grid;place-items:center}.hud svg{width:24px;height:24px;stroke:var(--cream);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .table{flex:1;width:100%;position:relative;min-height:0}
-.table::before{content:"";position:absolute;left:50%;top:50%;width:min(96vw,calc(var(--mw)*3.3));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,178,74,.26);background:linear-gradient(rgba(255,178,74,.26),rgba(255,178,74,.26)) 50% 50%/200% 2px no-repeat,radial-gradient(rgba(255,140,40,.17),transparent 68%)}
+.table::before{content:"";position:absolute;left:calc(50% + var(--dx,0px));top:50%;width:min(96vw,calc(var(--mw)*3.3));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,178,74,.26);background:linear-gradient(rgba(255,178,74,.26),rgba(255,178,74,.26)) 50% 50%/200% 2px no-repeat,radial-gradient(rgba(255,140,40,.17),transparent 68%)}
 .pos,.ctr{position:absolute;border-radius:var(--rad)}
 .pos{width:var(--cw);height:calc(var(--cw)*1.4)}.ctr{width:var(--mw);height:calc(var(--mw)*1.4)}
 .pos.open{border:1.5px dashed rgba(174,185,216,.25)}
@@ -79,6 +82,7 @@ h1 .l{display:block;font-size:clamp(62px,19.5vw,104px);letter-spacing:.02em;back
 #how .pick{--w:clamp(70px,14.5svh,104px)}#how .pick:has(.mc:nth-child(4)){--w:min(78px,20vw);gap:9px}#how .pick .mc.no{animation:shake .28s}#how .pick .mc.dim{opacity:.35}#how .pick .mc.yes img{box-shadow:0 0 0 4px #ffe6a0}
 #how .fb{min-height:27px;font-size:20px;color:var(--pale)}#how .pg{font-size:17px;color:var(--mist)}
 #how .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,380px);margin-top:12px}
+#how:has(#hm .mc:nth-child(2)):has(#hc button) h2{font-size:clamp(28px,8.4vw,44px)}#how:has(#hm .mc:nth-child(2)):has(#hc button) p{font-size:clamp(17px,4.8vw,20px);line-height:1.2}#how:has(#hm .mc:nth-child(2)):has(#hc button) .mid{--w:clamp(68px,13svh,130px)}#how:has(#hm .mc:nth-child(2)):has(#hc button) .pick{--w:clamp(62px,12svh,104px)}
 @media (max-height:620px){.tag{margin:2px 0 0}.say{margin:0 0 6px}.col{gap:7px}h1 .h{font-size:28px}h1 .l{font-size:50px}#home .cta{min-height:48px;padding:6px;font-size:22px}#home .alt{min-height:44px;padding:6px}.bar{margin-top:0}.fan{margin-bottom:4px!important}}
 @media (orientation:landscape) and (min-width:700px){#home{flex-direction:row;justify-content:center;gap:min(5vw,80px)}#home .fan{flex:0 1 min(46vw,720px);height:100%;max-height:none;margin:0!important}#home .hc{margin:auto 0;flex:0 1 420px}}
 @media (orientation:landscape) and (max-height:500px){#home{gap:16px}#home .fan{flex:0 1 26vw}#home .hc{flex:0 1 560px;display:grid;grid-template-columns:1fr 1.1fr;gap:2px 20px;align-items:center}#home h1{grid-column:1;grid-row:1}#home .tag{grid-column:1;grid-row:2;font-size:15px;letter-spacing:.08em}#home .say{grid-column:1;grid-row:3;margin:0;font-size:16px}#home .col{grid-column:2;grid-row:1/4}#home .bar{grid-column:1/3;grid-row:4}
@@ -86,14 +90,18 @@ h1 .l{display:block;font-size:clamp(62px,19.5vw,104px);letter-spacing:.02em;back
  #how{padding-top:8px}#how .step{width:min(100%,780px);grid-template-columns:1fr 1.25fr;gap:4px 24px;align-items:center}#how .pg{grid-column:1;grid-row:1}#how h2{grid-column:1;grid-row:2;font-size:32px}#how p{grid-column:1;grid-row:3/5;font-size:19px;align-self:start}#how small{grid-column:1;grid-row:5;font-size:16px}#how .mid{grid-column:2;grid-row:1/4;--w:80px}#how .pick{grid-column:2;grid-row:4;--w:70px;margin-top:6px}#how .fb{grid-column:1/3;min-height:24px}#how .nav{margin-top:4px}#how .nav button{min-height:44px;padding:6px}}
 @media (max-width:350px){#how .step{gap:6px}#how h2{font-size:32px}#how .nav{margin-top:6px}}
 @media (prefers-reduced-motion:reduce){.pos.no,.ctr.hit img,#how .mc.no{animation:none}}
-</style></head><body>
-<section class="scr" id="home"><div class="fan" aria-hidden="true">__FAN__</div><div class="hc"><h1><span class="h">HOOPORIA<i>™</i></span><span class="l">LEGENDS</span></h1><div class="tag" data-t="tag"></div><div class="say" data-t="rule"></div>
- <div class="col"><div class="tempo" id="tempo" role="group"></div><div class="pbn" id="pbn"></div><button class="cta" id="go" data-t="play"></button><button class="alt" id="howBtn" data-t="how"></button></div>
- <div class="bar"><button id="lang"></button><button id="snd"></button>__BACK__</div></div></section>
+</style>
+<style>__LANDCSS__</style></head><body>
+__LAND__
+<section class="scr" id="home" hidden><div class="fan" aria-hidden="true">__FAN__</div><div class="hc"><h1><span class="h">HOOPORIA<i>™</i></span><span class="l">LEGENDS</span></h1><div class="tag" data-t="tag"></div><div class="say" data-t="rule"></div>
+ <div class="col"><div class="tempo" id="tempo" role="group"></div><div class="pbn" id="pbn"></div><button class="cta" id="go" data-t="play"></button><div class="pass" id="passLine"></div><button class="alt" id="howBtn" data-t="how"></button></div>
+ <div class="bar"><button id="lang"></button><button id="snd"></button><button id="toLand" data-t="navG"></button></div></div></section>
 <section class="scr" id="game" hidden><div class="hud"><div class="time" id="time">0:00.0</div><div class="bpm" id="bpm"></div><div class="r"><button id="snd2"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.500 7.500 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><button id="pauseBtn"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div></div>
  <div class="table" id="table"></div><div class="foot"><span><b id="leftN">50</b> <span data-t="left"></span></span><span id="best"></span></div></section>
 <section class="scr veil" id="pause" hidden><h2 data-t="paused"></h2><p style="color:var(--mist);margin:8px 0 20px" data-t="hidden"></p><div class="col"><button class="cta" id="resume" data-t="resume"></button><button class="alt" id="quit" data-t="quit"></button></div></section>
 <section class="scr" id="end" hidden><h2 data-t="done"></h2><div class="new-pb" id="newPb" data-t="newpb"></div><div class="res" id="res"></div><div class="cmp" id="cmp"></div><div class="sub" id="sub"></div><div class="col"><button class="cta" id="again" data-t="again"></button><button class="alt" id="menu" data-t="menu"></button></div></section>
 <section class="scr" id="how" hidden><div class="step"><div class="pg"><span id="pg"></span></div><h2 id="hh"></h2><p id="hp"></p><small id="hx"></small><div class="ex mid" id="hm"></div><div class="ex pick" id="hc"></div><div class="fb" id="hf" aria-live="polite"></div></div><div class="nav"><button class="alt" id="hb"></button><button class="cta" id="hn"></button></div></section>
 <script>__ENGINE__</script>
-<script>__APP__</script></body></html>
+<script>__APP__</script>
+<script __STOREATTR__>__STORE__</script>
+<script>__LANDJS__</script></body></html>

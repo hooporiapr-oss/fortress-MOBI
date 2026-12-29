@@ -1,0 +1,15 @@
+// node development/legends/tests/single.test.js : ONE TARGET. NINE POSSIBILITIES. A match at every instant, no clue in where it is, exactly 50 plays.
+const E = require('../src/single/engine.js'), assert = require('assert'), D = id => E.DECK.find(c => c.id === id);
+let v = 0; for (const t of E.DECK) for (const c of E.DECK) if (c !== t) { const d = Math.abs(c.v - t.v); assert.equal(E.fits(c, t), d === 1 || d === 12); v += E.fits(c, t); } assert.equal(v, 416); console.log('PASS all 2652 card pairs: only consecutive ranks, any suit; suit or color alone always rejected; King and Ace connect');
+const N = 20000, where = Array(9).fill(0), first = Array(9).fill(0); let states = 0, avail = 0, one = 0, seen52 = 0, tapped = 0, other = 0, still = 0, plays = 0, soon = 0, runs = {}, sup = [0, 0];
+for (let s = 1; s <= N; s++) { const g = E.newGame(s * 104729), seen = new Set(), last = new Map(); let n = 0;
+  const look = () => { states++; const p = E.playableAt(g); assert(p.length >= 1); avail += p.length; one += p.length === 1; p.forEach(i => where[i]++); const all = [...g.center, ...g.table, ...g.reserve].map(c => c.id); assert.equal(all.length, 52); assert.equal(new Set(all).size, 52); assert.equal(g.table.filter(Boolean).length, 9); [...g.center, ...g.table].forEach(c => seen.add(c.id)); return p; };
+  let p = look();
+  while (E.left(g)) { assert(++n < 9000); for (let b = Math.floor(g.rnd() * 3); b--;) { const before = g.table.slice(), i = E.beat(g); assert.equal(g.table.filter((c, k) => c !== before[k]).length, 1); assert(i >= 0); p = look(); }
+    const no = g.table.findIndex((c, i) => !p.includes(i)); if (no >= 0) { const b = JSON.stringify(g); assert(!E.play(g, no)); assert.equal(JSON.stringify(g), b); }
+    const i = p[Math.floor(g.rnd() * p.length)], c = g.table[i], before = g.table.slice(), r = E.play(g, i); assert.equal(g.center[0], c); const ch = g.table.map((x, k) => k).filter(k => g.table[k] !== before[k]); assert.deepEqual(ch, r.slice().sort((a, b) => a - b)); assert(ch.includes(i)); plays++; p = look();
+    tapped += p.includes(i); other += p.includes(r[1]); still += p.filter(k => !r.includes(k)).length / 7; }
+  assert.equal(g.plays, 50); assert.equal(E.play(g, p[0]), false); seen52 += seen.size === 52; }
+const pc = x => (100 * x).toFixed(1) + '%', sum = where.reduce((a, b) => a + b); console.log(`PASS ${N} full games, ${states} moments: always nine cards, always at least one match (average ${(avail / states).toFixed(2)}; exactly one ${pc(one / states)} of the time), never stuck, exactly 50 plays`);
+console.log('PASS every play puts the chosen card in the center at once; wrong cards never move anything'); const share = where.map(x => x / sum); assert(Math.max(...share) - Math.min(...share) < .012, share); console.log('PASS the match is spread evenly over the nine positions:', share.map(pc).join(' '));
+console.log(`after a play, chance that a match is: where you tapped ${pc(tapped / plays)}, in the other changed card ${pc(other / plays)}, in each unchanged card ${pc(still / plays)}`); console.log(`all 52 cards appear in ${pc(seen52 / N)} of games`);

@@ -1,5 +1,5 @@
 """Makes the web cards from John Burgos's 52 approved originals: cards.py <folder with spades/ hearts/ diamonds/ clubs/>.
-Resized only, same proportions (1060x1484 -> 480x672). One correction, requested by him: the lower "10" of the Ten of Spades is turned 180 degrees, with the card's own pixels."""
+Same proportions always: cards/ 480x672 for the arena, full/ 1060x1484 (original size) for the full-screen gallery, thumb/ 320x448 for the collection walls. One correction, requested by him: the lower "10" of the Ten of Spades is turned 180 degrees, with the card's own pixels."""
 import sys, pathlib, numpy as np
 from PIL import Image
 SRC = pathlib.Path(sys.argv[1]); OUT = pathlib.Path(__file__).parent / 'cards'
@@ -12,4 +12,5 @@ for s in ('spades', 'hearts', 'diamonds', 'clubs'):
     for r in 'A 2 3 4 5 6 7 8 9 10 J Q K'.split():
         im = Image.open(SRC / s / (r + '.png')).convert('RGB'); assert im.size == (1060, 1484)
         if r + s == '10spades': im = ten(im); im.save('/tmp/10S-corrected.png')
-        im.resize((480, 672), Image.LANCZOS).save(OUT / (r + s[0].upper() + '.webp'), quality=84, method=6)
+        n = r + s[0].upper() + '.webp'; im.resize((480, 672), Image.LANCZOS).save(OUT / n, quality=84, method=6)
+        im.save(OUT.parent / 'full' / n, quality=88, method=6); im.resize((320, 448), Image.LANCZOS).save(OUT.parent / 'thumb' / n, quality=80, method=6)

@@ -155,6 +155,17 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 .adult{display:inline-block;margin-top:16px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);font-size:12px;font-weight:700;letter-spacing:.24em;color:#e8ecf6}
 .soon{display:inline-flex;margin-top:34px;padding:14px 26px;border-radius:999px;border:1px dashed rgba(255,255,255,.45);font-weight:700;font-size:14px;letter-spacing:.3em;color:#fff}
 
+/* ═════ LEGENDS: the invitation ═════ */
+#legends{display:flex;align-items:center;background:radial-gradient(60% 50% at 50% 38%,#24408f,transparent 100%),radial-gradient(80% 40% at 50% 104%,#4a2408,transparent 100%),var(--ink)}
+#legends .in{width:min(1200px,100% - 32px);margin:0 auto;padding:90px 0 70px;text-align:center}
+.lgfan{display:block;position:relative;height:min(68vw,54svh,520px);margin:0 auto 26px}
+.lgfan img{position:absolute;left:50%;top:9%;height:80%;aspect-ratio:5/7;border-radius:clamp(8px,1.4vw,16px);box-shadow:0 18px 46px rgba(0,0,0,.65);transform-origin:50% 118%;transform:translateX(-50%) rotate(var(--a))}
+#legends h2 .logo{font-size:clamp(30px,6vw,64px)}#legends h2 .gold{display:block;font-style:normal;font-size:clamp(62px,15vw,150px);line-height:.95}
+#legends .c1{margin-top:12px;font-weight:800;font-size:clamp(20px,3.4vw,36px);color:#fff;text-wrap:balance}#legends .c2{margin-top:6px;font-size:clamp(15px,2vw,20px);color:#ffe2a0;text-wrap:balance}
+#legends .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}#legends small{display:block;margin-top:18px;font-size:15px;color:var(--mute)}
+@media (min-width:700px) and (orientation:landscape){#legends .in{display:grid;grid-template-columns:1.1fr 1fr;column-gap:clamp(24px,5vw,80px);align-content:center;text-align:left}.lgfan{grid-row:1/6;width:100%;height:min(36vw,66svh);margin:0;align-self:center}#legends h2{align-self:end}#legends h2 .logo{font-size:clamp(26px,3.6vw,56px)}#legends h2 .gold{font-size:clamp(44px,6.6vw,112px)}#legends .ctas{justify-content:flex-start}}
+.lgnew{display:inline-flex;align-items:center;gap:10px;margin-top:34px;min-height:48px;padding:4px 18px 4px 6px;border-radius:14px;border:1px solid rgba(255,210,122,.6);background:rgba(3,5,15,.6);font-weight:700;font-size:15px;text-align:left;line-height:1.25}.lgnew img{height:52px;border-radius:4px}.lgnew b{display:block;color:#FFD27A}
+
 /* ═════ CREDITS ═════ */
 #credits{min-height:auto;text-align:center;padding:90px 18px calc(50px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.07)}
 #credits .logo{font-size:clamp(54px,10vw,100px)}
@@ -180,7 +191,7 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 
 <header class="top" id="top">
   <a class="brand logo" href="#home" aria-label="HOOPORIA">HOOPORIA<span class="tm">™</span></a>
-  <nav aria-label="Main"><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a href="#trailer" data-i="nTrailer">TRAILER</a><a href="#buy" data-i="nBuy">BUY</a></nav>
+  <nav aria-label="Main"><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a href="/legends/">LEGENDS</a><a href="#trailer" data-i="nTrailer">TRAILER</a><a href="#buy" data-i="nBuy">BUY</a></nav>
   <button class="chip" id="music" aria-pressed="false" data-i="music">♪ Music</button>
   <button class="chip" id="lang">Español</button>
 </header>
@@ -194,6 +205,7 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
   <div class="ped rv d2" data-i="ped">PLAY EVERY DAY.</div>
   <div class="ctas rv d3"><button class="btn chrome" id="heroTrailer" data-i="watch">▶ WATCH THE TRAILER</button><a class="btn line" href="#w1" data-i="explore">EXPLORE THE GAMES ↓</a></div>
   <div class="orbs rv d4"><a class="orb o-inf" href="#w1"><i></i>INFINITY</a><a class="orb o-pri" href="#w2"><i></i>PRISM</a><a class="orb o-pul" href="#w3"><i></i>PULSE</a></div>
+  <a class="lgnew rv d4" href="/legends/"><img src="/legends/invite-S.webp" alt=""><span><b>HOOPORIA™ LEGENDS</b><span data-i="lgC1"></span></span></a>
 </section>
 
 <section class="world" id="w1" data-s data-motif="inf">
@@ -235,11 +247,19 @@ ONE EXTRAORDINARY PRICE.</h2>
   <div class="shopf rv d4"><span data-i="shopF"></span><br><span class="adult" data-i="adult">FOR ADULTS 18+</span><br><button type="button" class="restore" id="restoreBtn" data-i="restore">Restore purchases</button></div>
 </div></section>
 
+<section id="legends" data-s><div class="in">
+  <a class="lgfan rv" href="/legends/" aria-hidden="true" tabindex="-1"><img src="/legends/invite-S.webp" alt="" loading="lazy" style="--a:-30deg"><img src="/legends/invite-H.webp" alt="" loading="lazy" style="--a:-10deg"><img src="/legends/invite-D.webp" alt="" loading="lazy" style="--a:10deg"><img src="/legends/invite-C.webp" alt="" loading="lazy" style="--a:30deg"></a>
+  <h2 class="rv d1"><span class="logo">HOOPORIA<span class="tm">™</span></span><span class="gold">LEGENDS</span></h2>
+  <div class="c1 rv d2" data-i="lgC1"></div><div class="c2 rv d2" data-i="lgC2"></div>
+  <div class="ctas rv d3"><a class="btn chrome" href="/legends/" data-i="lgGo"></a><a class="btn line" href="/legends/#arena" data-i="lgAr"></a></div>
+  <small class="rv d3" data-i="lgF"></small>
+</div></section>
+
 <section id="credits">
   <div class="logo">HOOPORIA<span class="tm">™</span></div>
   <div class="gold" style="margin-top:12px;font-size:clamp(18px,3vw,28px)" data-i="tag">BASKETBALL BEYOND THE COURT.</div>
   <div class="made" data-i="made">A GOSTAR DIGITAL PRODUCTION · CREATED IN PUERTO RICO FOR THE WORLD</div>
-  <div class="links"><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a href="#trailer" data-i="nTrailer">TRAILER</a><a href="/cinematic/terms.html" data-i="nTerms">TERMS</a><a href="/cinematic/privacy.html" data-i="nPrivacy">PRIVACY</a></div>
+  <div class="links"><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a href="/legends/">LEGENDS</a><a href="#trailer" data-i="nTrailer">TRAILER</a><a href="/cinematic/terms.html" data-i="nTerms">TERMS</a><a href="/cinematic/privacy.html" data-i="nPrivacy">PRIVACY</a></div>
   <small>HOOPORIA™ · GOSTAR DIGITAL™ · © 2026 Gostar Digital LLC · 18+</small>
 </section>
 </main>
@@ -260,6 +280,7 @@ var T={
   prom:[['FREE PREVIEW','Try every game first.'],['90 DAYS','Prepaid access. Unlimited play.'],['NO SUBSCRIPTIONS','No automatic renewal, ever.'],['YOUR RECORDS','Personal achievements only. No leaderboards.']],
   shop:[['INFINITY + PRISM + PULSE','THE COMPLETE TRILOGY','All three cinematic experiences. All of HOOPORIA.','$1.99']],
   once:'ONE TIME',tBuy:'GET ALL THREE GAMES · $1.99',tPlay:'PLAY NOW',tAgain:'WATCH AGAIN',best:'ALL THREE GAMES',launch:'AVAILABLE AT LAUNCH',buy:'BUY',own:'ACTIVE · PLAY',restore:'Restore purchases',shopF:'Taxes included · Prepaid access · No subscriptions · No automatic renewal · Access starts when your payment succeeds · Secure checkout by Stripe',adult:'FOR ADULTS 18+',
+  lgC1:'52 MASTERPIECES. ONE PASSION.',lgC2:'ADMIRE THE ART. EXPERIENCE THE COMPETITION.',lgGo:'ENTER THE GALLERY',lgAr:'THE ARENA',lgF:'Gallery free. Arena pass $1.99 for 90 days, separate from the trilogy.',
   soon:'AVAILABLE SOON',made:'A GOSTAR DIGITAL PRODUCTION · CREATED IN PUERTO RICO FOR THE WORLD'},
  es:{presents:'GOSTAR DIGITAL PRESENTA',enter:'ENTRAR',skip:'Saltar ›',nTrailer:'TRÁILER',nBuy:'COMPRAR',nTerms:'TÉRMINOS',nPrivacy:'PRIVACIDAD',music:'♪ Música',lang:'English',cvg:'VIDEOJUEGOS CINEMATOGRÁFICOS',tag:'BALONCESTO MÁS ALLÁ DE LA CANCHA.',ped:'JUEGA TODOS LOS DÍAS.',watch:'▶ VER EL TRÁILER',explore:'EXPLORA LOS JUEGOS ↓',
   w1k:'EXPERIENCIA UNO',w1u:'LA ARENA',w1d:'Una arena de noche bajo las luces. Balones numerados giran alrededor del centro de la cancha: encuéntralos en orden, y cada uno que encuentras es un swish.',w1l:['Balones que giran alrededor del centro de la cancha','Efectos SWISH, energía dorada y música de arena','Escoge de 10 a 40 balones y tu velocidad'],w1p:'▶ JUGAR INFINITY',
@@ -270,6 +291,7 @@ var T={
   prom:[['VISTA PREVIA GRATIS','Prueba cada juego primero.'],['90 DÍAS','Acceso prepagado. Juego ilimitado.'],['SIN SUSCRIPCIONES','Sin renovación automática, nunca.'],['TUS RÉCORDS','Solo logros personales. Sin tablas de posiciones.']],
   shop:[['INFINITY + PRISM + PULSE','LA TRILOGÍA COMPLETA','Las tres experiencias cinematográficas. Todo HOOPORIA.','$1.99']],
   once:'PAGO ÚNICO',tBuy:'COMPRAR LOS TRES JUEGOS · $1.99',tPlay:'JUGAR AHORA',tAgain:'VER OTRA VEZ',best:'LOS TRES JUEGOS',launch:'DISPONIBLE AL LANZAMIENTO',buy:'COMPRAR',own:'ACTIVO · JUGAR',restore:'Restaurar compras',shopF:'Impuestos incluidos · Acceso prepagado · Sin suscripciones · Sin renovación automática · El acceso comienza cuando tu pago se completa · Pago seguro con Stripe',adult:'PARA ADULTOS 18+',
+  lgC1:'52 OBRAS MAESTRAS. UNA PASIÓN.',lgC2:'ADMIRA EL ARTE. VIVE LA COMPETENCIA.',lgGo:'ENTRAR A LA GALERÍA',lgAr:'LA ARENA',lgF:'Galería gratis. Pase de la arena $1.99 por 90 días, aparte de la trilogía.',
   soon:'DISPONIBLE PRONTO',made:'UNA PRODUCCIÓN DE GOSTAR DIGITAL · CREADO EN PUERTO RICO PARA EL MUNDO'}};
 var lang='en';try{var sl=localStorage.getItem('rp-lang');lang=sl==='es'||sl==='en'?sl:((navigator.language||'').slice(0,2)==='es'?'es':'en')}catch(e){}
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
