@@ -7,5 +7,7 @@ Tests: tests/same-game.py (every line of code compared), tests/play.py (real gam
 
 Presentation (directives 2026-12-28 23:37, 23:39 and 23:50): GRAND OPENING -> BRUNO's HOW TO PLAY (audio ON) -> GAME SELECTION -> THE ARENA. `opening.html`, `opening.js`.
 Films: `film/` holds the web copies. Masters: branch masters/hooporia-grand-opening-2026-12-28 (approved portrait, unaltered; landscape made from it by land.py: no generation, no stretching; the soundtrack of both is the original track, bit for bit).
-BRUNO: 19 lines in two languages. 30 recorded for this game, 5 identical to eDOMINOS recordings and shared (VSAME), 3 still to record: im_capicu en and es, im_done es (monthly voice ceiling reached; about 203 credits).
-More tests: tests/journey.py (whole journey, one tap, sound rules on), tests/webkit.py (the same in Safari's engine), tests/voice.py.
+BRUNO: `voice/` holds his recordings, copied once from heybori.app with John Burgos's authorization of 2026-12-29 00:05 (SOURCES.txt, SHA256SUMS), and the game serves them itself. 35 of 38: MISSING.txt lists the 3 to be recorded on January 1, 2027.
+Sign: corrected to RISE TO THE CHALLENGE in both editions (sign.py, signfix.py on the masters branch); the original film is kept unaltered there.
+Lesson: the 4-second shot clock runs exactly as approved, but the next screen waits until BRUNO has finished his sentence (it used to cut him off).
+More tests: tests/real-voice.py (records what comes out of the loudspeaker and compares it with every original recording), tests/journey.py, tests/webkit.py, tests/voice.py.

@@ -2,7 +2,7 @@
 import functools, http.server, json, pathlib, re, shutil, subprocess, sys, threading, time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-R = pathlib.Path(__file__).resolve().parents[3] / 'dominoes'; T = pathlib.Path('/tmp/wk'); shutil.rmtree(T, ignore_errors=True); shutil.copytree(R, T / 'dominoes'); f = T / 'dominoes/index.html'; f.write_text(f.read_text().replace('https://heybori.app/', '/v/')); subprocess.run('ffmpeg -v error -y -f lavfi -i sine=440:duration=1.2 -ac 1 /tmp/tone.mp3', shell=True, check=True); got = []
+R = pathlib.Path(__file__).resolve().parents[3] / 'dominoes'; T = pathlib.Path('/tmp/wk'); shutil.rmtree(T, ignore_errors=True); shutil.copytree(R, T / 'dominoes'); f = T / 'dominoes/index.html'; f.write_text(f.read_text().replace('media/voice/', '/v/')); subprocess.run('ffmpeg -v error -y -f lavfi -i sine=440:duration=1.2 -ac 1 /tmp/tone.mp3', shell=True, check=True); got = []
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_GET(self):

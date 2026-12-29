@@ -593,7 +593,7 @@ function shotTick(dt){const el=$('shotClk');if(!G||!G.orbit||!G.def||G.imp){if(e
  if(G.over||G.paused)return;
  if(!shotLive()){G.sc=SHOT_MS}else{G.sc-=dt;if(G.sc<=0){shotViolation();G.sc=SHOT_MS}}
  const v=Math.max(0,G.sc)/1000;el.textContent=v.toFixed(1);el.classList.toggle('hot',shotLive()&&v<=1.5)}
-function shotViolation(){const t=Math.round(elapsed());G.log.push([t,-1,-1,'','S']);G.miss++;G.lock=t+foulMs();penalty('shot');render();if(G.tut)tutEvent('shot')}
+function shotViolation(){const t=Math.round(elapsed());G.log.push([t,-1,-1,'','S']);G.miss++;G.lock=t+foulMs();penalty('shot');render();if(G.tut){const g=G,w=()=>{if(G!==g)return;if(tutAudioOn()&&TA.src&&!TA.paused&&!TA.ended&&!TA.error)return requestAnimationFrame(w);tutEvent('shot')};w()}}
 const TEMPOS=[60,90,120],GRACE_MS=450,HOLD_MS=250,TOUCH={slot:-1,t:-1e9};
 addEventListener('pointerdown',e=>{const s=e.target&&e.target.closest&&e.target.closest('#meHand .slot');TOUCH.slot=s&&G&&!locked()?+s.dataset.i:-1;TOUCH.t=performance.now()},true);for(const e of ['pointerup','pointercancel'])addEventListener(e,()=>{TOUCH.slot=-1},true);
 const practiceBpm=()=>{const v=LS.get('hoopdom.bpm');return TEMPOS.includes(v)?v:60};
@@ -704,7 +704,7 @@ const TSTEPS=[{k:'im_intro'},{k:'im_arena',hi:'layout'},{k:'im_match',only:0,on:
 const CZA={en:{},es:{}},CZW={};
 function czVoiceLoad(){const L=tutL();if(!VOICE||!tutAudioOn()||!tutVoice())return;
  try{if(TA.src){const us=TA.src;TA.muted=true;const p=TA.play();if(p&&p.then)p.then(()=>{if(TA.src===us)TA.pause();TA.muted=false}).catch(()=>{TA.muted=false});else TA.muted=false}}catch{TA.muted=false}
-for(const k of TSTEPS.map(s=>s.k).concat(['im_done']))CZA[L][k]=(VSAME.includes(k+'-'+L)?VOICE.replace('hooporia','edominos'):VOICE)+k.toLowerCase()+'-'+L+'.mp3'}
+for(const k of TSTEPS.map(s=>s.k).concat(['im_done']))CZA[L][k]=VOICE+k.toLowerCase()+'-'+L+'.mp3'}
 let TUT=null;const TA=new Audio();TA.preload='auto';
 function tutAudioOn(){return LS.get('hoopdom.tutAudio')!==false}
 let TSRC='';
@@ -775,7 +775,7 @@ $('howBtn').onclick=()=>howMenu();$('trainBtn').onclick=()=>goStart('train');$('
 $('tutRead').onclick=()=>{tutQuit();howTo()};$('tutNext').onclick=()=>{if(TUT&&!TSTEPS[TUT.n].on&&!$('tutNext').disabled)tutStep(TUT.n+1)};$('tutHome').onclick=tutQuit;
 $('tutAudio').onclick=()=>{const on=!tutAudioOn();LS.set('hoopdom.tutAudio',on);$('tutAudio').textContent=on?'🔊 ON':'🔇 OFF';if(!on){try{TA.pause()}catch{}$('tutHear').hidden=true;if(TUT&&!TUT.said)tutReadLater(TUT.n)}else if(TUT)tutSay(TSTEPS[TUT.n].k)};
 $('tutHear').onclick=()=>{if(!tutAudioOn()){LS.set('hoopdom.tutAudio',true);$('tutAudio').textContent='🔊 ON'}tutPlay()};
-const VOICE="https://heybori.app/bruno-hooporia/audio/",VSAME=['im_modes-es','im_chiva-en','im_chiva-es','im_conquer-en','im_conquer-es'];
+const VOICE="media/voice/";
 if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.CARDSAPP={czCelebrate,TSTEPS,TEMPOS,subTick,beatEligible,beatPick,modeBpm,domCard,arenaView,capicu,sigState:()=>({loaded:!!SIGBUF,plays:SIGN}),tutorial,howTo,TA,foulMs,ORB,orbitFit,bestKey,get TUT(){return TUT},get G(){return G},T,LES,locked,startRules:(code,variant)=>{start('champ',code,variant)},playable,normCode,fmtT,stalemate,champRules,loadOfficial,API,ENGINE};
 apply();
 const EDS={push(){},on(){}};
