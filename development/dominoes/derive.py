@@ -18,7 +18,7 @@ sub('placeholder="ED-XXXX-XX"', 'placeholder="HB-XXXX-XX"'); sub("replace(/^ED(?
 h = 2166136261
 for ch in 'EDOMINOS-TUTORIAL': h = ((h ^ ord(ch)) * 16777619) & 0xffffffff
 sub("hash('EDOMINOS-TUTORIAL')", str(h)); sub("'EDOMINOS-DEAL-DAILY-'", "'HOOPORIA-DEAL-DAILY-'"); sub("'EDOMINOS-DEAL-CHAMP-'", "'HOOPORIA-DEAL-CHAMP-'"); sub("'EDOMINOS-DAILY-'", "'HOOPORIA-DAILY-'"); sub("'EDOMINOS-CHAMP-'", "'HOOPORIA-CHAMP-'")   # the lesson plays exactly the approved deal; daily and shared deals are HOOPORIA's own
-sub("const API='https://edominos-championships.onrender.com/';", "const API='';")                                                    # official championships: a later phase
+sub("const API='https://edominos-championships.onrender.com/';", "const API=" + json.dumps('' if EVAL else 'https://reaxific-championships-c814.onrender.com/hooporia') + ";")   # the live championship service; HOOPORIA has its own schema, players and records there (directive 29 Dec 2026, 06:52)
 # ---- BRUNO™: his recordings, one file per line, recorded once, copied into voice/ and served by the game itself
 cut("const LESSON_API=", "\n", "const VOICE=" + json.dumps('media/voice/') + ";") if 'const LESSON_API=' in s else None
 i = s.index("const keys=TSTEPS.map(s=>s.k).concat(['im_done']);"); j = s.index("\nlet TUT=null;", i); s = s[:i] + "for(const k of TSTEPS.map(s=>s.k).concat(['im_done']))CZA[L][k]=VOICE+k.toLowerCase()+'-'+L+'.mp3'}" + s[j:]; sub("if(!tutAudioOn()||!tutVoice())return;", "if(!VOICE||!tutAudioOn()||!tutVoice())return;"); assert 'LESSON_API' not in s

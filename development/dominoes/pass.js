@@ -2,6 +2,8 @@
 (()=>{const S=window.GostarStore;if(!S)return;
  const free=(m)=>m==='practice'&&(LS.get('hoopdom.bpm',60)||60)===60,own=()=>S.owns('dominoes'),ng=newGame;
  newGame=function(m,...a){if(own()||free(m)||START_ROUND===2)return ng(m,...a);try{doc.fullscreenElement&&doc.exitFullscreen().catch(()=>{})}catch{}$('results').hidden=true;$('game').hidden=true;$('start').hidden=false;showBests();S.open('dominoes')};
+ // an official attempt is never spent without the pass: the offer comes before the server is asked
+ doc.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-oe],#chrGo');if(!b||own())return;e.preventDefault();e.stopImmediatePropagation();$('chRules').hidden=true;$('start').hidden=false;S.open('dominoes')},true);
  const y=doc.createElement('style');y.textContent='#gsBadge{justify-self:center;text-align:center}#gsBadge button{min-height:48px;padding:0 24px;border-radius:999px;border:1px solid rgba(240,181,69,.7);background:rgba(240,181,69,.12);color:#ffd27a;font:700 15px/1.2 inherit;font-family:inherit;letter-spacing:.06em;cursor:pointer}#gsBadge button:disabled{border-color:rgba(255,255,255,.2);background:none;color:#dbe5fb;cursor:default}#gsFree{text-align:center;max-width:34em;justify-self:center}';doc.head.appendChild(y);
  const b=doc.createElement('div');b.id='gsBadge';$('fan').before(b);S.badge(b,'dominoes');const n=doc.createElement('div');n.className='small';n.id='gsFree';b.after(n);
  const w=()=>{n.textContent=own()?'':lang==='es'?'GRATIS: la ceremonia, la lección de BRUNO™ y PRÁCTICA a 60 BPM. Con el pase: 90 y 120 BPM, SOLO, RETO DIARIO y CAMPEONATO.':'FREE: the ceremony, BRUNO™\'s lesson and PRACTICE at 60 BPM. With the pass: 90 and 120 BPM, SOLO, DAILY CHALLENGE and CHAMPIONSHIP.';n.hidden=own()};

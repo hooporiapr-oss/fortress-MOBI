@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#03050f">
 <title>THE WORLD OF HOOPORIA™ · One World. One Passion.</title>
-<meta name="description" content="HOOPORIA™ — cinematic basketball video gaming by Gostar Digital. Play the trilogy INFINITY, PRISM and PULSE. Compete in BASKETBALL DOMINOES and THE FOUR. Five games, 90 days, $1.99.">
+<meta name="description" content="HOOPORIA™ — cinematic basketball video gaming by Gostar Digital. PLAY the trilogy INFINITY, PRISM and PULSE. COMPETE in BASKETBALL DOMINOES and THE FOUR. DISCOVER the LEGENDS art gallery. Four premium games, 90 days, $1.99.">
 <style>
 /* HOOPORIA™ — the cinematic basketball destination.
    Identity: a night arena. Deep navy, stadium lights, gold energy and chrome-gold type;
@@ -102,7 +102,7 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 #w1{--bg:#0a0705;--c:#FFB000;--grad:linear-gradient(180deg,#fff3d6,#FFD27A 40%,#FF9A1A 72%,#b3460a)}
 #w2{--bg:#08060f;--c:#FFD700;--grad:linear-gradient(180deg,#ffffff,#fff3c0 30%,#FFD700 60%,#e08a10)}
 #w3{--bg:#04071a;--c:#7fb2ff;--grad:linear-gradient(180deg,#ffffff,#e8ecf6 30%,#FFD27A 62%,#FF9A1A)}
-/* ═════ TWO EXPERIENCES, ONE ARENA: gold and night for play; ember and black for competition ═════ */
+/* ═════ THREE GATEWAYS, ONE UNIVERSE: gold and night to PLAY; ember to COMPETE; the violet of myth to DISCOVER ═════ */
 @font-face{font-family:"Anton";src:url(/arena/anton.woff2) format("woff2");font-display:swap}
 .big{font-family:"Anton","Avenir Next Condensed",Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.06;text-transform:uppercase}
 .play-c{background:linear-gradient(180deg,#fff,#fff3d6 40%,#FFD27A 75%,#FF9A1A);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -111,17 +111,19 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 #home .of{font-size:clamp(13px,1.7vw,18px);font-weight:700;letter-spacing:.42em;text-indent:.42em;color:#fff}
 #home .logo{font-size:clamp(48px,15vw,176px);margin-top:8px}
 #home .hl{margin-top:12px;font-size:clamp(23px,4vw,46px)}
-.doors{flex:1;display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:clamp(20px,4vh,40px);min-height:min(54svh,560px)}
-.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;text-align:left;padding:28px clamp(18px,4vw,64px) clamp(24px,5vh,56px);isolation:isolate}
-.door.b{clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);margin-left:-4.5%;padding-left:calc(clamp(18px,4vw,64px) + 4.5%)}
-.door img,.door video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 6s ease-out}
-.door.a img,.door.a video{object-position:100% 50%}
-.door:hover img,.door:hover video{transform:scale(1.04)}
-.door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,5,15,.7) 0%,rgba(3,5,15,.36) 42%,transparent 72%),linear-gradient(0deg,rgba(3,5,15,.96) 0%,rgba(3,5,15,.62) 38%,rgba(3,5,15,.05) 75%),linear-gradient(180deg,#03050f 0%,transparent 22%)}
-.door.b::after{background:linear-gradient(0deg,rgba(14,3,0,.97) 0%,rgba(20,5,0,.62) 38%,rgba(10,3,0,.05) 75%),linear-gradient(180deg,#03050f 0%,transparent 22%)}
-.door .big{font-size:clamp(32px,4.5vw,72px)}.door .names{margin-top:10px;font-weight:700;font-size:clamp(14px,1.3vw,18px);letter-spacing:.08em;color:#fff}
-.door .go{align-self:flex-start;margin-top:16px;min-height:48px;padding:0 24px;font-size:15px}
+.myth-c{background:linear-gradient(180deg,#fff,#f0e4ff 36%,#c3a2ff 72%,#8a5be0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.doors{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-top:clamp(18px,3.4vh,36px);min-height:min(56svh,580px)}
+.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;text-align:left;padding:24px clamp(18px,3vw,52px) clamp(24px,5vh,54px);isolation:isolate}
+.door.b,.door.c{clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);margin-left:-3.2vw;padding-left:calc(clamp(18px,3vw,52px) + 3.2vw)}
+.door>img,.door>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 6s ease-out}.door.a>img,.door.a>video{object-position:100% 50%}
+.door:hover>img,.door:hover>video{transform:scale(1.04)}
+.door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,5,15,.66) 0%,rgba(3,5,15,.3) 44%,transparent 74%),linear-gradient(0deg,rgba(3,5,15,.95) 0%,rgba(3,5,15,.5) 34%,transparent 66%),linear-gradient(180deg,#03050f 0%,transparent 20%)}
+.door.b::after{background:linear-gradient(0deg,rgba(14,3,0,.96) 0%,rgba(20,5,0,.5) 34%,transparent 66%),linear-gradient(180deg,#03050f 0%,transparent 20%)}
+.door.c{background:radial-gradient(ellipse at 60% 45%,#4a2d92,#1a0d3c 55%,#0a0518)}.door.c::after{background:linear-gradient(0deg,rgba(9,4,22,.97) 0%,rgba(12,6,30,.55) 32%,transparent 58%),linear-gradient(180deg,#03050f 0%,transparent 16%)}
+.door .fan{position:absolute;z-index:-2;left:12%;right:5%;top:8%;display:flex;justify-content:center}.door .fan img{width:32%;margin:0 -4.4%;border-radius:5%/3.6%;box-shadow:0 14px 34px rgba(0,0,0,.55)}.door .fan img:nth-child(1){transform:rotate(-8deg) translateY(9%)}.door .fan img:nth-child(2){transform:rotate(-2.6deg)}.door .fan img:nth-child(3){transform:rotate(2.6deg)}.door .fan img:nth-child(4){transform:rotate(8deg) translateY(9%)}
+.door .big{font-size:clamp(54px,7.2vw,118px);line-height:1}.door .names{margin-top:8px;font-weight:700;font-size:clamp(15px,1.25vw,19px);letter-spacing:.03em;line-height:1.35;color:#fff}
 .btn.ember{color:#fff;background:linear-gradient(180deg,#ff8a3a,#e0400f 60%,#a82405);box-shadow:0 0 0 1px rgba(255,200,160,.5),0 12px 40px rgba(255,80,20,.35)}
+.btn.myth{color:#160a33;background:linear-gradient(180deg,#fff,#dcc8ff 50%,#a77cf5);box-shadow:0 12px 40px rgba(150,100,255,.35)}
 /* chapters */
 .chapter{min-height:auto;padding:clamp(80px,14vh,150px) 18px clamp(30px,6vh,60px);text-align:center;background:var(--ink)}
 .chapter .big{font-size:clamp(46px,9vw,150px);text-wrap:balance}
@@ -148,13 +150,22 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 .quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:center}
 .stage .quad .cup{left:auto!important;inset:auto;width:auto!important;margin:0;z-index:0}.stage .quad .cup::after{display:none}.quad .cup{grid-column:2/4;grid-row:1/3;border-radius:22px;overflow:hidden;aspect-ratio:9/16;position:relative;box-shadow:0 0 0 2px #FFC21A,0 0 80px rgba(255,194,26,.35)}.quad .cup video,.quad .cup img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .quad figure{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:9/16;box-shadow:0 0 0 1.5px var(--k),0 0 34px color-mix(in srgb,var(--k) 35%,transparent)}.quad figure img{width:100%;height:100%;object-fit:cover}
+/* DISCOVER: the LEGENDS art gallery */
+#discover{background:radial-gradient(ellipse at 50% 100%,#3a2272,#150a30 54%,var(--ink) 82%)}
+#w6{min-height:auto;padding:0 0 clamp(80px,13vh,150px);background:radial-gradient(ellipse at 50% 0%,#3a2272,#130a2a 48%,var(--ink) 84%);text-align:center}
+#w6 .hall{display:flex;justify-content:center;width:min(1180px,100% - 24px);margin:0 auto;padding-top:34px}#w6 .hall a{flex:0 1 27%;margin:0 -1.2%;border-radius:4.5%/3.2%;box-shadow:0 24px 60px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.8,.2,1)}#w6 .hall img{width:100%;height:auto;border-radius:inherit}
+#w6 .hall a:nth-child(1){transform:rotate(-6deg) translateY(6%)}#w6 .hall a:nth-child(2){transform:rotate(-2deg)}#w6 .hall a:nth-child(3){transform:rotate(2deg)}#w6 .hall a:nth-child(4){transform:rotate(6deg) translateY(6%)}#w6 .hall a:hover{transform:translateY(-2%) scale(1.04);z-index:2}
+#w6 h3{margin-top:clamp(44px,7vh,80px);font-size:clamp(64px,11vw,170px)}#w6 .d2{margin:14px auto 0;max-width:680px;padding:0 18px;font-size:clamp(18px,1.8vw,22px);color:#ddd2f2}#w6 .univ{margin-top:10px;padding:0 16px;font-weight:800;font-size:clamp(16px,2.2vw,28px);letter-spacing:.04em;color:#FFD27A;text-wrap:balance}
+#w6 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 16px 0}#w6 .fr{margin-top:16px;font-size:16px;color:#cbbde9}
+@media (max-width:820px){#w6 .hall{display:grid;grid-template-columns:1fr 1fr;gap:12px}#w6 .hall a,#w6 .hall a:nth-child(n){transform:none;margin:0}#w6 .row .btn{width:100%}}
+#free{margin-top:22px;font-size:17px;color:#e3e1ee;line-height:1.7}#free a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:6px 2px}
 #pass5{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}#pass5 a{min-height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;letter-spacing:.06em;border:1px solid rgba(255,210,122,.55);color:#ffe9c0;background:rgba(255,190,60,.08)}#pass5 a.cp{border-color:rgba(255,122,42,.7);color:#ffd2b5;background:rgba(255,100,30,.12)}
 #buy .old{margin:18px auto 0;max-width:620px;font-size:16px;color:#cfd6ea}
 .fin{margin-top:16px;font-weight:800;font-size:clamp(16px,2.4vw,26px);letter-spacing:.08em;color:#fff}
 .top .passb{background:linear-gradient(180deg,#FFE27A,#FFB000 50%,#e0700c);color:#1a0f02;border:0;font-weight:800;display:inline-flex;align-items:center}
 @media (max-width:640px){.top{gap:6px}.top .brand{font-size:20px}.top .chip{padding:0 13px;font-size:14px}.top #music{font-size:0;width:46px;padding:0}.top #music::before{content:"♪";font-size:18px}.top #music[aria-pressed=true]::before{content:"♪✓";font-size:15px}.top #lang{font-size:0;width:46px;padding:0}.top #lang::before{content:attr(data-s);font-size:15px}}
-@media (max-width:820px) and (orientation:portrait){.doors{grid-template-columns:1fr;grid-template-rows:1fr 1fr;min-height:560px}.door{padding:18px 20px 24px;min-height:280px}.door.b{clip-path:polygon(0 8%,100% 0,100% 100%,0 100%);margin:-22px 0 0;padding-left:20px}.door .big{font-size:clamp(34px,10.4vw,64px)}}
-@media (max-width:1000px) and (orientation:landscape) and (max-height:500px){#home{padding-top:64px}#home .logo{font-size:60px}.doors{min-height:230px}.door .big{font-size:28px}}
+@media (max-width:820px) and (orientation:portrait){.doors{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);min-height:600px}.door{padding:14px 20px 20px;min-height:200px}.door.b,.door.c{clip-path:polygon(0 9%,100% 0,100% 100%,0 100%);margin:-18px 0 0;padding-left:20px}.door .big{font-size:clamp(50px,15vw,92px)}.door .fan{left:34%;right:-3%;top:13%}.door .fan img{width:36%;margin:0 -5.4%}.door.c::after{background:linear-gradient(90deg,rgba(12,6,30,.9) 0%,rgba(12,6,30,.4) 48%,transparent 72%),linear-gradient(0deg,rgba(9,4,22,.8) 0%,transparent 46%)}}
+@media (max-width:1000px) and (orientation:landscape) and (max-height:500px){#home{padding-top:64px}#home .logo{font-size:60px}.doors{min-height:230px}.door .big{font-size:44px}}
 @media (max-aspect-ratio:1/1),(max-width:820px){
   .world{display:block}
   .world .lens{position:relative;width:100%;height:auto;aspect-ratio:16/10;clip-path:polygon(0 0,100% 0,100% 86%,0 100%);margin-top:calc(70px + env(safe-area-inset-top))}
@@ -237,7 +248,7 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 
 <header class="top" id="top">
   <a class="brand logo" href="#home" aria-label="HOOPORIA">HOOPORIA<span class="tm">™</span></a>
-  <nav aria-label="Main"><a href="#play" data-i="nPlay">PLAY</a><a href="#compete" data-i="nComp">COMPETE</a><a href="#trailer" data-i="nTrailer">TRAILER</a></nav>
+  <nav aria-label="Main"><a href="#play" data-i="nPlay">PLAY</a><a href="#compete" data-i="nComp">COMPETE</a><a href="#discover" data-i="dDisc">DISCOVER</a><a href="#trailer" data-i="nTrailer">TRAILER</a></nav>
   <a class="chip passb" href="#buy" data-i="nBuy">PASS $1.99</a>
   <button class="chip" id="music" aria-pressed="false" data-i="music" aria-label="Music">♪ Music</button>
   <button class="chip" id="lang" data-s="ES">Español</button>
@@ -249,8 +260,9 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
   <h1 class="logo rv d1">HOOPORIA<span class="tm">™</span></h1>
   <div class="hl gold rv d2" data-i="one">ONE WORLD. ONE PASSION.</div>
   <div class="doors rv d3">
-    <a class="door a" href="#play"><img src="media/world-infinity.webp" alt=""><video muted playsinline loop preload="none" data-hero="media/world-infinity.mp4"></video><span class="big play-c" data-i="recT">The recreational experience</span><span class="names">INFINITY, PRISM, PULSE</span><span class="btn chrome go" data-i="dPlay">PLAY</span></a>
-    <a class="door b" href="#compete"><img src="media/world-dominoes-landscape.webp" alt=""><video muted playsinline loop preload="none" data-hero="media/world-dominoes-landscape.mp4"></video><span class="big comp-c" data-i="comT">The competitive experience</span><span class="names">BASKETBALL DOMINOES, THE FOUR</span><span class="btn ember go" data-i="dComp">COMPETE</span></a>
+    <a class="door a" href="#play"><img src="media/world-infinity.webp" alt=""><video muted playsinline loop preload="none" data-hero="media/world-infinity.mp4"></video><span class="big play-c" data-i="dPlay">PLAY</span><span class="names">INFINITY<br>PRISM<br>PULSE</span></a>
+    <a class="door b" href="#compete"><img src="media/world-dominoes-landscape.webp" alt=""><video muted playsinline loop preload="none" data-hero="media/world-dominoes-landscape.mp4"></video><span class="big comp-c" data-i="dComp">COMPETE</span><span class="names">BASKETBALL DOMINOES<br>THE FOUR</span></a>
+    <a class="door c" href="#discover"><span class="fan"><img src="/legends/thumb/KS.b8e959383f.webp" alt=""><img src="/legends/thumb/KH.79ecc1a97c.webp" alt=""><img src="/legends/thumb/KD.45ccd4562b.webp" alt=""><img src="/legends/thumb/KC.07f0629f4d.webp" alt=""></span><span class="big myth-c" data-i="dDisc">DISCOVER</span><span class="names" data-i="dLeg">LEGENDS ART GALLERY</span></a>
   </div>
 </section>
 
@@ -298,12 +310,20 @@ section{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
   <button class="tx" type="button" id="tClose" aria-label="Close">×</button>
 </div>
 
+<section class="chapter" id="discover" data-s><h2 class="big myth-c rv" data-i="legT">The Legends experience</h2><p class="rv d1" data-i="legP"></p></section>
+<section id="w6" data-s data-motif="leg">
+  <div class="hall rv"><a href="/legends/#S"><img src="/legends/cards/KS.cad9ca91ac.webp" width="480" height="672" alt="" loading="lazy"></a><a href="/legends/#H"><img src="/legends/cards/KH.ca25a1b1a7.webp" width="480" height="672" alt="" loading="lazy"></a><a href="/legends/#D"><img src="/legends/cards/KD.c042bad48d.webp" width="480" height="672" alt="" loading="lazy"></a><a href="/legends/#C"><img src="/legends/cards/KC.78c5a5f028.webp" width="480" height="672" alt="" loading="lazy"></a></div>
+  <h3 class="big myth-c rv d1">LEGENDS</h3><div class="univ rv d1" data-i="univ">52 LEGENDS. FOUR KINGDOMS. ONE UNIVERSE.</div><p class="d2 rv d2" data-i="w6d"></p>
+  <div class="row rv d3"><a class="btn myth" href="/legends/" data-go data-i="w6p">ENTER THE GALLERY</a><a class="btn line" href="/legends/#stories" data-i="w6s">THE 52 STORIES</a></div><p class="fr rv d4" data-i="w6f"></p>
+</section>
+
 <section id="buy" data-s><div class="in">
   <div class="k rv" data-i="buyK">ONE COMPLETE ACCESS PASS</div>
-  <h2 class="rv d1" data-i="buyH">FIVE GAMES. 90 DAYS.
-$1.99.</h2>
+  <h2 class="rv d1" data-i="buyH">FOUR PREMIUM GAMES.
+90 DAYS. $1.99.</h2>
   <p class="lead rv d2" data-i="buyL"></p>
-  <div id="pass5" class="rv d2"><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a class="cp" href="#w4">BASKETBALL DOMINOES</a><a class="cp" href="#w5">THE FOUR</a></div>
+  <div id="pass5" class="rv d2"><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a class="cp" href="#w4">BASKETBALL DOMINOES</a></div>
+  <p id="free" class="rv d2"><span data-i="free"></span><br><a href="#w5">THE FOUR</a> <span aria-hidden="true">·</span> <a href="#w6" data-i="freeL">THE LEGENDS GALLERY</a></p>
   <div class="promises rv d3" id="promises"></div>
   <div class="shop rv d4" id="shop"></div>
   <p class="old rv d4" data-i="old"></p>
@@ -313,9 +333,9 @@ $1.99.</h2>
 <section id="credits">
   <div class="logo">HOOPORIA<span class="tm">™</span></div>
   <div class="gold" style="margin-top:12px;font-size:clamp(22px,4vw,40px)" data-i="one">ONE WORLD. ONE PASSION.</div>
-  <div class="fin" data-i="pcb">PLAY. COMPETE. BECOME A CHAMPION.</div>
+  <div class="fin" data-i="pcd">PLAY. COMPETE. DISCOVER.</div>
   <div class="made" data-i="made">A GOSTAR DIGITAL PRODUCTION · CREATED IN PUERTO RICO FOR THE WORLD</div>
-  <div class="links"><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a href="#w4">BASKETBALL DOMINOES</a><a href="#w5">THE FOUR</a><a href="#trailer" data-i="nTrailer">TRAILER</a><a href="/cinematic/terms.html" data-i="nTerms">TERMS</a><a href="/cinematic/privacy.html" data-i="nPrivacy">PRIVACY</a></div>
+  <div class="links"><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a href="#w4">BASKETBALL DOMINOES</a><a href="#w5">THE FOUR</a><a href="/legends/">LEGENDS</a><a href="#trailer" data-i="nTrailer">TRAILER</a><a href="/cinematic/terms.html" data-i="nTerms">TERMS</a><a href="/cinematic/privacy.html" data-i="nPrivacy">PRIVACY</a></div>
   <small>HOOPORIA™ · GOSTAR DIGITAL™ · © 2026 Gostar Digital LLC · 18+</small>
 </section>
 </main>
@@ -327,29 +347,29 @@ $1.99.</h2>
 'use strict';
 var $=function(id){return document.getElementById(id)},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var T={
- en:{presents:'GOSTAR DIGITAL PRESENTS',enter:'ENTER',skip:'Skip ›',nTrailer:'TRAILER',nBuy:'PASS $1.99',nPlay:'PLAY',nComp:'COMPETE',worldOf:'THE WORLD OF',one:'ONE WORLD. ONE PASSION.',pcb:'PLAY. COMPETE. BECOME A CHAMPION.',recT:'The recreational experience',comT:'The competitive experience',dPlay:'PLAY',dComp:'COMPETE',recP:'The complete trilogy. Three cinematic basketball games to focus, to unwind and to feel the rhythm, at your own pace.',comP:'The clock is running. Two championship games of speed, memory and nerve, where every second and every point count.',nTerms:'TERMS',nPrivacy:'PRIVACY',music:'♪ Music',lang:'Español',cvg:'CINEMATIC VIDEO GAMING',tag:'BASKETBALL BEYOND THE COURT.',ped:'PLAY EVERY DAY.',watch:'▶ WATCH THE TRAILER',explore:'EXPLORE THE GAMES ↓',
+ en:{presents:'GOSTAR DIGITAL PRESENTS',enter:'ENTER',skip:'Skip ›',nTrailer:'TRAILER',nBuy:'PASS $1.99',nPlay:'PLAY',nComp:'COMPETE',worldOf:'THE WORLD OF',one:'ONE WORLD. ONE PASSION.',pcb:'PLAY. COMPETE. BECOME A CHAMPION.',recT:'The recreational experience',comT:'The competitive experience',dPlay:'PLAY',dComp:'COMPETE',dDisc:'DISCOVER',dLeg:'LEGENDS ART GALLERY',legT:'The Legends experience',legP:'Before the games, there were the legends. Walk through a free gallery of 52 original masterpieces.',univ:'52 LEGENDS. FOUR KINGDOMS. ONE UNIVERSE.',w6d:'Spades, Hearts, Diamonds and Clubs. Four mythological kingdoms, every work on the full screen.',w6p:'ENTER THE GALLERY',w6s:'THE 52 STORIES',w6f:'Free for everyone. A new cinematic story will premiere every Friday.',recP:'The complete trilogy. Three cinematic basketball games to focus, to unwind and to feel the rhythm, at your own pace.',comP:'The clock is running. Two championship games of speed, memory and nerve, where every second and every point count.',nTerms:'TERMS',nPrivacy:'PRIVACY',music:'♪ Music',lang:'Español',cvg:'CINEMATIC VIDEO GAMING',tag:'BASKETBALL BEYOND THE COURT.',ped:'PLAY EVERY DAY.',watch:'▶ WATCH THE TRAILER',explore:'EXPLORE THE GAMES ↓',
   w1k:'EXPERIENCE ONE',w1u:'THE ARENA',w1d:'A night arena under the lights. Numbered basketballs orbit center court — find them in order, and every one you find is a swish.',w1l:['Basketballs that orbit center court','SWISH effects, golden energy and an arena score','Choose 10 to 40 balls and your speed'],w1p:'▶ PLAY INFINITY',
   w2k:'EXPERIENCE TWO',w2u:'THE ART OF PATTERN RECOGNITION',w2d:'Fifty basketballs under the arena lights on larger screens, twenty-five on phones. A pattern lights up in championship gold, then returns with exactly one ball changed. When the arena goes dark, find it, and the arena answers with a SWISH and the roar of the crowd.',w2l:['The Original · The Echo · The Recognition · The Revelation','Patterns that grow with every Ascension','Practice mode and personal achievements in the Trophy Room'],w2p:'▶ PLAY PRISM',
   w3k:'EXPERIENCE THREE',w3u:'BASKETBALL MEETS RHYTHM',w3d:'Eight numbered basketballs around a bouncing center ball. Hear the call, answer it ball by ball on the beat, and the arena anthem builds as you play.',w3l:['Rhythm is the game: 60, 90 or 120 BPM','Bounce, sneakers, bass, horns and the crowd join in','Twelve rounds to the BUZZER BEATER'],w3p:'▶ PLAY PULSE',
-  w4u:'ARE YOU READY?',w4d:'Twenty-eight dominoes. Two numbered basketballs on each one. Match a number at center court, on the beat, against the clock. Then take THE FINAL SHOT™.',w4s:[['The Grand Opening Ceremony','The lights go up and the arena is yours.'],['HOW TO PLAY with BRUNO™','An interactive lesson. He speaks, you play.'],['Training','Three speeds: 60, 90 or 120 BPM.'],['The fastest time wins','SOLO, DAILY CHALLENGE and CHAMPIONSHIP.']],w4i:'Included in the complete pass. Not sold separately.',w4p:'▶ ENTER THE ARENA',
-  w5u:'FOUR CHALLENGES. ONE CHAMPION.',w5d:'THE RECALL. THE RECOGNITION. THE REPLAY. THE FORTRESS. Sixty seconds in each arena, one total, one trophy.',w5p:'▶ PLAY THE FOUR',w5r:'PRACTICE RANKINGS',w5i:'Opens at HOOPORIA.MOBI, where it is free to play.',
+  w4u:'ARE YOU READY?',w4d:'Twenty-eight dominoes. Two numbered basketballs on each one. Match a number at center court, on the beat, against the clock. Then take THE FINAL SHOT™.',w4s:[['The Grand Opening Ceremony','The lights go up and the arena is yours.'],['HOW TO PLAY with BRUNO™','An interactive lesson. He speaks, you play.'],['Training','Three speeds: 60, 90 or 120 BPM.'],['The fastest time wins','Official daily and weekly rankings, every result verified.']],w4i:'Included in the complete pass. Not sold separately.',w4p:'▶ ENTER THE ARENA',
+  w5u:'FOUR CHALLENGES. ONE CHAMPION.',w5d:'THE RECALL. THE RECOGNITION. THE REPLAY. THE FORTRESS. Sixty seconds in each arena, one total, one trophy.',w5p:'▶ PLAY THE FOUR',w5r:'PRACTICE RANKINGS',w5i:'Free for everyone at HOOPORIA.MOBI.',
   trK:'OFFICIAL TRAILER ▶',trH:'BEYOND THE GAME. BEYOND IMAGINATION.',
-  buyK:'ONE COMPLETE ACCESS PASS',buyH:'FIVE GAMES. 90 DAYS.\n$1.99.',buyL:'One payment opens the whole world of HOOPORIA, for play and for competition.',old:'Already have a HOOPORIA pass? It opens the complete collection until its original end date, at no additional charge.',per90:'90-DAY ACCESS',until:'Access until',
+  buyK:'ONE COMPLETE ACCESS PASS',buyH:'FOUR PREMIUM GAMES.\n90 DAYS. $1.99.',buyL:'One payment opens them all.',free:'Free for everyone:',freeL:'THE LEGENDS GALLERY',pcd:'PLAY. COMPETE. DISCOVER.',old:'Already have a HOOPORIA pass? It opens BASKETBALL DOMINOES until its original end date, at no additional charge.',per90:'90-DAY ACCESS',until:'Access until',
   prom:[['ONE PAYMENT','$1.99, taxes included.'],['90 DAYS','Unlimited play from the moment you pay.'],['NO SUBSCRIPTION','No automatic renewal, ever.'],['ONE COLLECTION','No separate game purchases.']],
-  shop:[['HOOPORIA™','THE COMPLETE COLLECTION','INFINITY, PRISM, PULSE, BASKETBALL DOMINOES and THE FOUR.','$1.99']],
-  once:'ONE TIME',tBuy:'GET ALL FIVE GAMES · $1.99',tPlay:'PLAY NOW',tAgain:'WATCH AGAIN',best:'ALL FIVE GAMES',launch:'AVAILABLE AT LAUNCH',buy:'BUY',own:'ACTIVE · PLAY',restore:'Restore purchases',shopF:'Taxes included · Prepaid access · No subscriptions · No automatic renewal · Access starts when your payment succeeds · Secure checkout by Stripe',adult:'FOR ADULTS 18+',
+  shop:[['HOOPORIA™','THE COMPLETE COLLECTION','INFINITY, PRISM, PULSE and BASKETBALL DOMINOES.','$1.99']],
+  once:'ONE TIME',tBuy:'GET ALL FOUR GAMES · $1.99',tPlay:'PLAY NOW',tAgain:'WATCH AGAIN',best:'FOUR PREMIUM GAMES',launch:'AVAILABLE AT LAUNCH',buy:'BUY',own:'ACTIVE · PLAY',restore:'Restore purchases',shopF:'Taxes included · Prepaid access · No subscriptions · No automatic renewal · Access starts when your payment succeeds · Secure checkout by Stripe',adult:'FOR ADULTS 18+',
   soon:'AVAILABLE SOON',made:'A GOSTAR DIGITAL PRODUCTION · CREATED IN PUERTO RICO FOR THE WORLD'},
- es:{presents:'GOSTAR DIGITAL PRESENTA',enter:'ENTRAR',skip:'Saltar ›',nTrailer:'TRÁILER',nBuy:'PASE $1.99',nPlay:'JUGAR',nComp:'COMPETIR',worldOf:'EL MUNDO DE',one:'UN MUNDO. UNA PASIÓN.',pcb:'JUEGA. COMPITE. CONVIÉRTETE EN CAMPEÓN.',recT:'La experiencia recreativa',comT:'La experiencia competitiva',dPlay:'JUGAR',dComp:'COMPETIR',recP:'La trilogía completa. Tres juegos cinematográficos de baloncesto para concentrarte, relajarte y sentir el ritmo, a tu propio paso.',comP:'El reloj está corriendo. Dos juegos de campeonato de velocidad, memoria y nervios, donde cuentan cada segundo y cada punto.',nTerms:'TÉRMINOS',nPrivacy:'PRIVACIDAD',music:'♪ Música',lang:'English',cvg:'VIDEOJUEGOS CINEMATOGRÁFICOS',tag:'BALONCESTO MÁS ALLÁ DE LA CANCHA.',ped:'JUEGA TODOS LOS DÍAS.',watch:'▶ VER EL TRÁILER',explore:'EXPLORA LOS JUEGOS ↓',
+ es:{presents:'GOSTAR DIGITAL PRESENTA',enter:'ENTRAR',skip:'Saltar ›',nTrailer:'TRÁILER',nBuy:'PASE $1.99',nPlay:'JUGAR',nComp:'COMPETIR',worldOf:'EL MUNDO DE',one:'UN MUNDO. UNA PASIÓN.',pcb:'JUEGA. COMPITE. CONVIÉRTETE EN CAMPEÓN.',recT:'La experiencia recreativa',comT:'La experiencia competitiva',dPlay:'JUGAR',dComp:'COMPETIR',dDisc:'DESCUBRIR',dLeg:'GALERÍA DE ARTE LEGENDS',legT:'La experiencia Legends',legP:'Antes de los juegos, estaban las leyendas. Recorre gratis una galería de 52 obras maestras originales.',univ:'52 LEYENDAS. CUATRO REINOS. UN UNIVERSO.',w6d:'Espadas, Corazones, Diamantes y Tréboles. Cuatro reinos mitológicos, cada obra en pantalla completa.',w6p:'ENTRAR A LA GALERÍA',w6s:'LAS 52 HISTORIAS',w6f:'Gratis para todos. Una nueva historia cinematográfica se estrenará cada viernes.',recP:'La trilogía completa. Tres juegos cinematográficos de baloncesto para concentrarte, relajarte y sentir el ritmo, a tu propio paso.',comP:'El reloj está corriendo. Dos juegos de campeonato de velocidad, memoria y nervios, donde cuentan cada segundo y cada punto.',nTerms:'TÉRMINOS',nPrivacy:'PRIVACIDAD',music:'♪ Música',lang:'English',cvg:'VIDEOJUEGOS CINEMATOGRÁFICOS',tag:'BALONCESTO MÁS ALLÁ DE LA CANCHA.',ped:'JUEGA TODOS LOS DÍAS.',watch:'▶ VER EL TRÁILER',explore:'EXPLORA LOS JUEGOS ↓',
   w1k:'EXPERIENCIA UNO',w1u:'LA ARENA',w1d:'Una arena de noche bajo las luces. Balones numerados giran alrededor del centro de la cancha: encuéntralos en orden, y cada uno que encuentras es un swish.',w1l:['Balones que giran alrededor del centro de la cancha','Efectos SWISH, energía dorada y música de arena','Escoge de 10 a 40 balones y tu velocidad'],w1p:'▶ JUGAR INFINITY',
   w2k:'EXPERIENCIA DOS',w2u:'EL ARTE DE RECONOCER PATRONES',w2d:'Cincuenta balones bajo las luces de la arena en pantallas grandes, veinticinco en teléfonos. Un patrón se enciende en oro de campeonato y regresa con un solo balón cambiado. Cuando la arena se apague, encuéntralo, y la arena responde con un SWISH y el rugido del público.',w2l:['El Original · El Eco · El Reconocimiento · La Revelación','Patrones que crecen con cada Ascensión','Modo de práctica y logros personales en la Sala de Trofeos'],w2p:'▶ JUGAR PRISM',
   w3k:'EXPERIENCIA TRES',w3u:'EL BALONCESTO SE UNE AL RITMO',w3d:'Ocho balones numerados alrededor de un balón central que rebota. Escucha la llamada, respóndela balón por balón a tiempo, y el himno de la arena crece mientras juegas.',w3l:['El ritmo es el juego: 60, 90 o 120 BPM','Rebote, tenis, bajo, metales y el público se unen','Doce rondas hasta el TIRO AL BUZZER'],w3p:'▶ JUGAR PULSE',
-  w4u:'¿ESTÁS LISTO?',w4d:'Veintiocho fichas. Dos balones numerados en cada una. Iguala un número en el centro de la cancha, a tiempo y contra el reloj. Luego lanza EL TIRO FINAL.',w4s:[['La gran ceremonia de apertura','Se encienden las luces y la arena es tuya.'],['CÓMO JUGAR con BRUNO™','Una lección interactiva. Él habla, tú juegas.'],['Entrenamiento','Tres velocidades: 60, 90 o 120 BPM.'],['Gana el tiempo más rápido','SOLO, RETO DIARIO y CAMPEONATO.']],w4i:'Incluido en el pase completo. No se vende por separado.',w4p:'▶ ENTRAR A LA ARENA',
-  w5u:'CUATRO RETOS. UN CAMPEÓN.',w5d:'THE RECALL. THE RECOGNITION. THE REPLAY. THE FORTRESS. Sesenta segundos en cada arena, un total, un trofeo.',w5p:'▶ JUGAR THE FOUR',w5r:'RANKING DE PRÁCTICA',w5i:'Abre en HOOPORIA.MOBI, donde se juega gratis.',
+  w4u:'¿ESTÁS LISTO?',w4d:'Veintiocho fichas. Dos balones numerados en cada una. Iguala un número en el centro de la cancha, a tiempo y contra el reloj. Luego lanza EL TIRO FINAL.',w4s:[['La gran ceremonia de apertura','Se encienden las luces y la arena es tuya.'],['CÓMO JUGAR con BRUNO™','Una lección interactiva. Él habla, tú juegas.'],['Entrenamiento','Tres velocidades: 60, 90 o 120 BPM.'],['Gana el tiempo más rápido','Rankings oficiales diarios y semanales, con cada resultado verificado.']],w4i:'Incluido en el pase completo. No se vende por separado.',w4p:'▶ ENTRAR A LA ARENA',
+  w5u:'CUATRO RETOS. UN CAMPEÓN.',w5d:'THE RECALL. THE RECOGNITION. THE REPLAY. THE FORTRESS. Sesenta segundos en cada arena, un total, un trofeo.',w5p:'▶ JUGAR THE FOUR',w5r:'RANKING DE PRÁCTICA',w5i:'Gratis para todos en HOOPORIA.MOBI.',
   trK:'TRÁILER OFICIAL ▶',trH:'MÁS ALLÁ DEL JUEGO. MÁS ALLÁ DE LA IMAGINACIÓN.',
-  buyK:'UN SOLO PASE COMPLETO',buyH:'CINCO JUEGOS. 90 DÍAS.\n$1.99.',buyL:'Un solo pago abre todo el mundo de HOOPORIA, para jugar y para competir.',old:'¿Ya tienes un pase de HOOPORIA? Abre la colección completa hasta su fecha de fin original, sin cargo adicional.',per90:'ACCESO POR 90 DÍAS',until:'Acceso hasta el',
+  buyK:'UN SOLO PASE COMPLETO',buyH:'CUATRO JUEGOS PREMIUM.\n90 DÍAS. $1.99.',buyL:'Un solo pago los abre todos.',free:'Gratis para todos:',freeL:'LA GALERÍA LEGENDS',pcd:'JUEGA. COMPITE. DESCUBRE.',old:'¿Ya tienes un pase de HOOPORIA? Abre BASKETBALL DOMINOES hasta su fecha de fin original, sin cargo adicional.',per90:'ACCESO POR 90 DÍAS',until:'Acceso hasta el',
   prom:[['UN SOLO PAGO','$1.99, impuestos incluidos.'],['90 DÍAS','Juego ilimitado desde que pagas.'],['SIN SUSCRIPCIÓN','Sin renovación automática, nunca.'],['UNA COLECCIÓN','Sin compras de juegos por separado.']],
-  shop:[['HOOPORIA™','LA COLECCIÓN COMPLETA','INFINITY, PRISM, PULSE, BASKETBALL DOMINOES y THE FOUR.','$1.99']],
-  once:'PAGO ÚNICO',tBuy:'COMPRAR LOS CINCO JUEGOS · $1.99',tPlay:'JUGAR AHORA',tAgain:'VER OTRA VEZ',best:'LOS CINCO JUEGOS',launch:'DISPONIBLE AL LANZAMIENTO',buy:'COMPRAR',own:'ACTIVO · JUGAR',restore:'Restaurar compras',shopF:'Impuestos incluidos · Acceso prepagado · Sin suscripciones · Sin renovación automática · El acceso comienza cuando tu pago se completa · Pago seguro con Stripe',adult:'PARA ADULTOS 18+',
+  shop:[['HOOPORIA™','LA COLECCIÓN COMPLETA','INFINITY, PRISM, PULSE y BASKETBALL DOMINOES.','$1.99']],
+  once:'PAGO ÚNICO',tBuy:'COMPRAR LOS CUATRO JUEGOS · $1.99',tPlay:'JUGAR AHORA',tAgain:'VER OTRA VEZ',best:'CUATRO JUEGOS PREMIUM',launch:'DISPONIBLE AL LANZAMIENTO',buy:'COMPRAR',own:'ACTIVO · JUGAR',restore:'Restaurar compras',shopF:'Impuestos incluidos · Acceso prepagado · Sin suscripciones · Sin renovación automática · El acceso comienza cuando tu pago se completa · Pago seguro con Stripe',adult:'PARA ADULTOS 18+',
   soon:'DISPONIBLE PRONTO',made:'UNA PRODUCCIÓN DE GOSTAR DIGITAL · CREADO EN PUERTO RICO PARA EL MUNDO'}};
 var lang='en';try{var sl=localStorage.getItem('rp-lang');lang=sl==='es'||sl==='en'?sl:((navigator.language||'').slice(0,2)==='es'?'es':'en')}catch(e){}
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -363,7 +383,7 @@ function apply(){var t=T[lang];document.documentElement.lang=lang;
   $('lang').textContent=t.lang;$('lang').dataset.s=lang==='en'?'ES':'EN';$('music').textContent=t.music+(musicOn?' ✓':'')}
 var SHOP=[['all','#play']],PLAN=90,PZ={90:['','$1.99']};
 function shop(t){var GS=window.GostarStore,box=$('shop');
-  box.innerHTML=SHOP.map(function(x,i){var all=x[0]==='all',o=GS&&(all?['infinity','prism','pulse','dominoes','four'].every(GS.owns):GS.owns(x[0])),s=t.shop[i],e=o&&!all&&GS.expires?GS.expires(x[0]):null;
+  box.innerHTML=SHOP.map(function(x,i){var all=x[0]==='all',o=GS&&(all?['infinity','prism','pulse','dominoes'].every(GS.owns):GS.owns(x[0])),s=t.shop[i],e=o&&!all&&GS.expires?GS.expires(x[0]):null;
     return '<div class="it'+(all?' all':'')+(o?' own':'')+'">'+(all?'<span class="tag">'+esc(t.best)+'</span>':'')+'<div class="w">'+esc(s[0])+'</div><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p><div class="pz">'+esc(PZ[PLAN][all?1:0])+'<small>'+esc(t['per'+PLAN])+'</small></div>'+(e?'<div class="until">'+esc(t.until)+' '+esc(GS.date(e))+'</div>':'')+
       (!GS?'<button class="btn chrome" type="button" disabled>'+esc(t.launch)+'</button>':o?'<a class="btn chrome" href="'+x[1]+'">'+esc(t.own)+'</a>':'<button class="btn chrome" type="button" data-sku="'+esc(GS.sku(x[0],PLAN))+'">'+esc(t.buy)+'</button>')+'</div>'}).join('');
   box.querySelectorAll('[data-sku]').forEach(function(b){b.onclick=function(){GS.buy(b.dataset.sku)}})}
@@ -390,6 +410,7 @@ function kick(at,v){var t0=AC.currentTime+at,o=AC.createOscillator(),g=AC.create
 var MOT={inf:function(){[0,.5,.9,1.2].forEach(function(o,i){kick(o,.3+i*.04)});[74,78,81,86,90].forEach(function(m,i){bell(m,1.4+i*.18,.09)})},
   pri:function(){[[74,0],[81,.28],[78,.56]].forEach(function(n){bell(n[0],n[1],.1)});kick(1,.34);[86,90,93].forEach(function(m,i){bell(m,1.08+i*.09,.08)})},
   pul:function(){for(var b=0;b<4;b++)kick(b*.5,b?.32:.42);[62,66,69,74].forEach(function(m,i){bell(m+12,.25+i*.5,.11)})}};
+MOT.leg=function(){pad([45,52,57,64],0,5,.05);[69,76,81,88].forEach(function(m,i){bell(m,.3+i*.42,.1)})};
 MOT.four=function(){[74,78,81,86].forEach(function(m,i){kick(i*.4,.3+i*.05);bell(m,i*.4,.11)});[86,90,93].forEach(function(m){bell(m,1.7,.07)})};
 MOT.dom=function(){[0,.5,1].forEach(function(o,i){kick(o,.3+i*.06)});[74,78,81,86].forEach(function(m,i){bell(m,.25+i*.5,.1)});bell(93,2.2,.1)};
 var CH=[[38,50,57,62],[34,46,53,58],[41,53,57,60],[36,48,55,60]],pn=0;
@@ -439,7 +460,7 @@ var v=$('video'),th=$('theater'),qT=0,back=null,PORT=matchMedia('(orientation:po
 function edition(){return th.dataset.dir+'hooporia-trailer-'+(PORT.matches?'portrait':'landscape')+'.mp4'}
 function load(at){v.poster='';v.src=edition();if(at)v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);v.currentTime=at})}
 function quiet(){th.classList.remove('quiet');clearTimeout(qT);qT=setTimeout(function(){if(!v.paused)th.classList.add('quiet')},2200)}
-function own(){var G=window.GostarStore;return !!G&&['infinity','prism','pulse','dominoes','four'].every(G.owns)}
+function own(){var G=window.GostarStore;return !!G&&['infinity','prism','pulse','dominoes'].every(G.owns)}
 function playT(){if(musicOn)setMusic(false);back=document.activeElement;th.classList.remove('done','held');th.classList.add('on');document.documentElement.style.overflow='hidden';load(0);
   var p=v.play();if(p)p.catch(function(){th.classList.add('held')});try{var r=th.requestFullscreen&&th.requestFullscreen();if(r&&r.catch)r.catch(function(){})}catch(e){}$('tClose').focus({preventScroll:true});quiet()}
 function closeT(){if(!th.classList.contains('on'))return;v.pause();v.removeAttribute('src');v.load();th.classList.remove('on','done','held','quiet');document.documentElement.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(function(){});if(back&&back.focus)back.focus({preventScroll:true})}

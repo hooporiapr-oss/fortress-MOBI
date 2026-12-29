@@ -15,8 +15,8 @@ type Item = { amount: number; ent: string[]; name: { en: string; es: string }; d
 type Brand = { prefix: string; origins: string[]; items: Record<string, Item> };
 const DAY = 86400000;
 const GAMES = ["infinity", "prism", "pulse"];
-// HOOPORIA (Dec 29, 2026): THE COMPLETE COLLECTION, five games: the trilogy, BASKETBALL DOMINOES and THE FOUR. The last two are never sold on their own; every HOOPORIA purchase, earlier ones included, opens them until that purchase's own end date.
-const COMPETE = ["dominoes", "four"];
+// HOOPORIA (Dec 29, 2026): THE COMPLETE COLLECTION, four premium games: the trilogy and BASKETBALL DOMINOES, which is never sold on its own; every HOOPORIA purchase, earlier ones included, opens it until that purchase's own end date.
+const COMPETE = ["dominoes"];
 type Plan = readonly [days: number, one: number, all: number, retired?: boolean | "singles"];
 const PLANS: readonly Plan[] = [[30, 499, 999], [365, 1999, 3999]];
 // HOOPORIA (Dec 28, 2026): one offer, all the games, $1.99, 90 days. The single games and the 30 and 365-day plans are no longer sold; those entries stay only so an earlier checkout is honored.
