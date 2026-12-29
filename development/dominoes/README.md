@@ -22,3 +22,6 @@ Rollback: branch masters/hooporia-dominoes-original-basketball holds the complet
 THE LEGENDARY JOURNEY™ (directives 2026-12-29, 11:29 and 11:31): `journey.js`, `journey.html`, `journey/make.py`. The arena of every game mode; it only reads the number of matched dominoes. 0-4 Celestial, 5-9 Crimson, 10-14 Sapphire, 15-19 Emerald, 20-28 THE CONVERGENCE (THE FINAL SHOT begins at 27). Each round of a championship is a complete journey. BRUNO's lesson keeps its approved arena.
 WHIZ's originals: journey/art/, never altered (landscape received 2026-12-29 12:05; portrait taken from them until native portraits arrive as <kingdom>-portrait.png). Then journey/make.py and derive.py.
 Invitations: `invite.js` (game selection, end of the lesson, free practice results; never during a game). Test: tests/legendary.py.
+
+THE GOLDEN DOMINO (directive 2026-12-29 12:25), one identity in every kingdom, mode and lesson. Official numberless artworks in `ball/`, unaltered and never stretched: `GOLDEN-DOMINO-MASTER.png` (all 28 dominoes), `GOLDEN-BASKETBALL-MASTER.png` (both center targets). Numbers 9% taller than before with a stronger dark outline.
+Rollback: branch masters/hooporia-dominoes-navy-basketball (the complete game with the navy-and-gold basketball and the Journey); masters/hooporia-dominoes-original-basketball (the first one).
