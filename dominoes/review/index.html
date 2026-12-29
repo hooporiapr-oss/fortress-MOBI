@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#050a1c">
+<title>HOOPORIA™ Championship Review</title>
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}
+html{background:#050a1c}body{min-height:100vh;background:radial-gradient(ellipse at 50% 0,#1b2d68,#050a1c 62%) fixed;color:#eef2ff;font:17px/1.5 "Avenir Next","Futura","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;padding:calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:0 auto}h1{font-size:26px;line-height:1.15;color:#FFD27A}h2{margin:30px 0 4px;font-size:20px}p{color:#c3cdea}.sub{margin-top:4px}
+.card{margin-top:14px;padding:18px;border-radius:18px;border:1px solid rgba(143,180,255,.35);background:rgba(5,10,28,.72)}.card.wait{border-color:#FFD27A;box-shadow:0 0 30px rgba(255,190,60,.16)}
+.who{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.who b{font-size:21px;overflow-wrap:anywhere}.time{font-size:30px;font-weight:800;color:#FFD27A;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta{font-size:15px;color:#a9b6dc}ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}li{padding:10px 12px;border-radius:12px;background:rgba(255,190,60,.1);color:#ffe9c0;font-size:16px;line-height:1.4}
+.facts{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:15px}.facts div{padding:8px 12px;border-radius:12px;background:rgba(143,180,255,.1)}.facts b{display:block;font-size:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}button{min-height:54px;padding:10px 16px;border-radius:999px;border:0;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;cursor:pointer}
+.yes{background:linear-gradient(180deg,#FFE27A,#f0a010);color:#1a0f02}.no{background:none;border:1.5px solid #ff9a8a;color:#ffb8ac}.undo{background:none;border:1px solid rgba(255,255,255,.35);color:#dbe5fb;min-height:46px;margin-top:12px}
+.done{margin-top:10px;font-weight:700}.ok{color:#9df0b8}.bad{color:#ffb8ac}.code{margin:16px 0;text-align:center;font-size:46px;font-weight:800;letter-spacing:.14em;color:#FFD27A}:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{opacity:.5}
+</style>
+</head>
+<body><main><h1>HOOPORIA™ Championship Review</h1><p class="sub">BASKETBALL DOMINOES</p><section id="app" aria-live="polite"></section></main>
+<script>
+{
+const API = 'https://reaxific-championships-c814.onrender.com/hooporia', KEY = 'hoopdom.review', $ = s => document.querySelector(s), app = $('#app'), esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const key = v => { try { if (v === undefined) return localStorage.getItem(KEY); v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY) } catch { } };
+const api = async b => { try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...b, admin_key: key() }) }); return { s: r.status, b: await r.json().catch(() => ({})) } } catch { return { s: 0, b: {} } } };
+const time = ms => { const c = Math.floor(ms / 10), s = Math.floor(c / 100); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + '.' + String(c % 100).padStart(2, '0') }, when = t => new Date(t).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+// what the server noticed, in plain words
+const WHY = { superhuman_gaps: n => `${n} ${n === 1 ? 'move was' : 'moves were'} faster than a person normally reacts.`, uniform_rhythm: () => 'The moves are almost perfectly even, like a machine.', beat_lag: n => `The beat arrived late ${n === 1 ? 'once' : n + ' times'}. Usually a slow phone.`, slow_tranca: n => `¡TRANCA! took longer than normal ${n === 1 ? 'once' : n + ' times'}. Usually a slow phone.`, shot_clock: n => `The shot clock ran late ${n === 1 ? 'once' : n + ' times'}. Usually a slow phone.`, held_domino: n => `A domino was held in an unusual way ${n === 1 ? 'once' : n + ' times'}.` };
+const why = f => { const [k, n] = String(f).split(':'); return WHY[k] ? WHY[k](+n || 1) : 'Something unusual was noticed: ' + k.replace(/_/g, ' ') + '.' };
+let T = 0; const later = f => { clearTimeout(T); T = setTimeout(f, 5000) };
+async function boot() {
+  if (!key()) return ask(); const r = await api({ action: 'admin_status' });
+  if (r.s === 401 || r.b.status === 'revoked') { key(''); return ask('This phone does not have access.') } if (r.s !== 200) return off();
+  if (r.b.status === 'pending') { app.innerHTML = `<div class="card wait"><p>Your code:</p><div class="code">${esc(r.b.pair_code)}</div><p>Send this code to OPUS. This page opens by itself when it is approved.</p></div>`; return later(boot) } load();
+}
+function off() { app.innerHTML = '<div class="card"><p>The championship server cannot be reached right now.</p><button class="undo" id="again">Try again</button></div>'; $('#again').onclick = boot }
+function ask(m) { app.innerHTML = `<div class="card wait"><p>${esc(m || 'Only approved phones can open this page.')} Request access and you will see a short code. No password, no email.</p><div class="row" style="grid-template-columns:1fr"><button class="yes" id="req">REQUEST ACCESS</button></div></div>`; $('#req').onclick = async () => { $('#req').disabled = true; const r = await api({ action: 'admin_pair', label: 'Executive phone' }); if (r.s === 200) { key(r.b.admin_key); boot() } else ask(r.s === 429 ? 'Too many requests are waiting. Try again in one hour.' : 'The request could not be sent.') } }
+const card = x => { const p = x.review === 'pending'; return `<article class="card${p ? ' wait' : ''}"><div class="who"><b>${esc(x.handle)}${x.country ? ' · ' + esc(x.country) : ''}</b><span class="time">${time(x.time_ms)}</span></div><div class="meta">${esc(x.championship)}<br>${when(x.submitted_at)}</div>
+ <ul>${x.flags.map(f => `<li>${esc(why(f))}</li>`).join('')}</ul><div class="facts"><div>Round 1 and 2<b>${x.rounds ? x.rounds.map(time).join(' + ') : '—'}</b></div><div>Best time on the board<b>${x.best ? time(x.best) : 'None yet'}</b></div><div>Speed<b>${x.dpm} dominoes a minute</b></div><div>Penalties<b>${x.penalties ?? '—'}</b></div><div>Verified games by this player<b>${x.games}</b></div><div>Game replayed by the server<b class="${x.replay_ok ? 'ok' : 'bad'}">${x.replay_ok ? 'Correct' : 'Does not match'}</b></div></div>
+ ${p ? `<div class="row"><button class="yes" data-a="approved" data-id="${esc(x.id)}">APPROVE</button><button class="no" data-a="disqualified" data-id="${esc(x.id)}">DO NOT COUNT</button></div>` : `<p class="done ${x.review === 'approved' ? 'ok' : 'bad'}">${x.review === 'approved' ? 'Approved. It counts on the leaderboard.' : 'Not counted.'}</p><button class="undo" data-a="pending" data-id="${esc(x.id)}">Change this decision</button>`}</article>` };
+async function load() { const r = await api({ action: 'admin_queue' }); if (r.s === 401) return boot(); if (r.s !== 200) return off(); const W = r.b.queue.filter(x => x.review === 'pending'), D = r.b.queue.filter(x => x.review !== 'pending');
+  app.innerHTML = `<h2>${W.length ? W.length + (W.length === 1 ? ' performance waits' : ' performances wait') + ' for your decision' : 'Nothing waits for your decision'}</h2><p>An exceptional time stays off the leaderboard until you approve it. Ordinary times appear by themselves.</p>${W.map(card).join('')}${D.length ? '<h2>Decided</h2>' + D.map(card).join('') : ''}<button class="undo" id="again">Refresh</button>`; $('#again').onclick = load }
+app.addEventListener('click', async e => { const b = e.target.closest('[data-a]'); if (!b) return; app.querySelectorAll('button').forEach(x => { x.disabled = true }); const r = await api({ action: 'admin_review', attempt_id: b.dataset.id, review: b.dataset.a }); r.s === 200 ? load() : off() });
+boot();
+}
+</script></body></html>

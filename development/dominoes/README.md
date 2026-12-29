@@ -11,3 +11,7 @@ BRUNO: `voice/` holds his recordings, copied once from heybori.app with John Bur
 Sign: corrected to RISE TO THE CHALLENGE in both editions (sign.py, signfix.py on the masters branch); the original film is kept unaltered there.
 Lesson: the 4-second shot clock runs exactly as approved, but the next screen waits until BRUNO has finished his sentence (it used to cut him off).
 More tests: tests/real-voice.py (records what comes out of the loudspeaker and compares it with every original recording), tests/journey.py, tests/webkit.py, tests/voice.py.
+
+Review screen (directive 2026-12-29, 07:15): `review.html` -> hooporia.com/dominoes/review/ (not linked, not indexed, English). Only exceptional performances wait there: APPROVE, DO NOT COUNT, and the decision can be changed.
+Access: the phone asks for access and shows a six-character code; that code is set once as HOOPORIA_ADMIN_CODE on the championship service. No password. It has no power over CINCAZO. Tested by ritnome-esports championships/server/hooporia/test.py.
+Weekly stories: story n premieres on January 8, 2027 + 7 x (n - 1) days, midnight in Puerto Rico; story 52 on December 31, 2027 (development/gallery/gallery.html).
