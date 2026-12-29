@@ -15,5 +15,5 @@ const CEREMONY=(()=>{const F={port:['media/OPENING-PORTRAIT.mp4','media/OPENING-
  addEventListener('resize',()=>{if(!on||shape()===cur)return;const at=v.currentTime,was=live;load(at);if(was)play()});   // the phone turned: the same moment, in the other edition
  pl.onclick=()=>{unlock();play()};sk.onclick=()=>{unlock();end()};again.onclick=()=>{unlock();start(()=>goStart())};
  const bruno=()=>brunoLesson(lang);let seen=false;try{seen=sessionStorage.getItem('hoopdom-opening')==='1'}catch{}words();
- if(!seen&&!/[?&]opening=0/.test(location.search)){try{sessionStorage.setItem('hoopdom-opening','1')}catch{}start(bruno)}
+ if(!seen&&!/[?&](opening=0|store_paid=|store_cancel=)/.test(location.search)){try{sessionStorage.setItem('hoopdom-opening','1')}catch{}start(bruno)}
  return{start,end,state:()=>({on,live,cur,t:v?v.currentTime:0,wait:!pl.hidden})}})();

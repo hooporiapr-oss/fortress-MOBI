@@ -1,7 +1,7 @@
 /* GOSTAR STORE — "CHOOSE YOUR EXPERIENCE. CHOOSE YOUR ACCESS."
    One shared, reusable purchase engine for Gostar Digital games. Identical file in every brand's site.
    <script src="/store/store.js" data-brand="focus40" data-mode="live"></script>
-   Prepaid access: FOCUS40 per experience or THE COMPLETE TRILOGY, 30 or 365 days; HOOPORIA THE COMPLETE TRILOGY only, 90 days. No subscriptions, no automatic renewal.
+   Prepaid access: FOCUS40 per experience or THE COMPLETE TRILOGY, 30 or 365 days; HOOPORIA THE COMPLETE COLLECTION (five games) only, 90 days. No subscriptions, no automatic renewal.
    Access starts when the payment succeeds; restoring keeps the original end date. Earlier one-time purchases keep no end date.
    When access ends the game returns to its free preview; personal achievements and records are never touched.
    API: GostarStore.owns(game) · .expires(game) · .buy(sku) · .open(game,{preview:true}) · .restore() · .badge(el,game) · .onChange(fn)
@@ -14,10 +14,10 @@ var API='https://sdaphocueugzfvjovuxd.supabase.co/functions/v1/'+(me.dataset.api
 
 /* ── Catalog (display only; prices and access periods are enforced on the server) ── */
 var CATALOG={focus40:{lang:'focus40-lang',name:'FOCUS40™',code:'F40-XXXX-XXXX-XXXX',price:{30:{one:'$4.99',all:'$9.99'},365:{one:'$19.99',all:'$39.99'}}},
-  hooporia:{lang:'rp-lang',name:'HOOPORIA™',code:'HPR-XXXX-XXXX-XXXX',price:{90:{all:'$1.99'}},
-    tx:{en:{choose:'THREE EXTRAORDINARY GAMES.\nONE EXTRAORDINARY PRICE.',allSub:'INFINITY, PRISM and PULSE'},es:{choose:'TRES JUEGOS EXTRAORDINARIOS.\nUN PRECIO EXTRAORDINARIO.',allSub:'INFINITY, PRISM y PULSE'}}}};
+  hooporia:{lang:'rp-lang',name:'HOOPORIA™',code:'HPR-XXXX-XXXX-XXXX',price:{90:{all:'$1.99'}},games:{infinity:'INFINITY',prism:'PRISM',pulse:'PULSE',dominoes:'BASKETBALL DOMINOES',four:'THE FOUR'},all:{en:'THE COMPLETE COLLECTION',es:'LA COLECCIÓN COMPLETA'},
+    tx:{en:{choose:'ONE COMPLETE ACCESS PASS.\nFIVE GAMES. 90 DAYS. $1.99.',allSub:'INFINITY, PRISM, PULSE, BASKETBALL DOMINOES and THE FOUR'},es:{choose:'UN SOLO PASE COMPLETO.\nCINCO JUEGOS. 90 DÍAS. $1.99.',allSub:'INFINITY, PRISM, PULSE, BASKETBALL DOMINOES y THE FOUR'}}}};
 var C=CATALOG[BRAND];
-C.games={infinity:'INFINITY',prism:'PRISM',pulse:'PULSE'};C.all={en:'THE COMPLETE TRILOGY',es:'LA TRILOGÍA COMPLETA'};
+C.games=C.games||{infinity:'INFINITY',prism:'PRISM',pulse:'PULSE'};C.all=C.all||{en:'THE COMPLETE TRILOGY',es:'LA TRILOGÍA COMPLETA'};
 var PRICE=C.price,PLANS=Object.keys(PRICE).map(Number),SINGLES=!!PRICE[PLANS[0]].one; /* SINGLES: games are also sold one by one */
 function sku(game,days){return BRAND+'-'+(game==='all'?'trilogy':game)+'-'+days}
 function price(s){var m=/-(30|90|365)$/.exec(s||'');return m&&PRICE[m[1]]?PRICE[m[1]][/-trilogy-/.test(s)?'all':'one']:''}
@@ -172,5 +172,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 window.GostarStore={brand:BRAND,mode:MODE,owns:owns,expires:expires,ended:function(g){return st.ended[g]||null},date:date,
   buy:function(s){buy(s)},open:open,restore:restore,badge:badge,price:price,plans:PLANS,sku:sku,
-  onChange:function(f){subs.push(f)},entitlements:function(){return st.ent.filter(owns)}};
+  refresh:function(){badges.forEach(function(b){paint(b[0],b[1])})},onChange:function(f){subs.push(f)},entitlements:function(){return st.ent.filter(owns)}};
 })();

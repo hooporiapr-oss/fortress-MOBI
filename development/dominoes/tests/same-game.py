@@ -3,7 +3,12 @@ import pathlib, re, sys, difflib
 E = pathlib.Path(sys.argv[1]); a = (E / 'speed/speed.src.html').read_text(); b = pathlib.Path('/tmp/dominoes-eval/index.html').read_text()
 def js(s):
     s = s[s.index("'use strict';"):s.rindex('</script>')]; s = re.sub(r'(?m)^\s*//.*\n', '', s); s = re.sub(r'(?m)[ \t]{2,}//(?![^\n]*(?:\'\)|"\))).*$', '', s); s = re.sub(r'(?ms)^\s*/\*.*?\*/\n?', '', s); return re.sub(r'(?m)[ \t]{2,}//.*$', '', s).split('\n')
-A, B = js(a), js(b); B = B[:next(i for i, l in enumerate(B) if l.startswith('const EDS='))]
+A, B = js(a), js(b)
+# BRUNO's lesson only (both run only while G.tut): the next screen waits for the end of his sentence. Taken out here, the line must be the approved one, letter for letter.
+WAIT = [("{const g=G,w=()=>{if(G!==g)return;if(tutAudioOn()&&TA.src&&!TA.paused&&!TA.ended&&!TA.error)return requestAnimationFrame(w);tutEvent('shot')};w()}}", "tutEvent('shot')}"), ("const t0=performance.now(),w=", "const w="), ("(tutAudioOn()&&performance.now()-t0<2000)||", "")]
+for x, y in WAIT:
+    assert sum(l.count(x) for l in B) == 1, x; B = [l.replace(x, y) for l in B]
+B = B[:next(i for i, l in enumerate(B) if l.startswith('const EDS='))]
 norm = lambda l: re.sub(r"const (I18N|SIG)=.*", r"const \1", re.sub(r"rgba\(\d+,\d+,\d+|#[0-9a-f]{6}", 'color', l.replace("'hoopdom.", "'rxcards.").replace("'rp-lang'", "'ft-lang'").replace('HOOPORIA-', 'EDOMINOS-').replace('media/bruno.jpg', '/media/bruno/bruno-edominos-portrait.jpg').replace("'HB-'", "'ED-'").replace('/^HB(', '/^ED(').replace('mulberry(' + str(H) + ')', "mulberry(hash('EDOMINOS-TUTORIAL'))")))
 H = 2166136261
 for ch in 'EDOMINOS-TUTORIAL': H = ((H ^ ord(ch)) * 16777619) & 0xffffffff
