@@ -11,7 +11,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
         else:
             q = T / p.strip('/'); q = q / 'index.html' if q.is_dir() else q
             if not q.is_file(): self.send_response(404); self.end_headers(); return
-            b = q.read_bytes(); t = {'.html': 'text/html', '.mp4': 'video/mp4', '.jpg': 'image/jpeg'}.get(q.suffix, 'text/plain')
+            b = q.read_bytes(); t = {'.html': 'text/html', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.js': 'text/javascript'}.get(q.suffix, 'text/plain')
         m = re.match(r'bytes=(\d+)-(\d*)', self.headers.get('Range') or ''); a, z = (int(m[1]), min(int(m[2]) if m[2] else len(b) - 1, len(b) - 1)) if m else (0, len(b) - 1)
         self.send_response(206 if m else 200); self.send_header('Content-Type', t); self.send_header('Accept-Ranges', 'bytes'); self.send_header('Content-Length', str(z - a + 1)); m and self.send_header('Content-Range', f'bytes {a}-{z}/{len(b)}'); self.end_headers()
         try: self.wfile.write(b[a:z + 1])

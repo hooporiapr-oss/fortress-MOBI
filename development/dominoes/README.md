@@ -15,3 +15,6 @@ More tests: tests/real-voice.py (records what comes out of the loudspeaker and c
 Review screen (directive 2026-12-29, 07:15): `review.html` -> hooporia.com/dominoes/review/ (not linked, not indexed, English). Only exceptional performances wait there: APPROVE, DO NOT COUNT, and the decision can be changed.
 Access: the phone asks for access and shows a six-character code; that code is set once as HOOPORIA_ADMIN_CODE on the championship service. No password. It has no power over CINCAZO. Tested by ritnome-esports championships/server/hooporia/test.py.
 Weekly stories: story n premieres on January 8, 2027 + 7 x (n - 1) days, midnight in Puerto Rico; story 52 on December 31, 2027 (development/gallery/gallery.html).
+
+LEGEND BASKETBALL (directive 2026-12-29, 09:58): the navy-and-gold official basketball. `ball/LEGEND-BASKETBALL-MASTER.png` is the approved numberless artwork, unaltered (SHA-256 a342e122...). `ball/make.py` makes the 28 dominoes and 7 center basketballs (media/tiles.js) and proves the artwork behind every number is the same; `tests/tiles.py` checks that every picture is on the screen at every frame at 120 BPM.
+Rollback: branch masters/hooporia-dominoes-original-basketball holds the complete game and homepage with the earlier basketball.

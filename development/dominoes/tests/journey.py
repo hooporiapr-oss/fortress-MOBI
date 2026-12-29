@@ -7,7 +7,7 @@ def check(c, m, i=''):
 def serve(r):
     p = r.request.url.split('hooporia.com')[1].split('?')[0]; f = R / (p.replace('/dominoes/', '') or 'index.html')
     if not p.startswith('/dominoes/') or not f.is_file(): return r.fulfill(status=404, body='')
-    b = f.read_bytes(); t = {'html': 'text/html', 'mp4': 'video/mp4', 'jpg': 'image/jpeg'}[f.suffix[1:]]; g = r.request.headers.get('range'); m = g and re.match(r'bytes=(\d+)-(\d*)', g)
+    b = f.read_bytes(); t = {'html': 'text/html', 'mp4': 'video/mp4', 'jpg': 'image/jpeg', 'js': 'text/javascript'}[f.suffix[1:]]; g = r.request.headers.get('range'); m = g and re.match(r'bytes=(\d+)-(\d*)', g)
     if m: a = int(m[1]); z = int(m[2]) if m[2] else len(b) - 1; return r.fulfill(status=206, body=b[a:z + 1], headers={'content-type': t, 'accept-ranges': 'bytes', 'content-range': f'bytes {a}-{z}/{len(b)}'})
     r.fulfill(body=b, headers={'content-type': t, 'accept-ranges': 'bytes'})
 SPY = "window.HEARD=[];new MutationObserver(()=>{}).observe(document,{childList:true});const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){const e=this,s=(e.src||'').split('/').pop().split('#')[0].slice(0,60);const p=P.call(e);p&&p.then(()=>HEARD.push([s,!e.muted&&e.volume>0,!document.getElementById('start').hidden]),()=>HEARD.push([s,'refused']));return p}"
