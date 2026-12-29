@@ -18,3 +18,7 @@ Weekly stories: story n premieres on January 8, 2027 + 7 x (n - 1) days, midnigh
 
 LEGEND BASKETBALL (directive 2026-12-29, 09:58): the navy-and-gold official basketball. `ball/LEGEND-BASKETBALL-MASTER.png` is the approved numberless artwork, unaltered (SHA-256 a342e122...). `ball/make.py` makes the 28 dominoes and 7 center basketballs (media/tiles.js) and proves the artwork behind every number is the same; `tests/tiles.py` checks that every picture is on the screen at every frame at 120 BPM.
 Rollback: branch masters/hooporia-dominoes-original-basketball holds the complete game and homepage with the earlier basketball.
+
+THE LEGENDARY JOURNEY™ (directives 2026-12-29, 11:29 and 11:31): `journey.js`, `journey.html`, `journey/make.py`. The arena of every game mode; it only reads the number of matched dominoes. 0-4 Celestial, 5-9 Crimson, 10-14 Sapphire, 15-19 Emerald, 20-28 THE CONVERGENCE (THE FINAL SHOT begins at 27). Each round of a championship is a complete journey. BRUNO's lesson keeps its approved arena.
+WHIZ's originals: journey/art/, never altered (landscape received 2026-12-29 12:05; portrait taken from them until native portraits arrive as <kingdom>-portrait.png). Then journey/make.py and derive.py.
+Invitations: `invite.js` (game selection, end of the lesson, free practice results; never during a game). Test: tests/legendary.py.

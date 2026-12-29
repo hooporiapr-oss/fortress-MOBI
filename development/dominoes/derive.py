@@ -43,8 +43,8 @@ I = json.loads(re.sub(r'<b>(\d[–-]\d)</b>', r"<b class='ph'>\1</b>", json.dump
 # ---- MY PERSONAL BEST™, the universal standard, with HOOPORIA's own records
 B = rd(E / 'site-imperial/park/best.js').replace("'gs.best.edominos'", "'gs.best.hoopdom'").replace('^rxcards', '^hoopdom'); b = json.loads(rd(E / 'site-imperial/park/best-i18n.json')); B = B.replace('__BEST__', json.dumps({l: b[l] for l in ('en', 'es')}, ensure_ascii=False))
 for a, c in (('226,185,78', '240,181,69'), ('47,227,160', '143,180,255'), ('2,8,7', '3,5,15'), ('58,43,12', '78,40,8'), ('159,196,182', '165,180,218')): B = B.replace('rgba(' + a, 'rgba(' + c)
-assert 'EDS.' in B; i = s.rindex('</script>'); s = s[:i] + 'const EDS={push(){},on(){}};\n' + B + '\n' + rd(H / 'opening.js') + ('' if EVAL else rd(H / 'pass.js')) + s[i:]
-sub('<!-- START -->', rd(H / 'opening.html') + '<!-- START -->')
+assert 'EDS.' in B; i = s.rindex('</script>'); s = s[:i] + 'const EDS={push(){},on(){}};\n' + B + '\n' + rd(H / 'opening.js') + '\n' + rd(H / 'journey.js') + ('' if EVAL else rd(H / 'pass.js')) + '\n' + rd(H / 'invite.js') + s[i:]
+sub('<!-- START -->', rd(H / 'opening.html') + rd(H / 'journey.html') + '<!-- START -->')
 sub("return T[l]?l:'en'}", "return T[l]?l:(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en'}")   # a first visit begins in the visitor's language
 if EVAL: s = re.sub(r' <a class="link" id="hubLink".*?</a>\n', ' <a id="hubLink" hidden></a>\n', s)
 # ---- one page
@@ -56,5 +56,6 @@ meta = f'<meta name="claude:search" content="{D} A dark navy basketball arena wi
 sub('__META__', meta); EVAL or sub("<script>\n'use strict';", "<script src=\"/store/store.js\" data-brand=\"hooporia\" data-mode=\"live\" data-api=\"gostar-store\" data-legal=\"/cinematic/\"></script>\n<script>\n'use strict';"); sub("<script>\n'use strict';", "<script src=\"media/tiles.js\"></script>\n<script>\n'use strict';"); sub('__FONTS__', fonts); sub('__I18N__', json.dumps(I, ensure_ascii=False, separators=(',', ':'))); sub('__SIGNAL__', 'data:audio/mpeg;base64,' + base64.b64encode((E / 'speed/sounds/REAXIFIC-VELOCITY-FINAL-SIGNAL.mp3').read_bytes()).decode())
 t = re.sub(r'base64,[A-Za-z0-9+/=]+', '', s); m = re.search(r'.{40}(eDOMINOS|edominos|CINCAZO|REAXIFIC|IMPERIAL|ASK BRUNO|getUserMedia|speechSynthesis|rxcards|LEGENDS).{40}', t); assert not m, m.group(0)
 O = pathlib.Path('/tmp/dominoes-eval') if EVAL else H.parent.parent / 'dominoes'; shutil.rmtree(O, ignore_errors=True); (O / 'media').mkdir(parents=True); [shutil.copyfile(f, O / 'media' / f.name) for f in [H / 'media/bruno.jpg', H / 'ball/tiles.js', *sorted((H / 'film').glob('OPENING-*'))]]; shutil.copytree(H / 'voice', O / 'media/voice', ignore=shutil.ignore_patterns('*.txt', 'SHA256SUMS')); (O / 'index.html').write_text(s, encoding='utf-8')
+shutil.copytree(H / 'journey/media', O / 'media/journey')
 if not EVAL: (O / 'review').mkdir(); (O / 'review/index.html').write_text(rd(H / 'review.html').replace('__API__', 'https://reaxific-championships-c814.onrender.com/hooporia'), encoding='utf-8')   # the executive's review screen: not linked, not indexed, closed to every phone he has not approved
 print(O, len(s.encode()) // 1024, 'KB', hashlib.sha256(s.encode()).hexdigest()[:16])

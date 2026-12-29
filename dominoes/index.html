@@ -285,6 +285,21 @@ html[lang=ar] .hm h3,html[lang=hi] .hm h3,html[lang=th] .hm h3{letter-spacing:0;
 @media (prefers-reduced-motion:reduce){#go,#go video{transition-duration:.2s}}
 </style>
 <div id="go" hidden><div class="bg"></div><button type="button" class="pl" id="goPlay" hidden><i>▶</i><b></b></button><button type="button" class="sk" id="goSkip" hidden></button></div>
+<style>
+.jr{position:absolute;inset:0;z-index:-1;transform:translateZ(0);overflow:hidden;background:#03050f}.jr i{position:absolute;inset:0;background:center/cover no-repeat;display:none}.jr i.on{display:block}.jr i.in{animation:jrin .9s ease both}@keyframes jrin{from{opacity:0}}
+.tutmode .jr{display:none}#jrName.new{animation:jrn 1.6s ease}@keyframes jrn{0%{color:#fff;text-shadow:0 0 18px #ffd27a}100%{}}
+#game:not(.tutmode) .brandline{color:#fff;text-shadow:0 1px 6px #000}#game:not(.tutmode) .foot{text-shadow:0 1px 6px #000}
+.jg{position:fixed;inset:0;z-index:45;background:#03050f;overflow:hidden}.jgp{position:absolute;inset:0;background:url(media/journey/opening-landscape.webp) center/cover}@media (orientation:portrait){.jgp{background-image:url(media/journey/opening-portrait.webp)}}
+.jg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,5,15,.96),rgba(3,5,15,.72) 24%,transparent 48%),linear-gradient(180deg,rgba(3,5,15,.6),transparent 16%)}
+.jgt{position:absolute;z-index:1;left:0;right:0;bottom:0;display:grid;justify-items:center;gap:8px;padding:0 18px calc(26px + env(safe-area-inset-bottom));text-align:center}.jgt h2{margin:0;font-weight:400;font-size:clamp(44px,8.4vw,112px);line-height:.95;letter-spacing:.03em;text-wrap:balance;background:linear-gradient(180deg,#fff8d8,#ffd86f 40%,#d99a26 64%,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px #000)}
+.jgt p{margin:0;font-weight:600;font-size:clamp(14px,1.7vw,21px);letter-spacing:.08em;color:#fff;text-shadow:0 1px 8px #000;text-wrap:balance}.jgb{flex:none!important;min-height:58px;padding:14px 34px!important;margin-top:8px;font-size:clamp(20px,2.2vw,26px)!important}
+.jgx{position:absolute;z-index:2;left:max(10px,env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));min-height:46px;padding:0 14px;font:600 15px Outfit,Arial,sans-serif;letter-spacing:.08em;color:#fff;text-shadow:0 1px 6px #000}
+@media (max-height:480px){.jgt h2{font-size:44px}.jgt{gap:4px;padding-bottom:12px}.jgb{min-height:48px;padding:10px 28px!important;margin-top:2px}}
+.inv{display:grid;justify-items:center;gap:6px;text-align:center;justify-self:center;max-width:440px;width:100%}.inv[hidden]{display:none}.inv button{width:100%;min-height:58px;padding:12px 18px;border:0;border-radius:999px;cursor:pointer;font:400 clamp(21px,5.6vw,26px)/1.05 'Bebas Neue',Impact,sans-serif;letter-spacing:.05em;color:#1a0f02;background:linear-gradient(180deg,#fff0b8,#ffd15c 46%,#e8951a);box-shadow:0 0 0 1px rgba(255,240,190,.7),0 10px 34px rgba(255,170,40,.38)}.inv small{font:500 14px/1.45 Outfit,Arial,sans-serif;color:#f4f7ff}
+.tutend{overflow-y:auto;justify-content:safe center}.tutend>*{flex:none}.tutend .inv{max-width:400px}
+@media (max-height:480px){.tutend{gap:8px;padding:12px 24px}.tutend img{width:54px;height:54px}.tutend .tt{font-size:36px;line-height:1}.tutend .motto{display:none}}
+@media (prefers-reduced-motion:reduce){.jr i.in{animation-duration:.2s}}
+</style>
 <section class="scr menu" id="start">
  <div class="logo bebas">HOOPORIA™<small>BASKETBALL DOMINOES</small></div>
  <div class="five bebas" data-t="five" data-tf="1">28 DOMINOES. THREE SPEEDS. ONE CHAMPION.</div>
@@ -808,14 +823,37 @@ const CEREMONY=(()=>{const F={port:['media/OPENING-PORTRAIT.mp4','media/OPENING-
  const bruno=()=>brunoLesson(lang);let seen=false;try{seen=sessionStorage.getItem('hoopdom-opening')==='1'}catch{}words();
  if(!seen&&!/[?&](opening=0|store_paid=|store_cancel=)/.test(location.search)){try{sessionStorage.setItem('hoopdom-opening','1')}catch{}start(bruno)}
  return{start,end,state:()=>({on,live,cur,t:v?v.currentTime:0,wait:!pl.hidden})}})();
+const JOURNEY=(()=>{const K=['celestial','crimson','sapphire','emerald','convergence'],STEP=5,W={en:{k:['CELESTIAL KINGDOM','CRIMSON KINGDOM','SAPPHIRE KINGDOM','EMERALD KINGDOM','THE CONVERGENCE'],h:'THE LEGENDARY JOURNEY™',s:'FOUR KINGDOMS. ONE JOURNEY. ONE CHAMPION.',b:'BEGIN YOUR JOURNEY',x:'BACK'},es:{k:['REINO CELESTIAL','REINO CARMESÍ','REINO ZAFIRO','REINO ESMERALDA','LA CONVERGENCIA'],h:'EL VIAJE LEGENDARIO™',s:'CUATRO REINOS. UN VIAJE. UN CAMPEÓN.',b:'COMIENZA TU VIAJE',x:'VOLVER'}},w=()=>W[lang]||W.en;
+ const at=g=>g.imp?4:Math.min(4,Math.floor(g.plays/STEP)),shape=()=>innerHeight>innerWidth?'portrait':'landscape',url=(k,o)=>'media/journey/'+K[k]+'-'+o+'.webp',ready={};
+ const game=$('game'),jr=doc.createElement('div');jr.className='jr';jr.setAttribute('aria-hidden','true');jr.innerHTML=K.map(()=>'<i></i>').join('');game.prepend(jr);
+ const bl=game.querySelector('.brandline'),nm=doc.createElement('span');nm.id='jrName';nm.textContent=bl.firstChild.textContent;bl.firstChild.replaceWith(nm);nm.after(' ');const brand=nm.textContent.trim();
+ let cur=-1,o='',gate=null,free=false;
+ function paint(){const n=shape();if(n===o)return;o=n;[...jr.children].forEach((e,k)=>{e.style.backgroundImage='url('+url(k,o)+')'});if(!ready[o])ready[o]=K.map((_,k)=>{const i=new Image();i.src=url(k,o);if(i.decode)i.decode().catch(()=>{});return i})}
+ function show(k){if(k===cur)return;const cut=k<cur||cur<0;cur=k;[...jr.children].forEach((e,i)=>{e.classList.toggle('on',i===k||(!cut&&i===k-1));e.classList.toggle('in',!cut&&i===k);e.onanimationend=i===k?()=>{if(cur===k)[...jr.children].forEach((x,n)=>{if(n!==k)x.classList.remove('on')});e.classList.remove('in')}:null});game.dataset.kingdom=K[k];nm.textContent=w().k[k];if(!cut){nm.classList.remove('new');void nm.offsetWidth;nm.classList.add('new')}}
+ const rd=render;render=function(){rd();if(!G)return;if(G.tut){nm.textContent=brand;return}show(at(G))};
+ function close(){if(gate){gate.remove();gate=null}}
+ function open(go){close();paint();const t=w(),d=gate=doc.createElement('div');d.className='jg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',t.h);d.innerHTML='<div class="jgp"></div><button type="button" class="jgx">‹ '+t.x+'</button><div class="jgt"><h2 class="bebas">'+t.h+'</h2><p>'+t.s+'</p><button type="button" class="go gd jgb">'+t.b+'</button></div>';
+  doc.body.appendChild(d);const back=()=>{close();$('chRules').hidden=true;$('results').hidden=true;$('game').hidden=true;$('start').hidden=false;showBests()};d.querySelector('.jgx').onclick=back;d.onkeydown=e=>{if(e.key==='Escape')back()};d.querySelector('.jgb').onclick=()=>{close();go()};d.querySelector('.jgb').focus({preventScroll:true})}
+ const quiet=/[?&]opening=0/.test(location.search),ng=newGame;
+ newGame=function(m,...a){const direct=quiet||START_ROUND===2||free||!$('results').hidden;free=false;cur=-1;if(direct)return ng(m,...a);$('start').hidden=true;open(()=>ng(m,...a))};
+ const cg=$('chrGo').onclick;$('chrGo').onclick=()=>{if(quiet)return cg();$('chRules').hidden=true;open(()=>{free=true;if($('chRules').dataset.off)$('chRules').hidden=false;cg()})};
+ addEventListener('resize',paint);paint();
+ return{at,state:()=>({k:cur,name:K[cur],o,gate:!!gate,ready:(ready[o]||[]).every(i=>i.complete&&i.naturalWidth>0)})}})();
 (()=>{const S=window.GostarStore;if(!S)return;
  const free=(m)=>m==='practice'&&(LS.get('hoopdom.bpm',60)||60)===60,own=()=>S.owns('dominoes'),ng=newGame;
  newGame=function(m,...a){if(own()||free(m)||START_ROUND===2)return ng(m,...a);try{doc.fullscreenElement&&doc.exitFullscreen().catch(()=>{})}catch{}$('results').hidden=true;$('game').hidden=true;$('start').hidden=false;showBests();S.open('dominoes')};
  doc.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-oe],#chrGo');if(!b||own())return;e.preventDefault();e.stopImmediatePropagation();$('chRules').hidden=true;$('start').hidden=false;S.open('dominoes')},true);
  const y=doc.createElement('style');y.textContent='#gsBadge{justify-self:center;text-align:center}#gsBadge button{min-height:48px;padding:0 24px;border-radius:999px;border:1px solid rgba(240,181,69,.7);background:rgba(240,181,69,.12);color:#ffd27a;font:700 15px/1.2 inherit;font-family:inherit;letter-spacing:.06em;cursor:pointer}#gsBadge button:disabled{border-color:rgba(255,255,255,.2);background:none;color:#dbe5fb;cursor:default}#gsFree{text-align:center;max-width:34em;justify-self:center}';doc.head.appendChild(y);
  const b=doc.createElement('div');b.id='gsBadge';$('fan').before(b);S.badge(b,'dominoes');const n=doc.createElement('div');n.className='small';n.id='gsFree';b.after(n);
- const w=()=>{n.textContent=own()?'':lang==='es'?'GRATIS: la ceremonia, la lección de BRUNO™ y PRÁCTICA a 60 BPM. Con el pase: 90 y 120 BPM, SOLO, RETO DIARIO y CAMPEONATO.':'FREE: the ceremony, BRUNO™\'s lesson and PRACTICE at 60 BPM. With the pass: 90 and 120 BPM, SOLO, DAILY CHALLENGE and CHAMPIONSHIP.';n.hidden=own()};
+ const w=()=>{n.textContent=own()?'':lang==='es'?'GRATIS: la ceremonia, la lección de BRUNO™ y PRÁCTICA a 60 BPM. Con el pase: 90 y 120 BPM, SOLO, RETO DIARIO y CAMPEONATO.':'FREE: the ceremony, BRUNO™\'s lesson and PRACTICE at 60 BPM. With the pass: 90 and 120 BPM, SOLO, DAILY CHALLENGE and CHAMPIONSHIP.';n.hidden=own();b.hidden=!own()};
  const ap=apply;let L='';apply=function(){ap();w();if(L!==lang){L=lang;S.refresh&&S.refresh()}};S.onChange(w);w()})();
+const INVITE=(()=>{const S=window.GostarStore,own=()=>!!S&&S.owns('dominoes'),W={en:['GET COMPLETE ACCESS — $1.99','Four premium games. 90 days. One payment. No subscription.','EVALUATION COPY: payment is off here.'],es:['OBTENER ACCESO COMPLETO — $1.99','Cuatro juegos premium. 90 días. Un solo pago. Sin suscripción.','COPIA DE EVALUACIÓN: aquí no se cobra.']},all=[];
+ function make(where){const e=doc.createElement('div');e.className='inv';e.dataset.at=where;e.innerHTML='<button type="button"></button><small></small>';const b=e.firstChild,s=e.lastChild;b.onclick=()=>{try{TA.pause()}catch{}if(S)S.open('dominoes');else s.textContent=(W[lang]||W.en)[2]};all.push(e);say(e);return e}
+ function say(e){const t=W[lang]||W.en;e.firstChild.textContent=t[0];e.lastChild.textContent=t[1];e.hidden=own()||e.dataset.off==='1'}
+ const paint=()=>all.forEach(say);$('fan').before(make('selection'));const r=make('results');r.dataset.off='1';$('again').closest('.row2').after(r);
+ const ap=apply;apply=function(){ap();paint()};const fn=finish;finish=function(how){const g=G;fn(how);r.dataset.off=g&&g.mode==='practice'&&!g.tut?'0':'1';paint()};
+ const td=tutDone;tutDone=function(how){td(how);let n=0;const w=()=>{const d=$('tutEnd');if(d){if(!d.querySelector('.inv'))d.querySelector('.tri').after(make('lesson'));return}if(++n<80)setTimeout(w,100)};w()};
+ if(S)S.onChange(paint);paint();return{own,paint}})();
 </script>
 </body>
 </html>

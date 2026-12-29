@@ -1,0 +1,8 @@
+// THE INVITATION (directive 29 Dec 2026, 11:31): GET COMPLETE ACCESS, at the game selection, at the end of BRUNO's lesson and with the free practice results. Never during a game, never for someone who already has the pass.
+const INVITE=(()=>{const S=window.GostarStore,own=()=>!!S&&S.owns('dominoes'),W={en:['GET COMPLETE ACCESS — $1.99','Four premium games. 90 days. One payment. No subscription.','EVALUATION COPY: payment is off here.'],es:['OBTENER ACCESO COMPLETO — $1.99','Cuatro juegos premium. 90 días. Un solo pago. Sin suscripción.','COPIA DE EVALUACIÓN: aquí no se cobra.']},all=[];
+ function make(where){const e=doc.createElement('div');e.className='inv';e.dataset.at=where;e.innerHTML='<button type="button"></button><small></small>';const b=e.firstChild,s=e.lastChild;b.onclick=()=>{try{TA.pause()}catch{}if(S)S.open('dominoes');else s.textContent=(W[lang]||W.en)[2]};all.push(e);say(e);return e}
+ function say(e){const t=W[lang]||W.en;e.firstChild.textContent=t[0];e.lastChild.textContent=t[1];e.hidden=own()||e.dataset.off==='1'}
+ const paint=()=>all.forEach(say);$('fan').before(make('selection'));const r=make('results');r.dataset.off='1';$('again').closest('.row2').after(r);
+ const ap=apply;apply=function(){ap();paint()};const fn=finish;finish=function(how){const g=G;fn(how);r.dataset.off=g&&g.mode==='practice'&&!g.tut?'0':'1';paint()};
+ const td=tutDone;tutDone=function(how){td(how);let n=0;const w=()=>{const d=$('tutEnd');if(d){if(!d.querySelector('.inv'))d.querySelector('.tri').after(make('lesson'));return}if(++n<80)setTimeout(w,100)};w()};
+ if(S)S.onChange(paint);paint();return{own,paint}})();
