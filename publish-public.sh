@@ -28,4 +28,9 @@ for f in 001-fortress-main 001-fortress 002-recall-main 002-recall 003-recogniti
   grep -qi '<meta name="robots"' "$p" || sed -i '0,/<head[^>]*>/s//&<meta name="robots" content="noindex">/' "$p"
   grep -qi 'name="robots"[^>]*noindex' "$p" || { echo "noindex not applied: $f"; exit 1; }
 done
+# The hosting keeps answering for files that a new release leaves out, so these former addresses get a notice instead.
+mkdir -p public/docs
+for f in docs/THE-FOUR-DEPLOYMENT-PLAN.md docs/THE-FOUR-PRIVACY-AUDIT.md brand/make-brand.py brand/make-covers.py; do
+  echo "This document is not public." > "public/$f"
+done
 echo "public site: $(find public -type f | wc -l) files"
