@@ -6,19 +6,19 @@ R = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.'); B = 'https://hoopor
 A, Z = '<!-- search:begin -->', '<!-- search:end -->'
 PASS = 'Four premium games, 90 days, $1.99, one payment, no subscription.'
 P = {  # file: (address, title, description, preview picture, language)
- 'home.html': (B + '/', 'HOOPORIA™ | Online Basketball Games and Championships', 'Play online basketball games on your phone or computer: INFINITY, PRISM, PULSE and BASKETBALL DOMINOES. ' + PASS, 'home', 'en'),
- 'dominoes/index.html': (B + '/dominoes/', 'Basketball Dominoes: Online Game and Championships | HOOPORIA™', 'Basketball Dominoes by HOOPORIA™: match 28 golden dominoes to the beat through four legendary kingdoms. Practice free, then play daily and weekly championships.', 'dominoes', 'en'),
+ 'home.html': (B + '/', 'HOOPORIA™ | Online Basketball Games and Championships', 'Play online basketball games on your phone or computer: INFINITY, PRISM, PULSE and BASKETBALL DOMINOES. ' + PASS, 'hooporia-world', 'en'),
+ 'dominoes/index.html': (B + '/dominoes/', 'Basketball Dominoes: Online Game and Championships | HOOPORIA™', 'Basketball Dominoes by HOOPORIA™: match 28 golden dominoes to the beat through four legendary kingdoms. Practice free, then play daily and weekly championships.', 'hooporia-dominoes', 'en'),
  'legends/index.html': (B + '/legends/', 'HOOPORIA™ LEGENDS: Free Basketball Fantasy Art Gallery', '52 legends, four kingdoms, one universe. Explore the free HOOPORIA™ LEGENDS art gallery and its cinematic stories, with a new legend every Friday from January 8, 2027.', 'legends', 'en'),
  'cinematic/infinity/index.html': (B + '/cinematic/infinity/', 'INFINITY: Basketball Number Game | HOOPORIA™', 'Numbered basketballs orbit center court. Find them in order, from 1 to the last. Play INFINITY by HOOPORIA™ on your phone or computer, with a free preview.', 'infinity', 'en'),
  'cinematic/prism/index.html': (B + '/cinematic/prism/', 'PRISM: Basketball Pattern Game | HOOPORIA™', 'A pattern of basketballs lights up in gold and returns with one ball changed. Can you find it? Play PRISM by HOOPORIA™, with a free preview.', 'prism', 'en'),
  'cinematic/pulse/index.html': (B + '/cinematic/pulse/', 'PULSE: Basketball Rhythm Game | HOOPORIA™', 'Basketball meets rhythm. Hear the call, answer it ball by ball on the beat, and build the arena anthem. Play PULSE by HOOPORIA™, with a free preview.', 'pulse', 'en'),
- 'cinematic/terms.html': (B + '/cinematic/terms.html', 'Terms of Sale | HOOPORIA™', 'HOOPORIA™ terms of sale. THE COMPLETE COLLECTION: four premium games for 90 days, US$1.99, one payment, no subscription and no automatic renewal.', 'home', 'en'),
- 'cinematic/privacy.html': (B + '/cinematic/privacy.html', 'Privacy | HOOPORIA™', 'How HOOPORIA™ protects your privacy: no ads, no tracking and no selling of data.', 'home', 'en'),
+ 'cinematic/terms.html': (B + '/cinematic/terms.html', 'Terms of Sale | HOOPORIA™', 'HOOPORIA™ terms of sale. THE COMPLETE COLLECTION: four premium games for 90 days, US$1.99, one payment, no subscription and no automatic renewal.', 'hooporia-world', 'en'),
+ 'cinematic/privacy.html': (B + '/cinematic/privacy.html', 'Privacy | HOOPORIA™', 'How HOOPORIA™ protects your privacy: no ads, no tracking and no selling of data.', 'hooporia-world', 'en'),
  'index.html': (M + '/', 'THE FOUR: Free Basketball Challenges | HOOPORIA™', 'THE FOUR by HOOPORIA™: four basketball challenges, one champion. RECALL, RECOGNITION, REPLAY and FORTRESS, 60 seconds each. Free to play, in English and Spanish.', 'four', 'en'),
  'four-leaderboard.html': (M + '/four-leaderboard.html', 'THE FOUR: Practice Rankings | HOOPORIA™', 'Practice rankings of THE FOUR, the free basketball challenge by HOOPORIA™. Mejores campeonatos de práctica por jugador.', 'four', 'es'),
  'four-rules.html': (M + '/four-rules.html', 'THE FOUR: Reglas · Rules | HOOPORIA™', 'Reglas de competidores de THE FOUR, en español e inglés. Competitor rules of THE FOUR, the free basketball challenge by HOOPORIA™.', 'four', 'es'),
 }
-ES = (B + '/es/', 'HOOPORIA™ | Juegos de baloncesto en línea y campeonatos', 'Juegos de baloncesto en línea para tu celular o computadora: INFINITY, PRISM, PULSE y BASKETBALL DOMINOES. Cuatro juegos, 90 días, $1.99, un solo pago, sin suscripción.', 'home', 'es')
+ES = (B + '/es/', 'HOOPORIA™ | Juegos de baloncesto en línea y campeonatos', 'Juegos de baloncesto en línea para tu celular o computadora: INFINITY, PRISM, PULSE y BASKETBALL DOMINOES. Cuatro juegos, 90 días, $1.99, un solo pago, sin suscripción.', 'hooporia-world', 'es')
 ORG = {'@type': 'Organization', '@id': B + '/#org', 'name': 'Gostar Digital LLC', 'brand': {'@type': 'Brand', 'name': 'HOOPORIA'}, 'url': 'https://gostardigital.com/', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Loíza', 'addressRegion': 'PR', 'addressCountry': 'US'}}
 def offer(url): return {'@type': 'Offer', 'price': '1.99', 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock', 'url': url, 'seller': {'@id': B + '/#org'}}
 def ld(f, a, d, pic, lang):
@@ -27,7 +27,7 @@ def ld(f, a, d, pic, lang):
         g = [ORG, {'@type': 'WebSite', '@id': B + '/#site', 'name': 'HOOPORIA', 'alternateName': ['HOOPORIA.COM', 'The World of HOOPORIA'], 'url': B + '/', 'inLanguage': ['en', 'es-PR'], 'publisher': {'@id': B + '/#org'}},
              {'@type': 'Product', 'name': 'HOOPORIA™ THE COMPLETE COLLECTION, 90-day access', 'description': d, 'image': img, 'brand': {'@type': 'Brand', 'name': 'HOOPORIA'}, 'offers': offer(a + '#buy')}]
     elif '/dominoes/' in a or '/cinematic/' in a and a.endswith('/') or a == M + '/':
-        name = {'dominoes': 'HOOPORIA™ BASKETBALL DOMINOES', 'infinity': 'HOOPORIA™ INFINITY', 'prism': 'HOOPORIA™ PRISM', 'pulse': 'HOOPORIA™ PULSE', 'four': 'HOOPORIA™ THE FOUR'}[pic]
+        name = {'hooporia-dominoes': 'HOOPORIA™ BASKETBALL DOMINOES', 'infinity': 'HOOPORIA™ INFINITY', 'prism': 'HOOPORIA™ PRISM', 'pulse': 'HOOPORIA™ PULSE', 'four': 'HOOPORIA™ THE FOUR'}[pic]
         g = [ORG, {'@type': 'VideoGame', 'name': name, 'description': d, 'url': a, 'image': img, 'genre': 'Basketball', 'gamePlatform': 'Web browser', 'operatingSystem': 'Any', 'applicationCategory': 'Game', 'inLanguage': ['en', 'es-PR'], 'publisher': {'@id': B + '/#org'}}]
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' if g else ''
 def head(f, m):
