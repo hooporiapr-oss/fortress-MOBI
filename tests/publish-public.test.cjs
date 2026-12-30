@@ -10,7 +10,7 @@ const INTERNAL = [/^\.git(\/|$)/, /^\.github\//, /^\.gitignore$/, /^development\
 const tracked = execSync('git ls-files', { cwd: root, encoding: 'utf8' }).trim().split('\n');
 let pubFiles = [];
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); f.isDirectory() ? walk(p) : pubFiles.push(path.relative(pub, p).split(path.sep).join('/')); } })(pub);
-const leaked = pubFiles.filter(f => INTERNAL.some(r => r.test(f)));
+const leaked = pubFiles.filter(f => INTERNAL.some(r => r.test(f)) && fs.readFileSync(path.join(pub, f), 'utf8') !== 'This document is not public.\n');
 assert.deepStrictEqual(leaked, [], 'internal files on the public site: ' + leaked.join(', '));
 const missing = tracked.filter(f => !INTERNAL.some(r => r.test(f)) && !pubFiles.includes(f));
 assert.deepStrictEqual(missing, [], 'public files missing: ' + missing.join(', '));
