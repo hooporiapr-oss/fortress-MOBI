@@ -8,7 +8,7 @@ rm -rf public
 mkdir public
 tar -cf - \
   --exclude=./public --exclude=./.git --exclude=./.github --exclude=./.gitignore \
-  --exclude=./development --exclude=./database --exclude=./tests --exclude=./coach-memory \
+  --exclude=./development --exclude=./database --exclude=./tests --exclude=./coach-memory --exclude=./docs --exclude="./brand/make-*.py" \
   --exclude=./prueba-juegos.js --exclude=./prueba-reset.js --exclude=./prueba-sin-training.js --exclude=./prueba-tablero.js \
   --exclude=./publish-public.sh \
   . | tar -xf - -C public
@@ -19,4 +19,13 @@ if [ -f "$R" ]; then
   sed -i '0,/<head>/s##<head><script>try{if(sessionStorage.getItem("fortress-mobile-gate-pass")!=="1")location.replace("/index.html")}catch(e){location.replace("/index.html")}</script>#' "$R"
   grep -q 'fortress-mobile-gate-pass' "$R" || { echo "guard not applied to Ritnome"; exit 1; }
 fi
+# Pages that are not for the public search results (John Burgos, 30 Dec 2026): on the PUBLIC copy only,
+# they ask search engines not to list them. They keep working exactly as before for whoever uses them.
+for f in 001-fortress-main 001-fortress 002-recall-main 002-recall 003-recognition-main 003-recognition 004-replay-main 004-replay 005-reset \
+  access coach fortress-mobile-hub four-admin four-championship home-storefront programas report tablero-gym warmup-final ritnome/v0.1.0-dev/index; do
+  p="public/$f.html"
+  [ -f "$p" ] || { echo "page missing: $f"; exit 1; }
+  grep -qi '<meta name="robots"' "$p" || sed -i '0,/<head[^>]*>/s//&<meta name="robots" content="noindex">/' "$p"
+  grep -qi 'name="robots"[^>]*noindex' "$p" || { echo "noindex not applied: $f"; exit 1; }
+done
 echo "public site: $(find public -type f | wc -l) files"

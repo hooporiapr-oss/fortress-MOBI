@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), assert = require('assert');
 const root = path.join(__dirname, '..');
 execSync('sh publish-public.sh', { cwd: root, stdio: 'inherit' });
 const pub = path.join(root, 'public');
-const INTERNAL = [/^\.git(\/|$)/, /^\.github\//, /^\.gitignore$/, /^development\//, /^database\//, /^tests\//, /^coach-memory\//,
+const INTERNAL = [/^\.git(\/|$)/, /^\.github\//, /^\.gitignore$/, /^development\//, /^database\//, /^tests\//, /^coach-memory\//, /^docs\//, /^brand\/make-[^/]+\.py$/,
   /^prueba-(juegos|reset|sin-training|tablero)\.js$/, /^publish-public\.sh$/];
 const tracked = execSync('git ls-files', { cwd: root, encoding: 'utf8' }).trim().split('\n');
 let pubFiles = [];
@@ -34,5 +34,13 @@ assert.deepStrictEqual(brokenCaused, [], 'page references broken by publishing: 
 const R = 'ritnome/v0.1.0-dev/index.html';
 assert(/fortress-mobile-gate-pass/.test(fs.readFileSync(path.join(pub, R), 'utf8')), 'Ritnome public copy has no program guard');
 assert(!/fortress-mobile-gate-pass/.test(fs.readFileSync(path.join(root, R), 'utf8')), 'Ritnome source file must stay untouched');
+// search layer: every address in the sitemap exists, is listable and has one title, description, preferred address and preview picture
+const sm = [...fs.readFileSync(path.join(pub, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/hooporia\.com\/([^<]*)<\/loc>/g)].map(m => m[1]);
+assert(sm.length >= 9 && /Sitemap: https:\/\/hooporia\.com\/sitemap\.xml/.test(fs.readFileSync(path.join(pub, 'robots.txt'), 'utf8')));
+for (const a of sm) { const f = a === '' ? 'home.html' : a.endsWith('/') ? a + 'index.html' : a, s = fs.readFileSync(path.join(pub, f), 'utf8').split('</head>')[0];
+  for (const r of [/<title>/g, /name="description"/g, /rel="canonical"/g, /property="og:image"/g]) assert.strictEqual((s.match(r) || []).length, 1, f + ' ' + r);
+  assert(!/noindex/.test(s), f); assert(s.includes('rel="canonical" href="https://hooporia.com/' + a + '"'), f + ' preferred address');
+  assert(fs.existsSync(path.join(pub, s.match(/og:image" content="https:\/\/hooporia\.com\/([^"]+)/)[1])), f + ' preview picture'); }
+for (const f of ['coach', 'report', 'programas', 'access', 'four-admin', 'tablero-gym']) assert(/name="robots" content="[^"]*noindex/.test(fs.readFileSync(path.join(pub, f + '.html'), 'utf8')), f);
 fs.rmSync(pub, { recursive: true, force: true });
 console.log('PASS: no internal files published, all public files present, no page reference broken by publishing');
