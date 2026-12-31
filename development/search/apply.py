@@ -2,32 +2,37 @@
 Writes ONLY the head of the public pages (title, description, address, previews, structured data), /es/, sitemap.xml and robots.txt. Design, films, games and prices are never touched.
 Run it again after dominoes/derive.py, gallery/build.py or any change to home.html. Running it twice changes nothing."""
 import html, json, pathlib, re, subprocess, sys
-R = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.'); B = 'https://hooporia.com'; M = 'https://hooporia.mobi'; DAY = '2026-12-30'
+R = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.'); B = 'https://hooporia.com'; M = 'https://hooporia.mobi'; DAY = '2026-12-31'
 A, Z = '<!-- search:begin -->', '<!-- search:end -->'
-PASS = 'Four premium games, 90 days, $1.99, one payment, no subscription.'
+PASS = 'Five premium games, 90 days, $1.99, one payment, no subscription.'
 P = {  # file: (address, title, description, preview picture, language)
- 'home.html': (B + '/', 'HOOPORIA™ | Online Basketball Games and Championships', 'Play online basketball games on your phone or computer: INFINITY, PRISM, PULSE and BASKETBALL DOMINOES. ' + PASS, 'hooporia-world', 'en'),
- 'dominoes/index.html': (B + '/dominoes/', 'Basketball Dominoes: Online Game and Championships | HOOPORIA™', 'Basketball Dominoes by HOOPORIA™: match 28 golden dominoes to the beat through four legendary kingdoms. Practice free, then play daily and weekly championships.', 'hooporia-dominoes', 'en'),
+ 'home.html': (B + '/', 'HOOPORIA™ | Basketball Dominoes Online: 1-on-1 or Solo', 'Play Basketball Dominoes online, 1-on-1 with a friend or solo, first to 100. Plus SHOT CLOCK, INFINITY, PRISM and PULSE. Five games, 90 days, $1.99, no subscription.', 'basketball-dominoes', 'en'),
+ 'dominoes/index.html': (B + '/dominoes/', 'Basketball Dominoes: Play Online 1-on-1 or Solo | HOOPORIA™', 'Real dominoes with golden basketballs, first to 100 points. Play Basketball Dominoes online 1-on-1 with a friend, or solo against the computer. First round free.', 'basketball-dominoes', 'en'),
+ 'dominoes/training-camp/index.html': (B + '/dominoes/training-camp/', "BRUNO'S Training Camp: Learn to Play Dominoes Free | HOOPORIA™", 'Never played dominoes? BRUNO teaches you in ten short interactive lessons with golden basketball dominoes. Free, no registration, in 14 languages.', 'basketball-dominoes', 'en'),
+ 'shot-clock/index.html': (B + '/shot-clock/', 'SHOT CLOCK: Fast Basketball Domino Game | HOOPORIA™', 'Beat the clock with 28 golden dominoes. SHOT CLOCK by HOOPORIA™ is a fast matching game with daily and weekly rankings. Practice free on your phone or computer.', 'shot-clock', 'en'),
  'legends/index.html': (B + '/legends/', 'HOOPORIA™ LEGENDS: Free Basketball Fantasy Art Gallery', '52 legends, four kingdoms, one universe. Explore the free HOOPORIA™ LEGENDS art gallery and its cinematic stories, with a new legend every Friday from April 2027.', 'legends', 'en'),
  'cinematic/infinity/index.html': (B + '/cinematic/infinity/', 'INFINITY: Basketball Number Game | HOOPORIA™', 'Numbered basketballs orbit center court. Find them in order, from 1 to the last. Play INFINITY by HOOPORIA™ on your phone or computer, with a free preview.', 'infinity', 'en'),
  'cinematic/prism/index.html': (B + '/cinematic/prism/', 'PRISM: Basketball Pattern Game | HOOPORIA™', 'A pattern of basketballs lights up in gold and returns with one ball changed. Can you find it? Play PRISM by HOOPORIA™, with a free preview.', 'prism', 'en'),
  'cinematic/pulse/index.html': (B + '/cinematic/pulse/', 'PULSE: Basketball Rhythm Game | HOOPORIA™', 'Basketball meets rhythm. Hear the call, answer it ball by ball on the beat, and build the arena anthem. Play PULSE by HOOPORIA™, with a free preview.', 'pulse', 'en'),
- 'cinematic/terms.html': (B + '/cinematic/terms.html', 'Terms of Sale | HOOPORIA™', 'HOOPORIA™ terms of sale. THE COMPLETE COLLECTION: four premium games for 90 days, US$1.99, one payment, no subscription and no automatic renewal.', 'hooporia-world', 'en'),
- 'cinematic/privacy.html': (B + '/cinematic/privacy.html', 'Privacy | HOOPORIA™', 'How HOOPORIA™ protects your privacy: no ads, no tracking and no selling of data.', 'hooporia-world', 'en'),
+ 'cinematic/terms.html': (B + '/cinematic/terms.html', 'Terms of Sale | HOOPORIA™', 'HOOPORIA™ terms of sale. THE COMPLETE COLLECTION: five premium games for 90 days, US$1.99, one payment, no subscription and no automatic renewal.', 'basketball-dominoes', 'en'),
+ 'cinematic/privacy.html': (B + '/cinematic/privacy.html', 'Privacy | HOOPORIA™', 'How HOOPORIA™ protects your privacy: no ads, no tracking and no selling of data.', 'basketball-dominoes', 'en'),
  'index.html': (M + '/', 'THE FOUR: Free Basketball Challenges | HOOPORIA™', 'THE FOUR by HOOPORIA™: four basketball challenges, one champion. RECALL, RECOGNITION, REPLAY and FORTRESS, 60 seconds each. Free to play, in English and Spanish.', 'four', 'en'),
  'four-leaderboard.html': (M + '/four-leaderboard.html', 'THE FOUR: Practice Rankings | HOOPORIA™', 'Practice rankings of THE FOUR, the free basketball challenge by HOOPORIA™. Mejores campeonatos de práctica por jugador.', 'four', 'es'),
  'four-rules.html': (M + '/four-rules.html', 'THE FOUR: Reglas · Rules | HOOPORIA™', 'Reglas de competidores de THE FOUR, en español e inglés. Competitor rules of THE FOUR, the free basketball challenge by HOOPORIA™.', 'four', 'es'),
 }
-ES = (B + '/es/', 'HOOPORIA™ | Juegos de baloncesto en línea y campeonatos', 'Juegos de baloncesto en línea para tu celular o computadora: INFINITY, PRISM, PULSE y BASKETBALL DOMINOES. Cuatro juegos, 90 días, $1.99, un solo pago, sin suscripción.', 'hooporia-world', 'es')
+ES = (B + '/es/', 'HOOPORIA™ | Dominó de baloncesto en línea: 1 contra 1 o solo', 'Juega Basketball Dominoes en línea, uno contra uno con un amigo o solo, a 100 puntos. Y también SHOT CLOCK, INFINITY, PRISM y PULSE. Cinco juegos, 90 días, $1.99, sin suscripción.', 'basketball-dominoes', 'es')
 ORG = {'@type': 'Organization', '@id': B + '/#org', 'name': 'Gostar Digital LLC', 'brand': {'@type': 'Brand', 'name': 'HOOPORIA'}, 'url': 'https://gostardigital.com/', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Loíza', 'addressRegion': 'PR', 'addressCountry': 'US'}}
+LANGS = ['en', 'es-PR', 'pt', 'fr', 'de', 'it', 'fil', 'ja', 'ko', 'zh', 'hi', 'id', 'ar', 'th']
 def offer(url): return {'@type': 'Offer', 'price': '1.99', 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock', 'url': url, 'seller': {'@id': B + '/#org'}}
 def ld(f, a, d, pic, lang):
     img = f'{B}/share/{pic}.jpg'; g = []
     if a in (B + '/', B + '/es/'):
         g = [ORG, {'@type': 'WebSite', '@id': B + '/#site', 'name': 'HOOPORIA', 'alternateName': ['HOOPORIA.COM', 'The World of HOOPORIA'], 'url': B + '/', 'inLanguage': ['en', 'es-PR'], 'publisher': {'@id': B + '/#org'}},
              {'@type': 'Product', 'name': 'HOOPORIA™ THE COMPLETE COLLECTION, 90-day access', 'description': d, 'image': img, 'brand': {'@type': 'Brand', 'name': 'HOOPORIA'}, 'offers': offer(a + '#buy')}]
-    elif '/dominoes/' in a or '/cinematic/' in a and a.endswith('/') or a == M + '/':
-        name = {'hooporia-dominoes': 'HOOPORIA™ BASKETBALL DOMINOES', 'infinity': 'HOOPORIA™ INFINITY', 'prism': 'HOOPORIA™ PRISM', 'pulse': 'HOOPORIA™ PULSE', 'four': 'HOOPORIA™ THE FOUR'}[pic]
+    elif 'training-camp' in a:
+        g = [ORG, {'@type': 'Course', 'name': "BRUNO'S TRAINING CAMP", 'description': d, 'url': a, 'image': img, 'isAccessibleForFree': True, 'inLanguage': LANGS, 'provider': {'@id': B + '/#org'}, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'category': 'Free'}, 'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'Online', 'courseWorkload': 'PT20M'}}]
+    elif '/shot-clock/' in a or '/dominoes/' in a or '/cinematic/' in a and a.endswith('/') or a == M + '/':
+        name = {'basketball-dominoes': 'HOOPORIA™ BASKETBALL DOMINOES', 'shot-clock': 'HOOPORIA™ SHOT CLOCK', 'infinity': 'HOOPORIA™ INFINITY', 'prism': 'HOOPORIA™ PRISM', 'pulse': 'HOOPORIA™ PULSE', 'four': 'HOOPORIA™ THE FOUR'}[pic]
         g = [ORG, {'@type': 'VideoGame', 'name': name, 'description': d, 'url': a, 'image': img, 'genre': 'Basketball', 'gamePlatform': 'Web browser', 'operatingSystem': 'Any', 'applicationCategory': 'Game', 'inLanguage': ['en', 'es-PR'], 'publisher': {'@id': B + '/#org'}}]
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' if g else ''
 def head(f, m):

@@ -1,0 +1,93 @@
+"""HOOPORIA.COM around its flagship (John Burgos, 31 Dec 2026, 14:38 to 14:42): the opening film, then the game selection. THE MAIN EVENT: BASKETBALL DOMINOES. THE TRAINING EXPERIENCE: SHOT CLOCK, INFINITY, PRISM, PULSE. THE DISCOVERY EXPERIENCE: LEGENDS.
+THE FOUR leaves this page and stays whole at HOOPORIA.MOBI. One pass, five premium games, $1.99, 90 days. python3 development/flagship/home.py, then development/search/apply.py (which writes /es/, /cinematic/ and the sitemap)."""
+import pathlib, re
+H = pathlib.Path(__file__).resolve().parent; R = H.parent.parent; s = (H / 'home-approved-2026-12-30.html').read_bytes().decode('utf-8')
+def r(a, b, n=1):
+    global s; assert s.count(a) == n, (a[:110], s.count(a)); s = s.replace(a, b)
+def cut(a, b, new):
+    global s; assert s.count(a) == 1, (a[:90], s.count(a)); i = s.index(a); j = s.index(b, i); s = s[:i] + new + s[j:]
+# ---- the grand opening: the approved film, and one touch for its sound
+cut('<div id="open" role="dialog" aria-label="HOOPORIA">', '<header class="top"', '''<div id="open" class="film" role="dialog" aria-label="HOOPORIA">
+  <div class="obg"></div><video id="oV" playsinline preload="auto" disablepictureinpicture></video>
+  <button class="btn chrome" id="oGo" type="button" hidden>▶ <span data-i="enter">ENTER</span></button>
+  <button class="btn chrome" id="oSnd" type="button" hidden>♪ <span data-i="snd">TAP FOR SOUND</span></button>
+  <button class="chip" id="oSkip" data-i="skip">Skip ›</button>
+</div>
+
+''')
+r('</style>\n</head>', '''#open.film{background:#000;display:block}#open .obg{position:absolute;inset:-8%;background:center/cover no-repeat;filter:blur(36px) brightness(.3)}#open video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .75s ease}#open.dark video,#open.dark .obg{opacity:0;transition:opacity .75s ease}
+#open.film .btn{position:absolute;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap}#open.film #oGo{top:46%}#open.film #oSnd{bottom:calc(78px + env(safe-area-inset-bottom));min-height:52px}#open .btn[hidden]{display:none}@media(max-height:480px){#open.film #oSnd{bottom:calc(16px + env(safe-area-inset-bottom))}}
+/* the main event */
+#main{padding-bottom:20px}#w4 .lens::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(3,5,15,.86) 30%,rgba(3,5,15,.1) 66%),linear-gradient(0deg,var(--bg),transparent 24%),linear-gradient(180deg,var(--bg),transparent 16%)!important}#w4{--bg:#03050f;--c:#5b8cff;--grad:linear-gradient(180deg,#fff7d6,#ffd264 38%,#b77616 60%,#ffe28c)}#w4 .uni{color:#ffe28c}#w4 .steps i{background-color:#0b1740;border-color:rgba(255,210,122,.6);color:#ffe28c}#w4 .steps li{color:#dbe5fb}#w4 .inc{color:#cfdcff}
+#w4 .phone,#w5 .phone{position:absolute;right:7vw;top:50%;transform:translateY(-50%);width:min(25vw,330px);z-index:1;border-radius:34px;border:3px solid #e9c566;box-shadow:0 30px 90px #000,0 0 70px rgba(80,130,255,.35);display:block}
+.btn.royal{color:#fff;background:linear-gradient(180deg,#4d7bf0,#1f3fa8 60%,#10246a);box-shadow:0 0 0 1px rgba(255,220,140,.7),0 12px 40px rgba(60,110,255,.35)}.doors .names small{display:block;margin-top:4px;font-size:.86em;font-weight:600;color:#ffe28c;letter-spacing:.02em}
+.door.m::after{background:linear-gradient(0deg,rgba(3,5,15,.96) 0%,rgba(3,5,15,.5) 38%,transparent 68%),linear-gradient(180deg,#03050f 0%,transparent 20%)}.door .main-c{background:linear-gradient(180deg,#fff7d6,#ffd264 40%,#c98a1e 70%,#ffe28c);-webkit-background-clip:text;background-clip:text;color:transparent}.main-c{background:linear-gradient(180deg,#fff7d6,#ffd264 40%,#c98a1e 70%,#ffe28c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.doors{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}.door .big{font-size:clamp(38px,4.6vw,84px)}
+#w5{--bg:#0a0301;--c:#ff7a2a;--grad:linear-gradient(180deg,#ffffff,#ffd9b0 34%,#ff7a2a 72%,#d8310c);background:var(--bg)}#w5 .uni{color:#ffb38a}#w5 .inc{color:#ffcfb0}#w5 .in{display:block}#w5 .in>*{max-width:min(44vw,540px)}#w5 .lens video,#w5 .lens img{object-position:50% 40%;left:12%;width:88%}#w5 .lens::after{background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 12.5%,rgba(10,3,1,.8) 32%,rgba(10,3,1,.04) 58%),linear-gradient(0deg,var(--bg),transparent 24%),linear-gradient(180deg,var(--bg),transparent 16%)}
+@media (max-width:1100px) and (orientation:portrait),(max-width:820px){.doors{grid-template-columns:1fr;grid-template-rows:1.35fr 1fr 1fr}#w4 .phone,#w5 .phone{position:static;transform:none;width:min(62vw,280px);margin:10px auto 56px}#w5 .in>*{max-width:none}#w5 .lens{aspect-ratio:4/5;max-height:70svh;margin-top:0}#w5 .lens video,#w5 .lens img{left:0;width:100%}#w5 .lens::after{background:linear-gradient(0deg,var(--bg),transparent 34%)}#w5 .in{margin-top:-60px;padding-top:0}.door .big{font-size:clamp(38px,11vw,72px)}}
+@media (max-width:480px){.stage .row .btn{padding:0 14px;letter-spacing:.06em;text-indent:.06em;font-size:clamp(14px,4vw,16px)}}
+</style>
+</head>''')
+# ---- the way around
+cut('<nav aria-label="Main">', '</nav>', '<nav aria-label="Main"><a href="#main" data-i="nMain">MAIN EVENT</a><a href="#train" data-i="nTrain">TRAINING</a><a href="#discover" data-i="dDisc">DISCOVER</a><a href="#trailer" data-i="nTrailer">TRAILER</a>')
+cut('  <div class="doors rv d3">', '\n</section>', '''  <div class="doors rv d3">
+    <a class="door a m" href="#main"><img src="/cinematic/media/world-dominoes-landscape.webp" alt=""><video muted playsinline loop preload="none" data-hero="/cinematic/media/world-dominoes-landscape.mp4"></video><span class="big main-c" data-i="dMain">THE MAIN EVENT</span><span class="names">BASKETBALL DOMINOES<small data-i="one1">ONE ON ONE. FIRST TO 100.</small></span></a>
+    <a class="door b" href="#train"><img src="/cinematic/media/world-infinity.webp" alt=""><video muted playsinline loop preload="none" data-hero="/cinematic/media/world-infinity.mp4"></video><span class="big comp-c" data-i="dTrain">TRAINING</span><span class="names">SHOT CLOCK<br>INFINITY · PRISM · PULSE</span></a>
+    <a class="door c" href="#discover"><img src="/cinematic/media/world-legends-landscape.webp" alt=""><video muted playsinline loop preload="none" data-hero="/cinematic/media/world-legends-landscape.mp4"></video><span class="big myth-c" data-i="dDisc">DISCOVER</span><span class="names" data-i="dLeg">LEGENDS ART GALLERY</span></a>
+  </div>''')
+s = s.replace('.door>img,.door>video{', '.door>img,.door picture img,.door>video{').replace('.door.a>img,.door.a>video{object-position:100% 50%}', '.door.a>img,.door.a>video{object-position:50% 45%}.door.b>img,.door.b>video{object-position:80% 50%}')
+# ---- THE MAIN EVENT, THE TRAINING EXPERIENCE
+a = s.index('<section class="chapter" id="play" data-s>'); b = s.index('<section id="trailer" data-s>'); c = s.index('<section class="world" id="w1"'); d = s.index('<section class="chapter" id="compete" data-s>'); e = s.index('<div id="theater"'); trailer, trilogy = s[b:c], s[c:d]
+main = '''<section class="chapter" id="main" data-s><h2 class="big main-c rv" data-i="mainT">The main event</h2><p class="rv d1" data-i="mainP">Real dominoes. Golden basketballs. You against one rival, first to one hundred points.</p></section>
+<section class="world stage" id="w4" data-s data-motif="dom">
+  <div class="lens"><picture><source media="(max-aspect-ratio:1/1)" srcset="/dominoes/media/journey/opening-portrait.webp"><img src="/dominoes/media/journey/opening-landscape.webp" alt="" loading="lazy"></picture></div>
+  <div class="in"><h2 class="rv">BASKETBALL<br>DOMINOES</h2><div class="uni rv d1" data-i="one1">ONE ON ONE. FIRST TO 100.</div>
+    <p class="d rv d2" data-i="w4d"></p><ol class="steps rv d3" id="steps"></ol><div class="row rv d4"><a class="btn chrome" href="/dominoes/?play=solo" data-go data-i="pSolo">▶ PLAY SOLO</a><a class="btn royal" href="/dominoes/?play=friend" data-go data-i="pFriend">PLAY A FRIEND</a><a class="btn line" href="/dominoes/training-camp/" data-go data-i="pCamp">TRAINING CAMP: FREE</a><button class="btn gild" type="button" data-buy data-i="gca">GET COMPLETE ACCESS — $1.99</button></div><p class="inc rv d4" data-i="gcs">Five premium games. 90 days. One payment. No subscription.</p></div>
+  <img class="phone" src="/dominoes/media/flagship-match.webp" width="390" height="664" alt="BASKETBALL DOMINOES" loading="lazy">
+</section>
+
+<section class="chapter" id="train" data-s><h2 class="big comp-c rv" data-i="trainT">The training experience</h2><p class="rv d1" data-i="trainP">Four games that sharpen the player in you: speed, focus, memory and rhythm.</p></section>
+<section class="world stage" id="w5" data-s data-motif="dom">
+  <div class="lens"><picture><source media="(max-aspect-ratio:1/1)" srcset="/dominoes/media/journey/crimson-portrait.webp"><img src="/dominoes/media/journey/crimson-landscape.webp" alt="" loading="lazy"></picture></div>
+  <div class="in"><h2 class="rv">SHOT CLOCK</h2><div class="uni rv d1" data-i="w5u">BEAT THE CLOCK.</div><p class="d rv d2" data-i="w5d"></p><div class="row rv d3"><a class="btn ember" href="/shot-clock/" data-go data-i="w5p">▶ PLAY SHOT CLOCK</a></div><p class="inc rv d4" data-i="w5i">Official daily and weekly rankings, every result verified.</p></div>
+  <img class="phone" src="/dominoes/media/shot-clock.webp" width="390" height="664" alt="SHOT CLOCK" loading="lazy">
+</section>
+'''
+s = s[:a] + main + trilogy + trailer + '\n' + s[e:]
+# ---- one pass, five games
+r('<a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a class="cp" href="#w4">BASKETBALL DOMINOES</a>', '<a class="cp" href="#w4">BASKETBALL DOMINOES</a><a href="#w5">SHOT CLOCK</a><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a>')
+r('<a href="#w5">THE FOUR</a> <span aria-hidden="true">·</span> <a href="#w6" data-i="freeL">', '<a href="/dominoes/training-camp/" data-i="freeC">BRUNO\'S TRAINING CAMP</a> <span aria-hidden="true">·</span> <a href="#w6" data-i="freeL">')
+r('<div class="links"><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a href="#w4">BASKETBALL DOMINOES</a><a href="#w5">THE FOUR</a>', '<div class="links"><a href="/dominoes/">BASKETBALL DOMINOES</a><a href="/dominoes/training-camp/" data-i="freeC">BRUNO\'S TRAINING CAMP</a><a href="/shot-clock/">SHOT CLOCK</a><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a>')
+r("SHOP=[['all','#play']]", "SHOP=[['all','#main']]"); r("$(o?'play':'buy')", "$(o?'main':'buy')")
+# ---- the words
+def word(l, k, v):
+    global s; i = s.index("\n en:{" if l == 'en' else "\n es:{"); m = re.compile(r"(?<![\w$])" + k + r":'(?:[^'\\]|\\.)*'").search(s, i) if not isinstance(v, list) else None; q = lambda x: "'" + x.replace("'", "\\'").replace('\n', '\\n') + "'"
+    if m and (l == 'es' or m.start() < s.index("\n es:{")): s = s[:m.start()] + k + ':' + q(v) + s[m.end():]
+    else: j = s.index('presents:', i); s = s[:j] + k + ':' + q(v) + ',' + s[j:]
+for l, W in {'en': {'snd': 'TAP FOR SOUND', 'nMain': 'MAIN EVENT', 'nTrain': 'TRAINING', 'dMain': 'THE MAIN EVENT', 'dTrain': 'TRAINING', 'one1': 'ONE ON ONE. FIRST TO 100.', 'mainT': 'The main event', 'mainP': 'Real dominoes. Golden basketballs. You against one rival, first to one hundred points.', 'trainT': 'The training experience', 'trainP': 'Four games that sharpen the player in you: speed, focus, memory and rhythm.',
+    'w4d': 'Match the numbers, empty your hand and count the points your rival still holds. The scoreboard does the arithmetic. Finish with a domino that fits both ends and the arena calls it: HOOPORIA! 25 extra points.', 'pSolo': '▶ PLAY SOLO', 'pFriend': 'PLAY A FRIEND', 'pCamp': 'TRAINING CAMP: FREE', 'gcs': 'Five premium games. 90 days. One payment. No subscription.',
+    'w5u': 'BEAT THE CLOCK.', 'w5d': 'Twenty-eight dominoes against time. Match a number at center court, on the beat, faster than anyone. Then take THE FINAL SHOT™.', 'w5p': '▶ PLAY SHOT CLOCK', 'w5i': 'Official daily and weekly rankings, every result verified.', 'buyH': 'FIVE PREMIUM GAMES.\n90 DAYS. $1.99.', 'freeC': "BRUNO'S TRAINING CAMP", 'pcd': 'PLAY. TRAIN. DISCOVER.', 'old': 'Already have a HOOPORIA pass? It opens all five games until its original end date, at no additional charge.', 'tBuy': 'GET ALL FIVE GAMES · $1.99', 'best': 'FIVE PREMIUM GAMES'},
+  'es': {'snd': 'TOCA PARA OÍR', 'nMain': 'EVENTO PRINCIPAL', 'nTrain': 'ENTRENAR', 'dMain': 'EL EVENTO PRINCIPAL', 'dTrain': 'ENTRENAR', 'one1': 'UNO CONTRA UNO. A 100 PUNTOS.', 'mainT': 'El evento principal', 'mainP': 'Dominó de verdad. Balones dorados. Tú contra un rival, a cien puntos.', 'trainT': 'La experiencia de entrenamiento', 'trainP': 'Cuatro juegos que afinan al jugador que llevas dentro: velocidad, enfoque, memoria y ritmo.',
+    'w4d': 'Iguala los números, juega todas tus fichas y gana los puntos que le queden a tu rival. El marcador lleva la cuenta. Termina con una ficha que sirva en las dos puntas y la arena lo canta: ¡HOOPORIA! 25 puntos más.', 'pSolo': '▶ JUGAR SOLO', 'pFriend': 'JUGAR CON UN AMIGO', 'pCamp': 'CAMPAMENTO DE BRUNO: GRATIS', 'gcs': 'Cinco juegos premium. 90 días. Un solo pago. Sin suscripción.',
+    'w5u': 'VENCE AL RELOJ.', 'w5d': 'Veintiocho fichas contra el tiempo. Iguala un número en el centro de la cancha, a tiempo y más rápido que nadie. Luego lanza EL TIRO FINAL.', 'w5p': '▶ JUGAR SHOT CLOCK', 'w5i': 'Rankings oficiales diarios y semanales, con cada resultado verificado.', 'buyH': 'CINCO JUEGOS PREMIUM.\n90 DÍAS. $1.99.', 'freeC': 'EL CAMPAMENTO DE BRUNO', 'pcd': 'JUEGA. ENTRENA. DESCUBRE.', 'old': '¿Ya tienes un pase de HOOPORIA? Abre los cinco juegos hasta su fecha de fin original, sin cargo adicional.', 'tBuy': 'COMPRAR LOS CINCO JUEGOS · $1.99', 'best': 'CINCO JUEGOS PREMIUM'}}.items():
+    for k, v in W.items(): word(l, k, v)
+r("'INFINITY, PRISM, PULSE and BASKETBALL DOMINOES.'", "'BASKETBALL DOMINOES, SHOT CLOCK, INFINITY, PRISM and PULSE.'"); r("'INFINITY, PRISM, PULSE y BASKETBALL DOMINOES.'", "'BASKETBALL DOMINOES, SHOT CLOCK, INFINITY, PRISM y PULSE.'")
+r("w4s:[['The Grand Opening Ceremony','The lights go up and the arena is yours.'],['HOW TO PLAY with BRUNO™','An interactive lesson. He speaks, you play.'],['THE LEGENDARY JOURNEY™','Four kingdoms in every game, then THE CONVERGENCE.'],['The fastest time wins','Official daily and weekly rankings, every result verified.']]",
+  "w4s:[['PLAY SOLO','Three computer rivals: ROOKIE, PRO and LEGEND.'],['BRUNO\\'S TRAINING CAMP','Never played? Ten free lessons, no registration.'],['FOUR KINGDOMS','A new kingdom every round, then THE CONVERGENCE.'],['PLAY A FRIEND','Send a link and play one on one, wherever you both are.']]")
+r("w4s:[['La gran ceremonia de apertura','Se encienden las luces y la arena es tuya.'],['CÓMO JUGAR con BRUNO™','Una lección interactiva. Él habla, tú juegas.'],['EL VIAJE LEGENDARIO™','Cuatro reinos en cada juego y, al final, LA CONVERGENCIA.'],['Gana el tiempo más rápido','Rankings oficiales diarios y semanales, con cada resultado verificado.']]",
+  "w4s:[['JUGAR SOLO','Tres rivales de la computadora: NOVATO, PRO y LEYENDA.'],['EL CAMPAMENTO DE BRUNO','¿Nunca has jugado? Diez lecciones gratis, sin registro.'],['CUATRO REINOS','Un reino nuevo en cada mano y, al final, LA CONVERGENCIA.'],['JUGAR CON UN AMIGO','Envía un enlace y jueguen uno contra uno, dondequiera que estén.']]")
+r("['▶','','♛','1ST'][i]", "['1','','♛','1v1'][i]")
+# ---- the opening, once per visit
+cut("var op=$('open'),oT=[];", "/* ═════ INTO A WORLD", """var op=$('open'),oV=$('oV'),ending=false,F=innerHeight>innerWidth?'PORTRAIT':'LANDSCAPE';
+function enter(){if(ending)return;ending=true;try{sessionStorage.setItem('hooporia-film','1')}catch(e){}op.classList.add('dark');$('oSnd').hidden=$('oGo').hidden=true;var a=oV.volume,t0=performance.now();(function f(){var k=Math.min(1,(performance.now()-t0)/750);try{oV.volume=a*(1-k)}catch(e){}if(k<1)requestAnimationFrame(f)})();
+  setTimeout(function(){try{oV.pause()}catch(e){}op.classList.add('gone');flare=1;reveal();setTimeout(function(){op.remove()},1300)},RM?100:780)}
+var seen=false;try{seen=sessionStorage.getItem('hooporia-film')==='1'}catch(e){}
+if(seen||location.hash||/store_(paid|cancel)=/.test(location.search)){op.remove();reveal()}else{
+  /* the film starts by itself; where no sound is allowed before a touch it starts silent at once, and one touch begins it again with its soundtrack */
+  var set=function(at){oV.poster='/dominoes/media/OPENING-'+F+'.jpg';op.firstElementChild.style.backgroundImage='url('+oV.poster+')';oV.src='/dominoes/media/OPENING-'+F+'.mp4'+(at?'#t='+at.toFixed(2):'')},go=function(q){oV.muted=q;$('oSnd').hidden=!q;$('oGo').hidden=true;var p=oV.play();if(p)p.catch(function(e){if(ending||e.name!=='NotAllowedError')return;if(q){$('oSnd').hidden=true;$('oGo').hidden=false}else go(true)})},loud=function(){try{oV.currentTime=0}catch(e){}go(false)};
+  oV.onended=enter;oV.onerror=enter;$('oSkip').onclick=function(e){e.stopPropagation();enter()};op.onclick=function(){if(!ending&&(oV.muted||oV.paused))loud()};addEventListener('resize',function(){var n=innerHeight>innerWidth?'PORTRAIT':'LANDSCAPE';if(ending||n===F||!op.isConnected)return;F=n;var at=oV.currentTime,q=oV.muted;set(at);go(q)});set(0);go(false)}
+
+""")
+for w in ('THE FOUR', 'hooporia.mobi', 'HOOPORIA.MOBI', 'Four premium', 'FOUR PREMIUM', 'Cuatro juegos premium', 'CUATRO JUEGOS PREMIUM', 'oPres', 'oLogo', '#compete', '#play'):
+    for m in list(re.finditer(re.escape(w), s))[:3]: print('LEFT', w, '|', s[max(0, m.start() - 60):m.end() + 30].replace('\n', ' '))
+(R / 'home.html').write_bytes(s.encode('utf-8')); print('home', len(s) // 1024, 'KB')
