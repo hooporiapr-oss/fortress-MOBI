@@ -1,7 +1,30 @@
-{"cp_beat":{"en":"One domino. One beat. On every beat, one domino changes. The rhythm is steady; the position is unpredictable. A blue light marks each change.","es":"Una ficha. Un pulso. En cada pulso, una ficha cambia. El ritmo es constante; la posición es impredecible. Una luz azul marca cada cambio."},
-"cp_done":{"en":"Your time is your score. Finish a game: Capicú! Then beat your best: HIGH-CINCO!","es":"Su tiempo es su puntuación. Termine una partida: ¡Capicú! Luego supere su mejor tiempo: HIGH-CINCO!"},
-"cd_camp":{"en":"I'm Bruno. Welcome to the Training Camp. Four disciplines, one goal: to make you a champion.","es":"Soy Bruno. Le doy la bienvenida al Campamento. Cuatro disciplinas y una meta: hacer de usted un campeón."},
-"cd_capicu":{"en":"CAPICÚ trains your speed. Match either target in the center, beat after beat. In competition, you will see the right domino first.","es":"CAPICÚ entrena su velocidad. Iguale cualquiera de los dos objetivos del centro, pulso a pulso. En la competencia, usted verá primero la ficha correcta."},
-"cd_infinity":{"en":"INFINITY trains your focus. Find the basketballs in order while they circle the court. In competition, nothing will distract you.","es":"INFINITY entrena su enfoque. Encuentre los balones en orden mientras giran en la cancha. En la competencia, nada lo distraerá."},
-"cd_prism":{"en":"PRISM trains your memory. Watch the pattern, then find the one basketball that changed. In competition, you will remember every domino played.","es":"PRISM entrena su memoria. Mire el patrón y encuentre el balón que cambió. En la competencia, recordará cada ficha jugada."},
-"cd_pulse":{"en":"PULSE trains your rhythm. Listen to the call and answer it, ball by ball, on the beat. In competition, you will stay calm and never rush.","es":"PULSE entrena su ritmo. Escuche la llamada y respóndala, balón por balón, a tiempo. En la competencia, mantendrá la calma y nunca se apresurará."}}
+{
+"cp_beat": {
+"en": "One domino. One beat. On every beat, one domino changes. The rhythm is steady; the position is unpredictable. A blue light marks each change.",
+"es": "Una ficha. Un pulso. En cada pulso, una ficha cambia. El ritmo es constante; la posición es impredecible. Una luz azul marca cada cambio."
+},
+"cp_done": {
+"en": "Your time is your score. Finish a game: Capicú! Then beat your best: HIGH-CINCO!",
+"es": "Su tiempo es su puntuación. Termine una partida: ¡Capicú! Luego supere su mejor tiempo: HIGH-CINCO!"
+},
+"cd_camp": {
+"en": "I'm Bruno. Welcome to my Training Camp. The Academy teaches you the game. These four training centers build the skills that win it.",
+"es": "Soy Bruno. Le doy la bienvenida a mi Campamento. La Academia le enseña el juego. Estos cuatro centros de entrenamiento desarrollan las destrezas que lo ganan."
+},
+"cd_capicu": {
+"en": "The CAPICÚ Training Center builds speed and quick decisions. Match either target in the center, beat after beat. In competition, you will see the right domino first.",
+"es": "El Centro de Entrenamiento CAPICÚ desarrolla velocidad y decisiones rápidas. Iguale cualquiera de los dos objetivos del centro, pulso a pulso. En la competencia, usted verá primero la ficha correcta."
+},
+"cd_infinity": {
+"en": "The INFINITY Training Center builds focus and visual tracking. Find the basketballs in order while they circle the court. In competition, you will follow every move on the table.",
+"es": "El Centro de Entrenamiento INFINITY desarrolla enfoque y seguimiento visual. Encuentre los balones en orden mientras giran en la cancha. En la competencia, seguirá cada jugada en la mesa."
+},
+"cd_prism": {
+"en": "The PRISM Training Center builds pattern recognition. Watch the pattern, then find the one basketball that changed. In competition, you will read the table at a glance.",
+"es": "El Centro de Entrenamiento PRISM desarrolla el reconocimiento de patrones. Mire el patrón y encuentre el balón que cambió. En la competencia, leerá la mesa de un vistazo."
+},
+"cd_pulse": {
+"en": "The PULSE Training Center builds recall, rhythm and timing. Listen to the call and repeat it, ball by ball, on the beat. In competition, you will remember what was played and move at the right moment.",
+"es": "El Centro de Entrenamiento PULSE desarrolla memoria, ritmo y precisión. Escuche la llamada y repítala, balón por balón, a tiempo. En la competencia, recordará lo jugado y actuará en el momento justo."
+}
+}
