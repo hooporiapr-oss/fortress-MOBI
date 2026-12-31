@@ -2,7 +2,7 @@
 Writes ONLY the head of the public pages (title, description, address, previews, structured data), /es/, sitemap.xml and robots.txt. Design, films, games and prices are never touched.
 Run it again after dominoes/derive.py, gallery/build.py or any change to home.html. Running it twice changes nothing."""
 import html, json, pathlib, re, subprocess, sys
-R = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.'); B = 'https://hooporia.com'; M = 'https://hooporia.mobi'; DAY = '2026-12-30'
+R = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.'); B = 'https://hooporia.com'; M = 'https://hooporia.mobi'; DAY = '2026-12-31'
 A, Z = '<!-- search:begin -->', '<!-- search:end -->'
 PASS = 'Four premium games, 90 days, $1.99, one payment, no subscription.'
 P = {  # file: (address, title, description, preview picture, language)
@@ -59,7 +59,7 @@ for f, m in P.items():
 c = en   # /cinematic/ is the same page; its preferred address is the home page
 for a, b in (('/cinematic/media/', 'media/'), ('/cinematic/infinity/', 'infinity/index.html'), ('/cinematic/prism/', 'prism/index.html'), ('/cinematic/pulse/', 'pulse/index.html')): c = c.replace(a, b)
 W(R / 'cinematic/index.html', c)
-u = [B + '/', B + '/es/'] + [P[f][0] for f in P if P[f][0].startswith(B) and f != 'home.html']
+u = [B + '/', B + '/es/', B + '/dominoes/1-on-1/', B + '/dominoes/training-camp/'] + [P[f][0] for f in P if P[f][0].startswith(B) and f != 'home.html']
 alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{x}"/>' for l, x in (('en', B + '/'), ('es', B + '/es/'), ('x-default', B + '/')))
 W(R / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(f'<url><loc>{x}</loc>{alt if x in (B + "/", B + "/es/") else ""}<lastmod>{DAY}</lastmod></url>\n' for x in u) + '</urlset>\n')
 W(R / 'robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {B}/sitemap.xml\n'); print(len(P) + 2, 'pages,', len(u), 'addresses in the sitemap')
