@@ -99,7 +99,7 @@ word('en', 'fullJ', '▶ WATCH THE FULL JOURNEY'); word('es', 'fullJ', '▶ VER 
 # A film that does not start, stops, or freezes under its sound gives way to the homepage at once.
 r("/dominoes/media/OPENING-'+F+'.jpg'", "/dominoes/media/GRAND-OPENING-'+F+'.jpg'"); r("/dominoes/media/OPENING-'+F+'.mp4'", "/dominoes/media/GRAND-OPENING-'+F+'.mp4'"); r("'url('+oV.poster+')'", "'url('+oV.poster.replace('.jpg','-GLOW.jpg')+')'")
 r('background:center/cover no-repeat;filter:blur(36px) brightness(.3)}', 'background:center/cover no-repeat}')
-r('</style>\n</head>', 'html.film main,html.film #top,html.film #sky{visibility:hidden}\n</style>\n</head>')
+r('</style>\n</head>', 'html.film main,html.film #top,html.film #sky{visibility:hidden}html.film #theater.on,html.film #legfilm.on{visibility:visible}\n</style>\n</head>')
 r('var musicOn=false;\n', """var musicOn=false;
 /* a film on the screen: the page behind it rests */
 var DE=document.documentElement;function resting(){return DE.classList.contains('film')}
