@@ -88,6 +88,13 @@ if(seen||location.hash||/store_(paid|cancel)=/.test(location.search)){op.remove(
   oV.onended=enter;oV.onerror=enter;$('oSkip').onclick=function(e){e.stopPropagation();enter()};op.onclick=function(){if(!ending&&(oV.muted||oV.paused))loud()};addEventListener('resize',function(){var n=innerHeight>innerWidth?'PORTRAIT':'LANDSCAPE';if(ending||n===F||!op.isConnected)return;F=n;var at=oV.currentTime,q=oV.muted;set(at);go(q)});set(0);go(false)}
 
 """)
+# ---- THE FULL JOURNEY (John Burgos, 31 Dec 2026, 15:59): one link to the whole film, in the site's own theater; its closing billboard stays clear
+cut('  <div class="hl gold rv d2" data-i="one">', '\n', '  <div class="hl gold rv d2" data-i="one">ONE WORLD. ONE PASSION.</div>\n  <button class="fj rv d2" id="fullJ" type="button" data-i="fullJ">▶ WATCH THE FULL JOURNEY</button>')
+r('#theater{position:fixed;', '.fj{margin-top:6px;min-height:44px;padding:0 14px;border:0;background:none;color:#ffe2a0;font-family:inherit;font-weight:700;font-size:clamp(14px,1.5vw,17px);line-height:1.2;letter-spacing:.12em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;cursor:pointer}.fj:hover{color:#fff}#theater.journey .te{display:none!important}\n#theater{position:fixed;')
+r("function edition(){return th.dataset.dir+'hooporia-trailer-'", "var REEL='trailer';function edition(){return th.dataset.dir+'hooporia-'+REEL+'-'")
+r('load(done?67.36:at)', "load(done?(REEL==='journey'?52.2:67.36):at)")
+r("$('bigplay').onclick=playT;", "function reel(n){REEL=n;th.classList.toggle('journey',n==='journey');playT()}$('bigplay').onclick=function(){reel('trailer')};$('fullJ').onclick=function(){reel('journey')};")
+word('en', 'fullJ', '▶ WATCH THE FULL JOURNEY'); word('es', 'fullJ', '▶ VER EL VIAJE COMPLETO')
 for w in ('THE FOUR', 'hooporia.mobi', 'HOOPORIA.MOBI', 'Four premium', 'FOUR PREMIUM', 'Cuatro juegos premium', 'CUATRO JUEGOS PREMIUM', 'oPres', 'oLogo', '#compete', '#play'):
     for m in list(re.finditer(re.escape(w), s))[:3]: print('LEFT', w, '|', s[max(0, m.start() - 60):m.end() + 30].replace('\n', ' '))
 (R / 'home.html').write_bytes(s.encode('utf-8')); print('home', len(s) // 1024, 'KB')
