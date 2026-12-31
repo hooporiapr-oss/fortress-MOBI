@@ -95,6 +95,43 @@ r("function edition(){return th.dataset.dir+'hooporia-trailer-'", "var REEL='tra
 r('load(done?67.36:at)', "load(done?(REEL==='journey'?52.2:67.36):at)")
 r("$('bigplay').onclick=playT;", "function reel(n){REEL=n;th.classList.toggle('journey',n==='journey');playT()}$('bigplay').onclick=function(){reel('trailer')};$('fullJ').onclick=function(){reel('journey')};")
 word('en', 'fullJ', '▶ WATCH THE FULL JOURNEY'); word('es', 'fullJ', '▶ VER EL VIAJE COMPLETO')
+# ---- SMOOTH FILMS (John Burgos, 31 Dec 2026, 16:17 to 16:23). While a film is on the screen the page behind it rests: no sky, no background clips, nothing repainted. The border of the opening is a small picture already blurred.
+# A film that does not start, stops, or freezes under its sound gives way to the homepage at once.
+r("/dominoes/media/OPENING-'+F+'.jpg'", "/dominoes/media/GRAND-OPENING-'+F+'.jpg'"); r("/dominoes/media/OPENING-'+F+'.mp4'", "/dominoes/media/GRAND-OPENING-'+F+'.mp4'"); r("'url('+oV.poster+')'", "'url('+oV.poster.replace('.jpg','-GLOW.jpg')+')'")
+r('background:center/cover no-repeat;filter:blur(36px) brightness(.3)}', 'background:center/cover no-repeat}')
+r('</style>\n</head>', 'html.film main,html.film #top,html.film #sky{visibility:hidden}\n</style>\n</head>')
+r('var musicOn=false;\n', """var musicOn=false;
+/* a film on the screen: the page behind it rests */
+var DE=document.documentElement;function resting(){return DE.classList.contains('film')}
+function rest(on){DE.classList.toggle('film',on);document.querySelectorAll('main video').forEach(function(v){if(on)v.pause();else if(v._in&&v._go)v._go()})}
+/* a film that never starts, stops, or freezes under its sound: fail() */
+function guard(v,alive,fail,S,Z){var N=function(){return performance.now()},rv='requestVideoFrameCallback' in v,n=0,c0=0,born=N(),lf=born,lm=born,lt=v.currentTime;
+  if(rv)(function cb(){v.requestVideoFrameCallback(function(){n++;cb()})})();
+  var id=setInterval(function(){if(!alive())return clearInterval(id);var w=N(),c=rv?n:v.getVideoPlaybackQuality?v.getVideoPlaybackQuality().totalVideoFrames:-1;
+    if(document.hidden||v.paused||v.ended){lf=lm=w;if(!c)born=w;return}
+    if(c<0||c!==c0){c0=c;lf=w}if(v.currentTime!==lt){lt=v.currentTime;lm=w}
+    if(c===0?w-born>S:w-lf>Z||w-lm>Z){clearInterval(id);fail()}},300)}
+""")
+r("function draw(ts){var s=ts/1000;", "function draw(ts){if(resting())return requestAnimationFrame(draw);var s=ts/1000;")
+r("if(v&&!RM){if(en.isIntersecting){if(!v.src)v.src=v.dataset.tall&&innerHeight>=innerWidth?v.dataset.tall:v.dataset.src;v.play().then(function(){var im=s.querySelector('.lens img');if(im)im.style.opacity=0}).catch(function(){})}else v.pause()}",
+  "if(v&&!RM){v._in=en.isIntersecting;v._go=function(){if(!v.src)v.src=v.dataset.tall&&innerHeight>=innerWidth?v.dataset.tall:v.dataset.src;v.play().then(function(){var im=s.querySelector('.lens img');if(im)im.style.opacity=0}).catch(function(){})};if(!v._in)v.pause();else if(!resting())v._go()}")
+r("var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.hero;v.play().catch(function(){})}else v.pause()", "var v=e.target;v._in=e.isIntersecting;v._go=function(){if(!v.src)v.src=v.dataset.hero;v.play().catch(function(){})};if(!v._in)v.pause();else if(!resting())v._go()")
+r("op.classList.add('gone');flare=1;", "rest(false);op.classList.add('gone');flare=1;")
+r("set(0);go(false)}", "rest(true);set(0);go(false);guard(oV,function(){return !ending},enter,8000,2500)}")
+r("document.documentElement.style.overflow='hidden';load(0);", "document.documentElement.style.overflow='hidden';rest(true);load(0);if(REEL==='journey'&&!v._g){v._g=1;guard(v,function(){return v._g=th.classList.contains('on')&&REEL==='journey'?1:0},closeT,15000,8000)}")
+r("function closeT(){if(!th.classList.contains('on'))return;", "function closeT(){if(!th.classList.contains('on'))return;rest(false);")
+r("lE=lEd();lf.className='on';", "lE=lEd();lf.className='on';rest(true);"); r("function lClose(){if(!lf.classList.contains('on'))return;", "function lClose(){if(!lf.classList.contains('on'))return;rest(false);")
+r("'hooporia-'+REEL+'-'", "'hooporia-'+(REEL==='journey'?'full-journey':REEL)+'-'")
+# ---- ONE PASS, FIVE GAMES (31 Dec 2026, 16:23): the offer leaves the box of BASKETBALL DOMINOES and stands on its own with the five names
+r('<button class="btn gild" type="button" data-buy data-i="gca">GET COMPLETE ACCESS — $1.99</button></div><p class="inc rv d4" data-i="gcs">Five premium games. 90 days. One payment. No subscription.</p></div>', '</div></div>')
+r('<section class="chapter" id="train" data-s>', """<section class="onepass" id="pass" data-s><div class="k rv" data-i="buyK">ONE COMPLETE ACCESS PASS</div><h2 class="gold rv d1" data-i="opH">ALL FIVE GAMES. $1.99.</h2>
+  <div class="pass5 rv d2"><a class="cp" href="#w4">BASKETBALL DOMINOES</a><a href="#w5">SHOT CLOCK</a><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a></div>
+  <div class="rv d3"><button class="btn gild" type="button" data-buy data-i="gca">GET COMPLETE ACCESS — $1.99</button></div><p class="inc rv d4" data-i="gcs">Five premium games. 90 days. One payment. No subscription.</p></section>
+
+<section class="chapter" id="train" data-s>""")
+s = s.replace('#pass5{', '#pass5,.pass5{').replace('#pass5 a{', '#pass5 a,.pass5 a{').replace('#pass5 a.cp{', '#pass5 a.cp,.pass5 a.cp{').replace('#pass5 a:hover{', '#pass5 a:hover,.pass5 a:hover{')
+r('html.film main,', '.onepass{min-height:0;padding:72px 18px 64px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#16233f,var(--ink) 75%);border-top:1px solid rgba(255,210,122,.3);border-bottom:1px solid rgba(255,210,122,.3)}.onepass h2{margin-top:12px;font-weight:800;font-size:clamp(30px,5vw,64px);line-height:1.08;letter-spacing:.04em}.onepass .btn{margin-top:30px}@media(max-width:480px){.onepass .btn{padding:0 16px;letter-spacing:.05em;text-indent:.05em;font-size:clamp(13px,3.9vw,16px);max-width:100%;white-space:nowrap}}.onepass .inc{margin-top:16px;font-size:clamp(16px,1.6vw,19px);color:#e3e1ee}\nhtml.film main,')
+word('en', 'opH', 'ALL FIVE GAMES. $1.99.'); word('es', 'opH', 'LOS CINCO JUEGOS. $1.99.')
 for w in ('THE FOUR', 'hooporia.mobi', 'HOOPORIA.MOBI', 'Four premium', 'FOUR PREMIUM', 'Cuatro juegos premium', 'CUATRO JUEGOS PREMIUM', 'oPres', 'oLogo', '#compete', '#play'):
     for m in list(re.finditer(re.escape(w), s))[:3]: print('LEFT', w, '|', s[max(0, m.start() - 60):m.end() + 30].replace('\n', ' '))
 (R / 'home.html').write_bytes(s.encode('utf-8')); print('home', len(s) // 1024, 'KB')
