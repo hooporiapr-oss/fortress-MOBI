@@ -154,6 +154,57 @@ s = re.sub(r'/\* DISCOVER: the LEGENDS art gallery \*/', '', s)
 for g in ('infinity', 'prism', 'pulse'): s = s.replace(f'/cinematic/media/world-{g}.', f'/cinematic/media/world-{g}-golden.')
 word('en', 'trainP', 'Four complementary games in the BASKETBALL DOMINOES family. The same golden basketballs, four ways to sharpen your speed, focus, memory and rhythm.')
 word('es', 'trainP', 'Cuatro juegos complementarios de la familia BASKETBALL DOMINOES. Los mismos balones dorados y cuatro maneras de afinar tu velocidad, tu enfoque, tu memoria y tu ritmo.')
+# ==== THE DEFINITIVE HOOPORIA (John Burgos, 31 Dec 2026, 17:02): the exclusive home of BASKETBALL DOMINOES. A NEW WAY TO PLAY BASKETBALL.
+# SHOT CLOCK, INFINITY, PRISM and PULSE are in reserve, whole: development/reserve/README.md
+W0 = {'en': {'hero': 'BASKETBALL DOMINOES™', 'neu': 'A NEW WAY TO PLAY BASKETBALL.', 'nGame': 'THE GAME', 'nFilm': 'THE JOURNEY', 'fjK': 'THE FULL JOURNEY', 'fjH': 'FROM PUERTO RICO TO THE WORLD',
+  'gca': 'GET ACCESS — $1.99', 'gcs': '90 days of BASKETBALL DOMINOES. One payment. No subscription.', 'buyK': 'YOUR ACCESS PASS', 'buyH': '$1.99\n90 DAYS OF BASKETBALL DOMINOES', 'buyL': 'One payment. No subscription. No automatic renewal. In a 1-ON-1 match, each player needs their own pass.',
+  'free': 'Free for everyone:', 'freeR': 'YOUR FIRST ROUND', 'pcd': 'A NEW WAY TO PLAY BASKETBALL.', 'best': '90-DAY ACCESS PASS', 'buy': 'GET ACCESS', 'tBuy': 'GET ACCESS · $1.99'},
+ 'es': {'hero': 'BASKETBALL DOMINOES™', 'neu': 'UNA NUEVA FORMA DE JUGAR BALONCESTO.', 'nGame': 'EL JUEGO', 'nFilm': 'EL VIAJE', 'fjK': 'EL VIAJE COMPLETO', 'fjH': 'DE PUERTO RICO PARA EL MUNDO',
+  'gca': 'OBTENER ACCESO — $1.99', 'gcs': '90 días de BASKETBALL DOMINOES. Un solo pago. Sin suscripción.', 'buyK': 'TU PASE DE ACCESO', 'buyH': '$1.99\n90 DÍAS DE BASKETBALL DOMINOES', 'buyL': 'Un solo pago. Sin suscripción. Sin renovación automática. En un partido 1-ON-1 cada jugador necesita su propio pase.',
+  'free': 'Gratis para todos:', 'freeR': 'TU PRIMERA MANO', 'pcd': 'UNA NUEVA FORMA DE JUGAR BALONCESTO.', 'best': 'PASE DE ACCESO POR 90 DÍAS', 'buy': 'OBTENER ACCESO', 'tBuy': 'OBTENER ACCESO · $1.99'}}
+ROW = '<div class="row rv d4"><a class="btn chrome" href="/dominoes/?play=solo" data-go data-i="pSolo">▶ PLAY SOLO</a><a class="btn royal" href="/dominoes/?play=friend" data-go data-i="pFriend">PLAY A FRIEND</a><a class="btn line" href="/dominoes/training-camp/" data-go data-i="pCamp">TRAINING CAMP: FREE</a>'
+# the first screen: the game, the line, and every way in
+cut('<section id="home" data-s>', '<section class="world stage" id="w4"', """<section id="home" data-s>
+  <h1 class="logo rv">HOOPORIA<span class="tm">™</span></h1>
+  <div class="hl gold rv d1" data-i="hero">BASKETBALL DOMINOES™</div>
+  <p class="neu rv d2" data-i="neu">A NEW WAY TO PLAY BASKETBALL.</p>
+  <button class="fj rv d2" id="fullJ" type="button" data-i="fullJ">▶ WATCH THE FULL JOURNEY</button>
+  <div class="doors one rv d3"><div class="door a m"><img src="/cinematic/media/world-dominoes-landscape.webp" alt=""><video muted playsinline loop preload="none" data-hero="/cinematic/media/world-dominoes-landscape.mp4"></video>
+    <div class="ways">""" + ROW.replace(' rv d4', '') + """<button class="btn gild" type="button" data-buy data-i="gca">GET ACCESS — $1.99</button></div></div></div></div>
+</section>
+
+""")
+r('<div class="wnum rv">01</div><div class="' + kc + '" data-i="w4k">EXPERIENCE ONE</div>', '')
+r(ROW + '</div>', ROW + '<button class="btn gild" type="button" data-buy data-i="gca">GET ACCESS — $1.99</button></div><p class="inc rv d4" data-i="gcs"></p>')
+cut('<section class="onepass" id="pass" data-s>', '<section id="trailer" data-s>', '')
+# the full journey takes the place of the earlier trailer, which showed the games in reserve
+s = s.replace('/cinematic/media/trailer-cover-', '/cinematic/media/journey-cover-'); r('data-i="trK">OFFICIAL TRAILER ▶', 'data-i="fjK">THE FULL JOURNEY'); r('data-i="trH">BEYOND THE GAME. BEYOND IMAGINATION.', 'data-i="fjH">FROM PUERTO RICO TO THE WORLD')
+r("$('bigplay').onclick=function(){reel('trailer')}", "$('bigplay').onclick=function(){reel('journey')}"); r('aria-label="HOOPORIA trailer"', 'aria-label="THE FULL JOURNEY"'); r("var REEL='trailer';", "var REEL='journey';"); r("(REEL==='journey'?'journey-film':REEL)", "'journey-film'"); r("(REEL==='journey'?52.2:67.36)", '52.2')
+cut('<nav aria-label="Main">', '</nav>', '<nav aria-label="Main"><a href="#w4" data-i="nGame">THE GAME</a><a href="/dominoes/training-camp/" data-i="nCamp">TRAINING CAMP</a><a href="#trailer" data-i="nFilm">THE JOURNEY</a>')
+# one game, one pass
+cut('  <div id="pass5"', '  <p id="free"', ''); r('<a href="/dominoes/training-camp/" data-i="freeC">BRUNO\'S TRAINING CAMP</a></p>', '<a href="/dominoes/?play=solo" data-i="freeR">YOUR FIRST ROUND</a> <span aria-hidden="true">·</span> <a href="/dominoes/training-camp/" data-i="freeC">BRUNO\'S TRAINING CAMP</a></p>')
+cut('  <p class="old rv d4" data-i="old">', '  <div class="shopf', '')
+r("['infinity','prism','pulse','dominoes'].every(G.owns)", "G.owns('dominoes')", 2); r("['infinity','prism','pulse','dominoes'].every(GS.owns)", "GS.owns('dominoes')"); r("SHOP=[['all','#main']]", "SHOP=[['all','/dominoes/']]"); r("$(o?'main':'buy')", "$(o?'w4':'buy')")
+r('<a href="/shot-clock/">SHOT CLOCK</a><a href="#w1">INFINITY</a><a href="#w2">PRISM</a><a href="#w3">PULSE</a><a href="#trailer" data-i="nTrailer">TRAILER</a>', '<a href="#trailer" data-i="fjK">THE FULL JOURNEY</a>')
+r('<div class="gold" style="margin-top:12px;font-size:clamp(22px,4vw,40px)" data-i="one">ONE WORLD. ONE PASSION.</div>', '<div class="gold" style="margin-top:12px;font-size:clamp(22px,4vw,40px)" data-i="hero">BASKETBALL DOMINOES™</div>')
+# the words of the games in reserve leave the page; the new ones enter
+GONE = 'nMain nTrain dMain dTrain mainT mainP trainT trainP opH w4k w4u w4p worldOf one pcb recT comT dPlay dComp recP comP tag ped watch explore w1k w1u w1d w1p w2k w2u w2d w2p w3k w3u w3d w3p w5u w5d w5p w5r w5i trK trH nTrailer nPlay nComp old'.split()
+for k in GONE: s = re.sub(r"(?<![\w$])" + k + r":'(?:[^'\\]|\\.)*',?", '', s)
+s = re.sub(r"(?<![\w$])w[123]l:\[(?:'(?:[^'\\]|\\.)*',?)*\],?", '', s)
+for l in W0:
+    for k, v in W0[l].items(): word(l, k, v)
+word('en', 'nCamp', 'TRAINING CAMP'); word('es', 'nCamp', 'CAMPAMENTO')
+for a, b in ((r"\['ONE COLLECTION','No separate game purchases\.'\]", "['ONE GAME, WHOLE','SOLO, 1-ON-1 and every kingdom.']"), (r"shop:\[\['HOOPORIA™','THE COMPLETE COLLECTION','[^']*','\$1\.99'\]\]", "shop:[['HOOPORIA™','BASKETBALL DOMINOES','SOLO against ROOKIE, PRO and LEGEND, and 1-ON-1 online.','$1.99']]"), (r"shop:\[\['HOOPORIA™','LA COLECCIÓN COMPLETA','[^']*','\$1\.99'\]\]", "shop:[['HOOPORIA™','BASKETBALL DOMINOES','SOLO contra NOVATO, PRO y LEYENDA, y 1-ON-1 en línea.','$1.99']]"), (re.escape("['UNA COLECCIÓN','Sin compras de juegos por separado.']"), "['EL JUEGO COMPLETO','SOLO, 1-ON-1 y todos los reinos.']")):
+    s, c = re.subn(a, lambda _: b, s); assert c == 1, (a, c)
+s = re.sub(r"MOT=\{inf:.*?\}\};\n", 'MOT={};\n', s, count=1, flags=re.S); s = re.sub(r"MOT\.four=function\(\)\{.*?\};\n", '', s, count=1, flags=re.S)
+r('</style>\n</head>', """#home .neu{margin-top:10px;font-size:clamp(15px,2.1vw,26px);font-weight:800;letter-spacing:.16em;text-indent:.16em;color:#fff}#home .hl{margin-top:8px}
+.doors.one{grid-template-columns:1fr!important;grid-template-rows:1fr!important}.doors.one{min-height:0!important;margin-top:clamp(10px,2.4vh,30px)}.doors.one .door{clip-path:none!important;min-height:230px!important;padding-left:0!important;padding-right:0!important;margin:0!important;cursor:default}.doors.one .door:hover>img,.doors.one .door:hover>video{transform:none}.doors.one .door>img,.doors.one .door>video{object-position:50% 42%}
+.doors.one .door::after{background:linear-gradient(0deg,rgba(3,5,15,.94) 0%,rgba(3,5,15,.45) 34%,transparent 64%),linear-gradient(180deg,#03050f 0%,transparent 18%)!important}
+.ways .btn.gild,.stage .row .btn.gild{color:#1a0f00;background:linear-gradient(180deg,#fff1bf,#f0b93f 55%,#b77616);border:0;box-shadow:0 0 0 1px rgba(255,235,170,.8),0 10px 34px rgba(240,170,50,.35)}#trailer .cover::after{background:linear-gradient(180deg,rgba(3,5,15,.62) 0%,rgba(3,5,15,.5) 45%,rgba(3,5,15,.78) 100%)!important}#trailer .cover img{object-position:62% 40%}#trailer h2{text-shadow:none;filter:drop-shadow(0 3px 14px rgba(0,0,0,.85))}.ways{position:relative;width:100%;align-self:flex-end;padding:0 14px max(22px,env(safe-area-inset-bottom))}.ways .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.ways .btn{margin:0}
+@media (max-width:640px){.ways .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ways .btn{padding:0 8px;letter-spacing:.04em;text-indent:.04em;font-size:clamp(13px,3.7vw,16px);min-height:56px;white-space:normal;line-height:1.15}#home .neu{letter-spacing:.08em;text-indent:.08em}}
+</style>
+</head>""")
+r('/dominoes/media/flagship-match.webp', '/dominoes/media/flagship-obsidian.webp')   # the signature obsidian dominoes, approved 31 Dec 2026, 17:19
 for w in ('legends', 'LEGENDS', 'Legends', 'discover', 'DISCOVER', 'legfilm', 'lClose', '#w6'):
     for m_ in list(re.finditer(re.escape(w), s))[:4]: print('LEGENDS LEFT', w, '|', s[max(0, m_.start() - 50):m_.end() + 40].replace('\n', ' '))
 for w in ('THE FOUR', 'hooporia.mobi', 'HOOPORIA.MOBI', 'Four premium', 'FOUR PREMIUM', 'Cuatro juegos premium', 'CUATRO JUEGOS PREMIUM', 'oPres', 'oLogo', '#compete', '#play'):

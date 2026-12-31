@@ -1,7 +1,7 @@
 /* GOSTAR STORE — "CHOOSE YOUR EXPERIENCE. CHOOSE YOUR ACCESS."
    One shared, reusable purchase engine for Gostar Digital games. Identical file in every brand's site.
    <script src="/store/store.js" data-brand="focus40" data-mode="live"></script>
-   Prepaid access: FOCUS40 per experience or THE COMPLETE TRILOGY, 30 or 365 days; HOOPORIA THE COMPLETE COLLECTION (five premium games) only, 90 days. No subscriptions, no automatic renewal.
+   Prepaid access: FOCUS40 per experience or THE COMPLETE TRILOGY, 30 or 365 days; HOOPORIA BASKETBALL DOMINOES, 90 days. No subscriptions, no automatic renewal.
    Access starts when the payment succeeds; restoring keeps the original end date. Earlier one-time purchases keep no end date.
    When access ends the game returns to its free preview; personal achievements and records are never touched.
    API: GostarStore.owns(game) · .expires(game) · .buy(sku) · .open(game,{preview:true}) · .restore() · .badge(el,game) · .onChange(fn)
@@ -14,8 +14,8 @@ var API='https://sdaphocueugzfvjovuxd.supabase.co/functions/v1/'+(me.dataset.api
 
 /* ── Catalog (display only; prices and access periods are enforced on the server) ── */
 var CATALOG={focus40:{lang:'focus40-lang',name:'FOCUS40™',code:'F40-XXXX-XXXX-XXXX',price:{30:{one:'$4.99',all:'$9.99'},365:{one:'$19.99',all:'$39.99'}}},
-  hooporia:{lang:'rp-lang',name:'HOOPORIA™',code:'HPR-XXXX-XXXX-XXXX',price:{90:{all:'$1.99'}},games:{infinity:'INFINITY',prism:'PRISM',pulse:'PULSE',dominoes:'BASKETBALL DOMINOES'},all:{en:'THE COMPLETE COLLECTION',es:'LA COLECCIÓN COMPLETA'},
-    tx:{en:{choose:'ONE COMPLETE ACCESS PASS.\nFIVE PREMIUM GAMES. 90 DAYS. $1.99.',allSub:'BASKETBALL DOMINOES, SHOT CLOCK, INFINITY, PRISM and PULSE'},es:{choose:'UN SOLO PASE COMPLETO.\nCINCO JUEGOS PREMIUM. 90 DÍAS. $1.99.',allSub:'BASKETBALL DOMINOES, SHOT CLOCK, INFINITY, PRISM y PULSE'}}}};
+  hooporia:{lang:'rp-lang',name:'HOOPORIA™',code:'HPR-XXXX-XXXX-XXXX',price:{90:{all:'$1.99'}},games:{dominoes:'BASKETBALL DOMINOES'},all:{en:'BASKETBALL DOMINOES',es:'BASKETBALL DOMINOES'},
+    tx:{en:{choose:'$1.99\n90 DAYS OF BASKETBALL DOMINOES.',allSub:'SOLO and online 1-ON-1'},es:{choose:'$1.99\n90 DÍAS DE BASKETBALL DOMINOES.',allSub:'SOLO y 1-ON-1 en línea'}}}};
 var C=CATALOG[BRAND];
 C.games=C.games||{infinity:'INFINITY',prism:'PRISM',pulse:'PULSE'};C.all=C.all||{en:'THE COMPLETE TRILOGY',es:'LA TRILOGÍA COMPLETA'};
 if(me.dataset.dominoes&&C.games.dominoes)C.games.dominoes=me.dataset.dominoes; /* SHOT CLOCK shows its own name; the pass is the same: BASKETBALL DOMINOES and SHOT CLOCK open together */

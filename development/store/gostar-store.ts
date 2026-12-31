@@ -44,13 +44,15 @@ const BRANDS: Record<string, Brand> = {
   hooporia: {
     prefix: "HPR",
     origins: ["https://hooporia.com", "https://www.hooporia.com", "https://hooporia.mobi", "https://www.hooporia.mobi", "https://fortress-mobile.onrender.com"],
-    items: catalog("hooporia", "HOOPORIA™", {
+    items: { ...catalog("hooporia", "HOOPORIA™", {
       "hooporia-infinity": L(499, ["infinity", ...COMPETE], "HOOPORIA™ INFINITY", "HOOPORIA™ INFINITY"),
       "hooporia-prism": L(499, ["prism", ...COMPETE], "HOOPORIA™ PRISM", "HOOPORIA™ PRISM"),
       "hooporia-pulse": L(499, ["pulse", ...COMPETE], "HOOPORIA™ PULSE", "HOOPORIA™ PULSE"),
       "hooporia-trilogy": L(999, ["infinity", "prism", "pulse", ...COMPETE], "HOOPORIA™ THE COMPLETE TRILOGY", "HOOPORIA™ LA TRILOGÍA COMPLETA"),
       "hooporia-collection": L(799, ["infinity", "prism", "pulse", ...COMPETE], "HOOPORIA™ THE COMPLETE COLLECTION", "HOOPORIA™ LA COLECCIÓN COMPLETA"),
     }, HOOPORIA_PLANS, { en: "THE COMPLETE COLLECTION", es: "LA COLECCIÓN COMPLETA" }, COMPETE),
+      // HOOPORIA (Dec 31, 2026, 17:02): the one offer is BASKETBALL DOMINOES, $1.99, 90 days. The SKU keeps its technical name; no HOOPORIA purchase existed before this change.
+      "hooporia-trilogy-90": { amount: 199, days: 90, ent: [...COMPETE], name: { en: "HOOPORIA™ BASKETBALL DOMINOES", es: "HOOPORIA™ BASKETBALL DOMINOES" } } },
   },
 };
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
