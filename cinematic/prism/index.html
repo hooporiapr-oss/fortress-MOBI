@@ -35,7 +35,7 @@ button:focus-visible{outline:3px solid var(--amber2);outline-offset:3px}
 /* gate: the ball */
 .brand{font-size:13px;letter-spacing:.55em;text-indent:.55em;color:var(--mute);margin-bottom:44px}
 .heartbtn{position:relative;width:170px;height:170px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(90deg,transparent 48.6%,rgba(40,14,2,.5) 48.6% 51.4%,transparent 51.4%),linear-gradient(0deg,transparent 48.6%,rgba(40,14,2,.5) 48.6% 51.4%,transparent 51.4%),radial-gradient(ellipse 66% 78% at -30% 50%,transparent 95%,rgba(40,14,2,.5) 95.5% 100%,transparent 100.5%),radial-gradient(ellipse 66% 78% at 130% 50%,transparent 95%,rgba(40,14,2,.5) 95.5% 100%,transparent 100.5%),radial-gradient(circle at 36% 28%,#ffc08a 0%,#f2832c 42%,#c2520f 78%,#7a2e06 100%);box-shadow:0 0 0 1.5px var(--gold),0 0 50px rgba(255,154,26,.45);animation:beat 1s ease-in-out infinite}
+  background:url(/cinematic/media/golden-ball.webp) center/102% no-repeat;box-shadow:0 0 0 1.5px var(--gold),0 0 50px rgba(255,154,26,.45);animation:beat 1s ease-in-out infinite}
 .heartbtn::before,.heartbtn::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(255,154,26,.45);animation:wave 2s ease-out infinite}
 .heartbtn::after{animation-delay:1s}
 .heartbtn b{font-weight:800;font-size:20px;letter-spacing:.38em;text-indent:.38em;color:#fff;text-shadow:0 0 4px #2a0d00,0 2px 3px #000}
@@ -128,25 +128,25 @@ button:focus-visible{outline:3px solid var(--amber2);outline-offset:3px}
 .field{position:relative;display:grid;width:100%;height:100%;z-index:1;gap:var(--gap)}
 /* the basketballs */
 .cr{position:relative;display:block;width:100%;height:100%;border-radius:50%;filter:none;transition:filter .25s,transform .25s}
-.cr i{position:absolute;inset:0;border-radius:50%;background:var(--seams),radial-gradient(circle at 36% 28%,#b8743e 0%,#8a4516 42%,#4a1f06 82%,#241002);box-shadow:inset 0 -3px 8px rgba(0,0,0,.45);transition:background .25s,opacity .3s}
+.cr i{position:absolute;inset:0;border-radius:50%;background:linear-gradient(rgba(20,8,2,0.4),rgba(20,8,2,0.4)),url(/cinematic/media/golden-ball.webp) center/102% no-repeat;box-shadow:inset 0 -3px 8px rgba(0,0,0,.45);transition:background .25s,opacity .3s}
 .cr i::before{content:"";position:absolute;left:17%;top:11%;width:36%;height:26%;border-radius:50%;background:radial-gradient(rgba(255,255,255,.32),rgba(255,255,255,0) 70%)}
 .cr em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-family:var(--num);font-weight:800;font-size:var(--fs);color:transparent;z-index:1;transition:color .2s}
 .cr.gold{filter:drop-shadow(0 0 10px rgba(255,200,40,.95)) drop-shadow(0 0 24px rgba(255,170,20,.6));transform:scale(1.12)}
-.cr.gold i{background:var(--seams),radial-gradient(circle at 36% 28%,#fff7cc,#ffd84a 34%,#f2a414 64%,#a85a06)}
+.cr.gold i{background:radial-gradient(circle at 36% 28%,rgba(255,250,215,.6),rgba(255,226,110,.22) 55%,transparent 80%),url(/cinematic/media/golden-ball.webp) center/102% no-repeat}
 .cr.gold em,.cr.uv em{color:#fff;text-shadow:0 0 3px #2a0d00,0 0 3px #2a0d00,0 1px 4px rgba(0,0,0,.7)}
 .cr.uv{filter:drop-shadow(0 0 10px rgba(61,184,255,.95)) drop-shadow(0 0 24px rgba(61,184,255,.6));transform:scale(1.12)}
 .cr.uv i{background:var(--seams),radial-gradient(circle at 36% 28%,#ffffff,#c6ebff 28%,#3db8ff 60%,#0c4a86)}
 .cr.uv em{text-shadow:0 0 3px #04203d,0 0 3px #04203d,0 1px 4px rgba(0,0,0,.7)}
-.field.dark .cr i{background:var(--seams),radial-gradient(circle at 36% 28%,#6a3a18,#3d1c08 52%,#170902)}
+.field.dark .cr i{background:linear-gradient(rgba(20,8,2,0.64),rgba(20,8,2,0.64)),url(/cinematic/media/golden-ball.webp) center/102% no-repeat}
 .field.dark .cr:active{transform:scale(.94)}
 .field.ready .cr{cursor:pointer}
 .cr.hit{filter:drop-shadow(0 0 14px rgba(255,255,255,.95)) drop-shadow(0 0 36px rgba(255,200,60,.8));transform:scale(1.22)}
-.field .cr.hit i{background:var(--seams),radial-gradient(circle at 36% 28%,#ffffff,#fff0b0 30%,#ffbf2a 60%,#c25a06);animation:spinb 1.1s cubic-bezier(.2,.8,.2,1)}
+.field .cr.hit i{background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.85),rgba(255,240,170,.35) 50%,transparent 80%),url(/cinematic/media/golden-ball.webp) center/102% no-repeat;animation:spinb 1.1s cubic-bezier(.2,.8,.2,1)}
 @keyframes spinb{to{transform:rotate(360deg)}}
 .cr.wrong{animation:shake .45s}
 .field .cr.wrong i{background:var(--seams),radial-gradient(circle at 36% 28%,#ffd0d6,#ff3d5a 55%,#6a0f1e)}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
-.field .cr.tOrig i{background:var(--seams),radial-gradient(circle at 36% 28%,#fff2c0,#ffcf40 45%,#b86a08)}
+.field .cr.tOrig i{background:url(/cinematic/media/golden-ball.webp) center/102% no-repeat}
 .cr.tOrig{filter:drop-shadow(0 0 10px rgba(255,200,40,.8))}
 .field .cr.tOrig em,.field .cr.tNew em,.field .cr.hit em{color:#fff;text-shadow:0 0 3px #2a0d00,0 0 3px #2a0d00}
 .field .cr.tNew i{background:var(--seams),radial-gradient(circle at 36% 28%,#fff,#bfe6ff 32%,#3db8ff 66%,#0c4a86)}
@@ -208,8 +208,8 @@ button:focus-visible{outline:3px solid var(--amber2);outline-offset:3px}
 .phase.echo .pt{color:var(--uv3);text-shadow:0 0 22px rgba(61,184,255,.8)}
 .sl{border-color:var(--uv2);background:linear-gradient(180deg,rgba(61,184,255,.4),rgba(10,50,100,.6));box-shadow:0 0 26px rgba(61,184,255,.45)}
 @keyframes glowb{50%{box-shadow:0 0 44px rgba(61,184,255,.75)}}
-.aitem i{width:30px;height:30px;clip-path:none;border-radius:50%;background:var(--seams),radial-gradient(circle at 36% 28%,#6a3a18,#3d1c08 52%,#170902);opacity:.6}
-.aitem.got i{background:var(--seams),radial-gradient(circle at 36% 28%,#fff7cc,#ffd84a 34%,#f2a414 64%,#a85a06);box-shadow:0 0 14px rgba(255,200,40,.6);opacity:1}
+.aitem i{width:30px;height:30px;clip-path:none;border-radius:50%;background:linear-gradient(rgba(20,8,2,0.64),rgba(20,8,2,0.64)),url(/cinematic/media/golden-ball.webp) center/102% no-repeat;opacity:.6}
+.aitem.got i{background:url(/cinematic/media/golden-ball.webp) center/102% no-repeat;box-shadow:0 0 14px rgba(255,200,40,.6);opacity:1}
 </style>
 <script src="/store/store.js" data-brand="hooporia" data-mode="live" data-api="gostar-store" data-legal="/cinematic/"></script>
 </head>

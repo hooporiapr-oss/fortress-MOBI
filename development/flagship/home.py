@@ -150,6 +150,10 @@ for k, v in (('w3k', '04'), ('w2k', '03'), ('w1k', '02')): s, c = re.subn(r'<div
 for l, N in {'en': ('EXPERIENCE ONE', 'EXPERIENCE TWO', 'EXPERIENCE THREE', 'EXPERIENCE FOUR'), 'es': ('EXPERIENCIA UNO', 'EXPERIENCIA DOS', 'EXPERIENCIA TRES', 'EXPERIENCIA CUATRO')}.items():
     for k, v in zip(('w4k', 'w1k', 'w2k', 'w3k'), N): word(l, k, v)
 s = re.sub(r'/\* DISCOVER: the LEGENDS art gallery \*/', '', s)
+# ---- THE BASKETBALL DOMINOES FAMILY (31 Dec 2026, 16:56): the flagship, and four complementary games with the same golden basketballs
+for g in ('infinity', 'prism', 'pulse'): s = s.replace(f'/cinematic/media/world-{g}.', f'/cinematic/media/world-{g}-golden.')
+word('en', 'trainP', 'Four complementary games in the BASKETBALL DOMINOES family. The same golden basketballs, four ways to sharpen your speed, focus, memory and rhythm.')
+word('es', 'trainP', 'Cuatro juegos complementarios de la familia BASKETBALL DOMINOES. Los mismos balones dorados y cuatro maneras de afinar tu velocidad, tu enfoque, tu memoria y tu ritmo.')
 for w in ('legends', 'LEGENDS', 'Legends', 'discover', 'DISCOVER', 'legfilm', 'lClose', '#w6'):
     for m_ in list(re.finditer(re.escape(w), s))[:4]: print('LEGENDS LEFT', w, '|', s[max(0, m_.start() - 50):m_.end() + 40].replace('\n', ' '))
 for w in ('THE FOUR', 'hooporia.mobi', 'HOOPORIA.MOBI', 'Four premium', 'FOUR PREMIUM', 'Cuatro juegos premium', 'CUATRO JUEGOS PREMIUM', 'oPres', 'oLogo', '#compete', '#play'):
