@@ -1,4 +1,6 @@
-# In reserve: SHOT CLOCK, INFINITY, PRISM, PULSE (John Burgos, 31 December 2026, 17:02)
+# In reserve: SHOT CLOCK (John Burgos, 31 December 2026, 17:02)
+
+Update, 17:40 and 17:55 the same day: INFINITY, PRISM and PULSE are public again as disciplines of BRUNO'S TRAINING CAMP, together with BASKETBALL CAPICÚ (`training/capicu/`, built by the edominos repository, `rival/hoop/capicu.py`). SHOT CLOCK stays in reserve. The text below is the 17:02 record.
 
 HOOPORIA.COM is the exclusive home of BASKETBALL DOMINOES. These four games are reserved for future commercial opportunities. Nothing was deleted or dismantled.
 
