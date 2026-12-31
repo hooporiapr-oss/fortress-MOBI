@@ -142,7 +142,7 @@ s = re.sub(r"MOT\.leg=function\(\)\{.*?\};\n", '', s, count=1, flags=re.S); r('h
 for k in ('dDisc', 'dLeg', 'legT', 'legP', 'univ', 'freeL', 'w6d', 'w6p', 'w6s', 'w6f', 'lgW', 'lgG', 'lgF', 'lgP', 'lfS'): s = re.sub(r"(?<![\w$])" + k + r":'(?:[^'\\]|\\.)*',?", '', s)
 s = '\n'.join(l for l in s.split('\n') if not re.match(r'^(#legfilm|#discover|#w6|/\* the film on the whole screen; it dissolves)', l))
 word('en', 'pcd', 'PLAY. TRAIN.'); word('es', 'pcd', 'JUEGA. ENTRENA.')
-r('</style>\n</head>', '.doors{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}@media (max-width:1100px) and (orientation:portrait),(max-width:820px){.doors{grid-template-columns:1fr;grid-template-rows:1.25fr 1fr}}\n</style>\n</head>')
+r('</style>\n</head>', '.world .in>h2{max-width:none;width:max-content}.doors{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}@media (max-width:1100px) and (orientation:portrait),(max-width:820px){.doors{grid-template-columns:1fr;grid-template-rows:1.25fr 1fr}}\n</style>\n</head>')
 # ---- FOUR EXPERIENCES (31 Dec 2026, 16:46): BASKETBALL DOMINOES leads as ONE; INFINITY, PRISM and PULSE follow as TWO, THREE and FOUR
 kc = re.search(r'<div class="([^"]*)" data-i="w1k">', s).group(1)
 r('<h2 class="rv">BASKETBALL<br>DOMINOES</h2>', f'<div class="wnum rv">01</div><div class="{kc}" data-i="w4k">EXPERIENCE ONE</div><h2 class="rv">BASKETBALL<br>DOMINOES</h2>')
