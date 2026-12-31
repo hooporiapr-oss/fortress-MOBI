@@ -121,7 +121,7 @@ r("set(0);go(false)}", "rest(true);set(0);go(false);guard(oV,function(){return !
 r("document.documentElement.style.overflow='hidden';load(0);", "document.documentElement.style.overflow='hidden';rest(true);load(0);if(REEL==='journey'&&!v._g){v._g=1;guard(v,function(){return v._g=th.classList.contains('on')&&REEL==='journey'?1:0},closeT,15000,8000)}")
 r("function closeT(){if(!th.classList.contains('on'))return;", "function closeT(){if(!th.classList.contains('on'))return;rest(false);")
 r("lE=lEd();lf.className='on';", "lE=lEd();lf.className='on';rest(true);"); r("function lClose(){if(!lf.classList.contains('on'))return;", "function lClose(){if(!lf.classList.contains('on'))return;rest(false);")
-r("'hooporia-'+REEL+'-'", "'hooporia-'+(REEL==='journey'?'full-journey':REEL)+'-'")
+r("'hooporia-'+REEL+'-'", "'hooporia-'+(REEL==='journey'?'journey-film':REEL)+'-'")
 # ---- ONE PASS, FIVE GAMES (31 Dec 2026, 16:23): the offer leaves the box of BASKETBALL DOMINOES and stands on its own with the five names
 r('<button class="btn gild" type="button" data-buy data-i="gca">GET COMPLETE ACCESS — $1.99</button></div><p class="inc rv d4" data-i="gcs">Five premium games. 90 days. One payment. No subscription.</p></div>', '</div></div>')
 r('<section class="chapter" id="train" data-s>', """<section class="onepass" id="pass" data-s><div class="k rv" data-i="buyK">ONE COMPLETE ACCESS PASS</div><h2 class="gold rv d1" data-i="opH">ALL FIVE GAMES. $1.99.</h2>
@@ -132,6 +132,26 @@ r('<section class="chapter" id="train" data-s>', """<section class="onepass" id=
 s = s.replace('#pass5{', '#pass5,.pass5{').replace('#pass5 a{', '#pass5 a,.pass5 a{').replace('#pass5 a.cp{', '#pass5 a.cp,.pass5 a.cp{').replace('#pass5 a:hover{', '#pass5 a:hover,.pass5 a:hover{')
 r('html.film main,', '.onepass{min-height:0;padding:72px 18px 64px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#16233f,var(--ink) 75%);border-top:1px solid rgba(255,210,122,.3);border-bottom:1px solid rgba(255,210,122,.3)}.onepass h2{margin-top:12px;font-weight:800;font-size:clamp(30px,5vw,64px);line-height:1.08;letter-spacing:.04em}.onepass .btn{margin-top:30px}@media(max-width:480px){.onepass .btn{padding:0 16px;letter-spacing:.05em;text-indent:.05em;font-size:clamp(13px,3.9vw,16px);max-width:100%;white-space:nowrap}}.onepass .inc{margin-top:16px;font-size:clamp(16px,1.6vw,19px);color:#e3e1ee}\nhtml.film main,')
 word('en', 'opH', 'ALL FIVE GAMES. $1.99.'); word('es', 'opH', 'LOS CINCO JUEGOS. $1.99.')
+# ---- HOOPORIA LEGENDS ON HOLD (31 Dec 2026, 16:45): it leaves this site and launches on its own in 2027. Everything is kept: development/legends-hold/README.md
+cut('<section id="discover" data-s', '<section id="buy" data-s>', '')
+cut('    <a class="door c" href="#discover">', '  </div>\n</section>', '')
+cut('<a href="#discover" data-i="dDisc">', '<a href="#trailer" data-i="nTrailer">TRAILER</a></nav>', '')
+r(' <span aria-hidden="true">·</span> <a href="#w6" data-i="freeL">THE LEGENDS GALLERY</a>', ''); r('<a href="/legends/">LEGENDS</a>', '')
+cut('/* ═════ HOOPORIA LEGENDS: one touch', "function reel(n)", '')
+s = re.sub(r"MOT\.leg=function\(\)\{.*?\};\n", '', s, count=1, flags=re.S); r('html.film #theater.on,html.film #legfilm.on{', 'html.film #theater.on{')
+for k in ('dDisc', 'dLeg', 'legT', 'legP', 'univ', 'freeL', 'w6d', 'w6p', 'w6s', 'w6f', 'lgW', 'lgG', 'lgF', 'lgP', 'lfS'): s = re.sub(r"(?<![\w$])" + k + r":'(?:[^'\\]|\\.)*',?", '', s)
+s = '\n'.join(l for l in s.split('\n') if not re.match(r'^(#legfilm|#discover|#w6|/\* the film on the whole screen; it dissolves)', l))
+word('en', 'pcd', 'PLAY. TRAIN.'); word('es', 'pcd', 'JUEGA. ENTRENA.')
+r('</style>\n</head>', '.doors{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}@media (max-width:1100px) and (orientation:portrait),(max-width:820px){.doors{grid-template-columns:1fr;grid-template-rows:1.25fr 1fr}}\n</style>\n</head>')
+# ---- FOUR EXPERIENCES (31 Dec 2026, 16:46): BASKETBALL DOMINOES leads as ONE; INFINITY, PRISM and PULSE follow as TWO, THREE and FOUR
+kc = re.search(r'<div class="([^"]*)" data-i="w1k">', s).group(1)
+r('<h2 class="rv">BASKETBALL<br>DOMINOES</h2>', f'<div class="wnum rv">01</div><div class="{kc}" data-i="w4k">EXPERIENCE ONE</div><h2 class="rv">BASKETBALL<br>DOMINOES</h2>')
+for k, v in (('w3k', '04'), ('w2k', '03'), ('w1k', '02')): s, c = re.subn(r'<div class="wnum rv">\d\d</div>(<div class="[^"]*" data-i="' + k + '")', lambda m_: '<div class="wnum rv">' + v + '</div>' + m_[1], s); assert c == 1
+for l, N in {'en': ('EXPERIENCE ONE', 'EXPERIENCE TWO', 'EXPERIENCE THREE', 'EXPERIENCE FOUR'), 'es': ('EXPERIENCIA UNO', 'EXPERIENCIA DOS', 'EXPERIENCIA TRES', 'EXPERIENCIA CUATRO')}.items():
+    for k, v in zip(('w4k', 'w1k', 'w2k', 'w3k'), N): word(l, k, v)
+s = re.sub(r'/\* DISCOVER: the LEGENDS art gallery \*/', '', s)
+for w in ('legends', 'LEGENDS', 'Legends', 'discover', 'DISCOVER', 'legfilm', 'lClose', '#w6'):
+    for m_ in list(re.finditer(re.escape(w), s))[:4]: print('LEGENDS LEFT', w, '|', s[max(0, m_.start() - 50):m_.end() + 40].replace('\n', ' '))
 for w in ('THE FOUR', 'hooporia.mobi', 'HOOPORIA.MOBI', 'Four premium', 'FOUR PREMIUM', 'Cuatro juegos premium', 'CUATRO JUEGOS PREMIUM', 'oPres', 'oLogo', '#compete', '#play'):
     for m in list(re.finditer(re.escape(w), s))[:3]: print('LEFT', w, '|', s[max(0, m.start() - 60):m.end() + 30].replace('\n', ' '))
 (R / 'home.html').write_bytes(s.encode('utf-8')); print('home', len(s) // 1024, 'KB')

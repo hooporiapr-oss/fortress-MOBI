@@ -11,6 +11,7 @@ tar -cf - \
   --exclude=./development --exclude=./database --exclude=./tests --exclude=./coach-memory --exclude=./docs --exclude="./brand/make-*.py" \
   --exclude=./prueba-juegos.js --exclude=./prueba-reset.js --exclude=./prueba-sin-training.js --exclude=./prueba-tablero.js \
   --exclude=./publish-public.sh \
+  --exclude=./legends --exclude="./cinematic/media/world-legends-*" --exclude=./share/legends.jpg \
   . | tar -xf - -C public
 # Ritnome stays behind the licensed-program entrance: on the PUBLIC copy only, a guard sends
 # anyone without the program sign-in to THE FOUR. The source file (SHA-256 protected) is not touched.
@@ -33,4 +34,7 @@ mkdir -p public/docs
 for f in docs/THE-FOUR-DEPLOYMENT-PLAN.md docs/THE-FOUR-PRIVACY-AUDIT.md brand/make-brand.py brand/make-covers.py; do
   echo "This document is not public." > "public/$f"
 done
+# HOOPORIA LEGENDS is on hold (John Burgos, 31 Dec 2026): its files stay in the repository and out of the public site; the old address leads home.
+mkdir -p public/legends
+printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>HOOPORIA</title><script>location.replace("/")</script><meta http-equiv="refresh" content="0;url=/"></head><body><a href="/">HOOPORIA.COM</a></body></html>' > public/legends/index.html
 echo "public site: $(find public -type f | wc -l) files"

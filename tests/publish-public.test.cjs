@@ -6,11 +6,11 @@ const root = path.join(__dirname, '..');
 execSync('sh publish-public.sh', { cwd: root, stdio: 'inherit' });
 const pub = path.join(root, 'public');
 const INTERNAL = [/^\.git(\/|$)/, /^\.github\//, /^\.gitignore$/, /^development\//, /^database\//, /^tests\//, /^coach-memory\//, /^docs\//, /^brand\/make-[^/]+\.py$/,
-  /^prueba-(juegos|reset|sin-training|tablero)\.js$/, /^publish-public\.sh$/];
+  /^prueba-(juegos|reset|sin-training|tablero)\.js$/, /^publish-public\.sh$/, /^legends\//, /^cinematic\/media\/world-legends-/, /^share\/legends\.jpg$/];
 const tracked = execSync('git ls-files', { cwd: root, encoding: 'utf8' }).trim().split('\n');
 let pubFiles = [];
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); f.isDirectory() ? walk(p) : pubFiles.push(path.relative(pub, p).split(path.sep).join('/')); } })(pub);
-const leaked = pubFiles.filter(f => INTERNAL.some(r => r.test(f)) && fs.readFileSync(path.join(pub, f), 'utf8') !== 'This document is not public.\n');
+const leaked = pubFiles.filter(f => !(f === 'legends/index.html' && fs.readFileSync(path.join(pub, f), 'utf8').includes('location.replace("/")')) && INTERNAL.some(r => r.test(f)) && fs.readFileSync(path.join(pub, f), 'utf8') !== 'This document is not public.\n');
 assert.deepStrictEqual(leaked, [], 'internal files on the public site: ' + leaked.join(', '));
 const missing = tracked.filter(f => !INTERNAL.some(r => r.test(f)) && !pubFiles.includes(f));
 assert.deepStrictEqual(missing, [], 'public files missing: ' + missing.join(', '));
