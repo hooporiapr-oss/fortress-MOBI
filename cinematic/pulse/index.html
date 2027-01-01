@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#07060a">
 <!-- search:begin -->
 <title>PULSE Training Center: Recall and Rhythm | HOOPORIA™</title>
-<meta name="description" content="BRUNO&#x27;S Training Camp: recall, rhythm and timing. Listen to the call and repeat it, ball by ball, on the beat. Try it free.">
+<meta name="description" content="HOOPORIA™ Training Programs: recall, rhythm and timing. Listen to the call and repeat it, ball by ball, on the beat. Try it free.">
 <link rel="canonical" href="https://hooporia.com/cinematic/pulse/">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/brand/hooporia-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/share/icon-180.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="HOOPORIA"><meta property="og:title" content="PULSE Training Center: Recall and Rhythm | HOOPORIA™"><meta property="og:description" content="BRUNO&#x27;S Training Camp: recall, rhythm and timing. Listen to the call and repeat it, ball by ball, on the beat. Try it free."><meta property="og:url" content="https://hooporia.com/cinematic/pulse/"><meta property="og:image" content="https://hooporia.com/share/pulse.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="PULSE Training Center: Recall and Rhythm | HOOPORIA™"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://hooporia.com/#org", "name": "Gostar Digital LLC", "brand": {"@type": "Brand", "name": "HOOPORIA"}, "url": "https://gostardigital.com/", "address": {"@type": "PostalAddress", "addressLocality": "Loíza", "addressRegion": "PR", "addressCountry": "US"}}, {"@type": "VideoGame", "name": "HOOPORIA™ PULSE", "description": "BRUNO'S Training Camp: recall, rhythm and timing. Listen to the call and repeat it, ball by ball, on the beat. Try it free.", "url": "https://hooporia.com/cinematic/pulse/", "image": "https://hooporia.com/share/pulse.jpg", "genre": "Basketball", "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "Game", "inLanguage": ["en", "es-PR"], "publisher": {"@id": "https://hooporia.com/#org"}}]}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="HOOPORIA"><meta property="og:title" content="PULSE Training Center: Recall and Rhythm | HOOPORIA™"><meta property="og:description" content="HOOPORIA™ Training Programs: recall, rhythm and timing. Listen to the call and repeat it, ball by ball, on the beat. Try it free."><meta property="og:url" content="https://hooporia.com/cinematic/pulse/"><meta property="og:image" content="https://hooporia.com/share/pulse.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="PULSE Training Center: Recall and Rhythm | HOOPORIA™"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://hooporia.com/#org", "name": "Gostar Digital LLC", "brand": {"@type": "Brand", "name": "HOOPORIA"}, "url": "https://gostardigital.com/", "address": {"@type": "PostalAddress", "addressLocality": "Loíza", "addressRegion": "PR", "addressCountry": "US"}}, {"@type": "VideoGame", "name": "HOOPORIA™ PULSE", "description": "HOOPORIA™ Training Programs: recall, rhythm and timing. Listen to the call and repeat it, ball by ball, on the beat. Try it free.", "url": "https://hooporia.com/cinematic/pulse/", "image": "https://hooporia.com/share/pulse.jpg", "genre": "Basketball", "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "Game", "inLanguage": ["en", "es-PR"], "publisher": {"@id": "https://hooporia.com/#org"}}]}</script>
 <!-- search:end -->
 <style>
 /* HOOPORIA™ — PULSE · Basketball meets rhythm (built on the approved PULSE engine)
@@ -140,12 +140,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .rank{margin-top:6px;font-size:15px;color:#f3e6d6;letter-spacing:.16em}
 @media (max-width:440px){.stat{min-width:0;flex:1}.stat small{font-size:9px;letter-spacing:.14em;text-indent:.14em}.stat b{font-size:20px}.hud{gap:4px}.hud .back{min-width:44px;padding:0 10px}.hud .sp{display:none}.tempo span{font-size:10px;letter-spacing:.08em}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
-</style>
+.gateh{position:fixed;left:max(14px,env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));z-index:5;min-height:46px;padding:0 16px;border:1px solid rgba(255,154,26,.75);border-radius:999px;background:rgba(26,14,6,.65)}</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 
-<section class="screen on show" id="gate"><div class="mid">
+<section class="screen on show" id="gate"><a class="chip home gateh" href="/" data-t="home">‹ BACK HOME</a><div class="mid">
   <div class="brand">HOOPORIA™</div>
   <button class="heartbtn" id="enter" aria-label="Enter · Entrar"><b>ENTER</b></button>
   <div class="gate-sub">Tap to begin · Toca para comenzar<small>Sound is the game · El sonido es el juego</small></div>
@@ -211,7 +211,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 var $=function(id){return document.getElementById(id)};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var T={
- en:{uni:'BASKETBALL MEETS RHYTHM',home:'‹ BACK TO HOME',lead:'Eight numbered basketballs circle center court. The PULSE plays a call — answer it ball by ball, on the beat. Every correct ball becomes a note of the anthem, and the arena joins in when you stay in time.',
+ en:{uni:'BASKETBALL MEETS RHYTHM',home:'‹ BACK HOME',lead:'Eight numbered basketballs circle center court. The PULSE plays a call — answer it ball by ball, on the beat. Every correct ball becomes a note of the anthem, and the arena joins in when you stay in time.',
   h1:'LISTEN',h1t:'The balls light up on the beat.',h2:'ANSWER',h2t:'Tap the same numbers, in order, in time.',h3:'BUILD',h3t:'Stay on the beat and the song grows.',
   tempoLabel:'CHOOSE YOUR TEMPO',start:'TIP OFF',note:'Your best scores are kept on this device only.',tnames:['WARM-UP','GAME TIME','FAST BREAK'],best:'BEST',none:'—',
   round:'ROUND',score:'SCORE',chain:'CHAIN',lives:'LIVES',rounds:'ROUNDS',bestChain:'BEST CHAIN',perfect:'PERFECT',

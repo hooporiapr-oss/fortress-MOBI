@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03110c">
+<title>HOOPORIA</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="open" role="dialog" aria-label="HOOPORIA"><div class="obg"></div><video id="oV" playsinline preload="auto" disablepictureinpicture></video>
+<button class="b" id="oGo" type="button" hidden>▶ <span data-i="enter">ENTER</span></button><button class="b" id="oSnd" type="button" hidden>♪ <span data-i="snd">TAP FOR SOUND</span></button><button id="oSkip" type="button" data-i="skip">Skip ›</button></div>
+<div class="bar"><button class="pill" id="lang" type="button" lang="es"><b>Español</b><i>ES</i></button></div>
+<main>
+<header class="h"><h1><span class="n gt">HOOPORIA<sup>™</sup></span><span class="r" data-i="head">BASKETBALL REIMAGINED.</span></h1>
+<p class="o" data-i="all">ALL EXPERIENCES. ONE PASS.</p><p class="p" data-i="price">90 DAYS. UNLIMITED PLAY. $1.99.</p></header>
+<nav class="cards" aria-label="HOOPORIA">
+<a class="card" href="/dominoes/"><span class="im"><img src="/dominoes/media/card-dominoes.webp" alt=""></span><span class="tx"><span class="tt">BASKETBALL DOMINOES</span><span class="ds" data-i="c1">Play SOLO or 1-ON-1.</span><i class="go" aria-hidden="true">/*ARROW*/</i></span></a>
+<a class="card" href="/dominoes/training-camp/"><span class="im"><img src="/dominoes/media/card-bruno.webp" alt="BRUNO™" style="object-position:50% 30%"><b class="fr" data-i="free">FREE</b></span><span class="tx"><span class="tt" data-i="t2">BRUNO’S TRAINING CAMP</span><span class="ds" data-i="c2">Learn and master basketball dominoes.</span><i class="go" aria-hidden="true">/*ARROW*/</i></span></a>
+<a class="card" href="/training/"><span class="im"><img src="/dominoes/media/card-programs.webp" alt=""></span><span class="tx"><span class="tt" data-i="t3">TRAINING PROGRAMS</span><span class="ds" data-i="c3">Explore our four specialized training centers.</span><i class="go" aria-hidden="true">/*ARROW*/</i></span></a>
+</nav>
+<section class="buy" aria-label="$1.99"><button id="buy" type="button" data-i="buy">UNLOCK ALL EXPERIENCES — $1.99</button><p id="own" hidden><b data-i="own">YOUR PASS IS ACTIVE</b><span id="till"></span></p>
+<p class="fine" data-i="fine">All five premium games included. One payment. No subscription.</p><button class="lk" id="restoreBtn" type="button" data-i="restore">Already have a pass? Restore it</button></section>
+</main>
+<footer><button id="fullJ" type="button" data-i="fullJ">▶ WATCH THE FULL JOURNEY</button><a href="/cinematic/terms.html" data-i="nTerms">Terms</a><a href="/cinematic/privacy.html" data-i="nPrivacy">Privacy</a><a href="https://www.youtube.com/@gostarstudios787" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@gostar.digital" rel="noopener">TikTok</a><span class="w">© 2027 Gostar Digital LLC · 18+</span></footer>
+<div id="theater" role="dialog" aria-modal="true" aria-label="THE FULL JOURNEY" data-dir="/cinematic/media/"><video id="video" preload="none" playsinline></video><div class="th" aria-hidden="true">▶</div><div class="tp" id="tProg"></div><button class="tx2" type="button" id="tClose" aria-label="Close">×</button></div>
+<script src="/store/store.js" data-brand="hooporia" data-mode="live" data-legal="/cinematic/"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var T={
+ en:{lang:'Español',enter:'ENTER',snd:'TAP FOR SOUND',skip:'Skip ›',head:'BASKETBALL REIMAGINED.',all:'ALL EXPERIENCES. ONE PASS.',price:'90 DAYS. UNLIMITED PLAY. $1.99.',c1:'Play SOLO or 1-ON-1.',t2:'BRUNO’S TRAINING CAMP',c2:'Learn and master basketball dominoes.',free:'FREE',t3:'TRAINING PROGRAMS',c3:'Explore our four specialized training centers.',buy:'UNLOCK ALL EXPERIENCES — $1.99',own:'YOUR PASS IS ACTIVE',till:'Until',fine:'All five premium games included. One payment. No subscription.',restore:'Already have a pass? Restore it',fullJ:'▶ WATCH THE FULL JOURNEY',nTerms:'Terms',nPrivacy:'Privacy'},
+ es:{lang:'English',enter:'ENTRAR',snd:'TOCA PARA OÍR',skip:'Saltar ›',head:'BALONCESTO REINVENTADO.',all:'TODAS LAS EXPERIENCIAS. UN PASE.',price:'90 DÍAS. JUEGO ILIMITADO. $1.99.',c1:'Juega SOLO o 1-ON-1.',t2:'EL CAMPAMENTO DE BRUNO',c2:'Aprende y domina el dominó de baloncesto.',free:'GRATIS',t3:'PROGRAMAS DE ENTRENAMIENTO',c3:'Explora nuestros cuatro centros especializados.',buy:'DESBLOQUEAR TODO — $1.99',own:'TU PASE ESTÁ ACTIVO',till:'Hasta el',fine:'Incluye los cinco juegos premium. Un solo pago. Sin suscripción.',restore:'¿Ya tienes un pase? Restáuralo',fullJ:'▶ VER EL VIAJE COMPLETO',nTerms:'Términos',nPrivacy:'Privacidad'}};
+var lang='en';try{var sl=localStorage.getItem('rp-lang');lang=sl==='es'||sl==='en'?sl:((navigator.language||'').slice(0,2)==='es'?'es':'en')}catch(e){}
+var G=window.GostarStore;
+function inv(){var o=!!G&&G.owns('dominoes'),e=o&&G.expires&&G.expires('dominoes');$('buy').hidden=o;$('own').hidden=!o;$('till').textContent=e?T[lang].till+' '+G.date(e):'';$('restoreBtn').hidden=o}
+function apply(){var t=T[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(function(e){var v=t[e.dataset.i];if(typeof v==='string')e.textContent=v});$('lang').innerHTML='<b>'+t.lang+'</b><i>'+t.lang.slice(0,2).toUpperCase()+'</i>';$('lang').setAttribute('aria-label',t.lang);$('lang').lang=lang==='en'?'es':'en';inv()}
+if(G){$('buy').onclick=function(){G.buy(G.sku('all',90))};$('restoreBtn').onclick=function(){G.restore()};G.onChange(inv)}else{$('buy').disabled=true;$('restoreBtn').style.display='none'}
+$('lang').onclick=function(){lang=lang==='en'?'es':'en';try{localStorage.setItem('rp-lang',lang)}catch(e){}apply()};
+/*FILMS*/
+apply();
+})();
+</script>
+</body>
+</html>

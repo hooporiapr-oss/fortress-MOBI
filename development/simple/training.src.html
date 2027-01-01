@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03110c">
+<title>HOOPORIA TRAINING PROGRAMS</title>
+<style>/*CSS*/</style>
+</head>
+<body class="T">
+<div class="bar"><a class="pill" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2.5 11h2.7v9.2h5.1v-5.9h3.4v5.9h5.1V11h2.7z"/></svg><span data-i="home">BACK HOME</span></a><button class="pill" id="lang" type="button" lang="es"><b>Español</b><i>ES</i></button></div>
+<main>
+<header class="h"><h1><span class="n gt" data-i="head">TRAINING PROGRAMS</span></h1><p class="o" data-i="sub">Four training centers. One champion.</p></header>
+<div class="cards four">
+/*CARDS*/
+</div>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var T={
+ en:{lang:'Español',home:'BACK HOME',head:'TRAINING PROGRAMS',sub:'Four training centers. One champion.',tc:'TRAINING CENTER',capicu:'Speed and decision-making.',infinity:'Focus and visual tracking.',prism:'Pattern recognition.',pulse:'Recall, rhythm and timing.',hear:'HEAR BRUNO',stop:'STOP'},
+ es:{lang:'English',home:'VOLVER AL INICIO',head:'PROGRAMAS DE ENTRENAMIENTO',sub:'Cuatro centros de entrenamiento. Un campeón.',tc:'CENTRO DE ENTRENAMIENTO',capicu:'Velocidad y toma de decisiones.',infinity:'Enfoque y seguimiento visual.',prism:'Reconocimiento de patrones.',pulse:'Memoria, ritmo y precisión.',hear:'ESCUCHA A BRUNO',stop:'DETENER'}};
+var lang='en';try{var sl=localStorage.getItem('rp-lang');lang=sl==='es'||sl==='en'?sl:((navigator.language||'').slice(0,2)==='es'?'es':'en')}catch(e){}
+/* BRUNO's recordings: one for each center; the button shows only when his recording can be heard */
+var A=new Audio(),on=null,B=[].slice.call(document.querySelectorAll('.hb')),U=function(k){return 'https://heybori.app/bruno-hooporia/audio/cd_'+k+'-'+lang+'.mp3'};
+function paint(){B.forEach(function(b){var p=on===b;b.classList.toggle('on',p);b.setAttribute('aria-pressed',String(p));b.textContent=T[lang][p?'stop':'hear']})}
+function stop(){A.pause();on=null;paint()}A.onended=stop;A.onerror=function(){if(on)on.hidden=true;stop()};
+function probe(){B.forEach(function(b){var a=new Audio();a.preload='metadata';a.muted=true;a.onloadedmetadata=function(){b.hidden=false};a.onerror=function(){b.hidden=true};a.src=U(b.dataset.k)})}
+B.forEach(function(b){b.onclick=function(){if(on===b)return stop();on=b;A.src=U(b.dataset.k);A.play().catch(stop);paint()}});addEventListener('pagehide',stop);
+function apply(){var t=T[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(function(e){var v=t[e.dataset.i];if(typeof v==='string')e.textContent=v});$('lang').innerHTML='<b>'+t.lang+'</b><i>'+t.lang.slice(0,2).toUpperCase()+'</i>';$('lang').setAttribute('aria-label',t.lang);$('lang').lang=lang==='en'?'es':'en';paint()}
+$('lang').onclick=function(){stop();lang=lang==='en'?'es':'en';try{localStorage.setItem('rp-lang',lang)}catch(e){}apply();probe()};
+if(!RM&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(!e.isIntersecting)return v.pause();if(!v.src)v.src=v.dataset.v;v.play().then(function(){v.classList.add('run')}).catch(function(){})})},{threshold:.3});document.querySelectorAll('video[data-v]').forEach(function(v){io.observe(v)})}
+apply();probe();
+})();
+</script>
+</body>
+</html>

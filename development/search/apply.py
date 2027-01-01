@@ -2,24 +2,25 @@
 Writes ONLY the head of the public pages (title, description, address, previews, structured data), /es/, sitemap.xml and robots.txt. Design, films, games and prices are never touched.
 Run it again after dominoes/derive.py, gallery/build.py or any change to home.html. Running it twice changes nothing."""
 import html, json, pathlib, re, subprocess, sys
-R = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.'); B = 'https://hooporia.com'; M = 'https://hooporia.mobi'; DAY = '2026-12-31'
+R = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.'); B = 'https://hooporia.com'; M = 'https://hooporia.mobi'; DAY = '2027-01-01'
 A, Z = '<!-- search:begin -->', '<!-- search:end -->'
-PASS = 'BASKETBALL DOMINOES and the whole Training Camp, 90 days, $1.99, one payment, no subscription.'
+PASS = 'All experiences, 90 days, $1.99, one payment, no subscription.'
 P = {  # file: (address, title, description, preview picture, language)
- 'home.html': (B + '/', 'HOOPORIA™ | Basketball Dominoes: A New Way to Play Basketball', 'The home of BASKETBALL DOMINOES™. Golden basketball dominoes, first to 100: play solo or 1-on-1 online. First round free. $1.99 for 90 days, no subscription.', 'hooporia-basketball-dominoes', 'en'),
+ 'home.html': (B + '/', 'HOOPORIA™ | Basketball Reimagined: All Experiences, One Pass', 'Basketball dominoes, solo or 1-on-1, free lessons with BRUNO and four training programs. One pass opens everything: $1.99 for 90 days, no subscription.', 'hooporia-basketball-dominoes', 'en'),
  'dominoes/index.html': (B + '/dominoes/', 'Play Basketball Dominoes Online: Solo or 1-on-1 | HOOPORIA™', 'Golden basketball dominoes, first to 100 points. Challenge ROOKIE, PRO or LEGEND, or a friend 1-on-1 online. First round free, in 14 languages.', 'hooporia-basketball-dominoes', 'en'),
- 'dominoes/academy/index.html': (B + '/dominoes/academy/', "BRUNO'S Basketball Dominoes Academy: 10 Free Lessons | HOOPORIA™", 'Never played dominoes? BRUNO teaches rules, scoring, gameplay and strategy in ten short interactive lessons. Free, no registration, 14 languages.', 'hooporia-basketball-dominoes', 'en'),
- 'training/capicu/index.html': (B + '/training/capicu/', 'CAPICÚ Training Center: Speed and Decisions | HOOPORIA™', 'BRUNO\'S Training Camp: speed and decision-making. Match golden basketball dominoes against the clock and see the right one first. Try it free.', 'hooporia-basketball-dominoes', 'en'),
- 'cinematic/infinity/index.html': (B + '/cinematic/infinity/', 'INFINITY Training Center: Focus and Tracking | HOOPORIA™', 'BRUNO\'S Training Camp: focus and visual tracking. Find the numbered golden basketballs in order while they circle the court. Try it free.', 'infinity', 'en'),
- 'cinematic/prism/index.html': (B + '/cinematic/prism/', 'PRISM Training Center: Pattern Recognition | HOOPORIA™', 'BRUNO\'S Training Camp: pattern recognition. Watch the pattern, then find the one golden basketball that changed. Try it free.', 'prism', 'en'),
- 'cinematic/pulse/index.html': (B + '/cinematic/pulse/', 'PULSE Training Center: Recall and Rhythm | HOOPORIA™', 'BRUNO\'S Training Camp: recall, rhythm and timing. Listen to the call and repeat it, ball by ball, on the beat. Try it free.', 'pulse', 'en'),
- 'cinematic/terms.html': (B + '/cinematic/terms.html', 'Terms of Sale | HOOPORIA™', 'HOOPORIA™ terms of sale. BASKETBALL DOMINOES™: 90 days, US$1.99, one payment, no subscription and no automatic renewal.', 'hooporia-basketball-dominoes', 'en'),
+ 'dominoes/training-camp/index.html': (B + '/dominoes/training-camp/', "BRUNO'S Training Camp: Learn Basketball Dominoes Free | HOOPORIA™", 'Never played dominoes? BRUNO teaches rules, scoring, gameplay and strategy in ten short interactive lessons. Free, no registration, 14 languages.', 'hooporia-basketball-dominoes', 'en'),
+ 'training/index.html': (B + '/training/', 'Training Programs: Speed, Focus, Patterns, Rhythm | HOOPORIA™', 'Four specialized training centers: CAPICÚ, INFINITY, PRISM and PULSE. Build speed, focus, pattern recognition and rhythm. Try each one free.', 'hooporia-basketball-dominoes', 'en'),
+ 'training/capicu/index.html': (B + '/training/capicu/', 'CAPICÚ Training Center: Speed and Decisions | HOOPORIA™', 'HOOPORIA™ Training Programs: speed and decision-making. Match golden basketball dominoes against the clock and see the right one first. Try it free.', 'hooporia-basketball-dominoes', 'en'),
+ 'cinematic/infinity/index.html': (B + '/cinematic/infinity/', 'INFINITY Training Center: Focus and Tracking | HOOPORIA™', 'HOOPORIA™ Training Programs: focus and visual tracking. Find the numbered golden basketballs in order while they circle the court. Try it free.', 'infinity', 'en'),
+ 'cinematic/prism/index.html': (B + '/cinematic/prism/', 'PRISM Training Center: Pattern Recognition | HOOPORIA™', 'HOOPORIA™ Training Programs: pattern recognition. Watch the pattern, then find the one golden basketball that changed. Try it free.', 'prism', 'en'),
+ 'cinematic/pulse/index.html': (B + '/cinematic/pulse/', 'PULSE Training Center: Recall and Rhythm | HOOPORIA™', 'HOOPORIA™ Training Programs: recall, rhythm and timing. Listen to the call and repeat it, ball by ball, on the beat. Try it free.', 'pulse', 'en'),
+ 'cinematic/terms.html': (B + '/cinematic/terms.html', 'Terms of Sale | HOOPORIA™', 'HOOPORIA™ terms of sale. All experiences, one pass: 90 days, US$1.99, one payment, no subscription and no automatic renewal.', 'hooporia-basketball-dominoes', 'en'),
  'cinematic/privacy.html': (B + '/cinematic/privacy.html', 'Privacy | HOOPORIA™', 'How HOOPORIA™ protects your privacy: no ads, no tracking and no selling of data.', 'hooporia-basketball-dominoes', 'en'),
  'index.html': (M + '/', 'THE FOUR: Free Basketball Challenges | HOOPORIA™', 'THE FOUR by HOOPORIA™: four basketball challenges, one champion. RECALL, RECOGNITION, REPLAY and FORTRESS, 60 seconds each. Free to play, in English and Spanish.', 'four', 'en'),
  'four-leaderboard.html': (M + '/four-leaderboard.html', 'THE FOUR: Practice Rankings | HOOPORIA™', 'Practice rankings of THE FOUR, the free basketball challenge by HOOPORIA™. Mejores campeonatos de práctica por jugador.', 'four', 'es'),
  'four-rules.html': (M + '/four-rules.html', 'THE FOUR: Reglas · Rules | HOOPORIA™', 'Reglas de competidores de THE FOUR, en español e inglés. Competitor rules of THE FOUR, the free basketball challenge by HOOPORIA™.', 'four', 'es'),
 }
-ES = (B + '/es/', 'HOOPORIA™ | Basketball Dominoes: una nueva forma de jugar baloncesto', 'La casa de BASKETBALL DOMINOES™. Dominó con balones dorados, a 100 puntos: juega solo o 1 contra 1 en línea. Primera mano gratis. $1.99 por 90 días, sin suscripción.', 'hooporia-basketball-dominoes', 'es')
+ES = (B + '/es/', 'HOOPORIA™ | Baloncesto reinventado: todas las experiencias, un pase', 'Dominó de baloncesto, solo o 1 contra 1, lecciones gratis con BRUNO y cuatro programas de entrenamiento. Un pase lo abre todo: $1.99 por 90 días.', 'hooporia-basketball-dominoes', 'es')
 ORG = {'@type': 'Organization', '@id': B + '/#org', 'name': 'Gostar Digital LLC', 'brand': {'@type': 'Brand', 'name': 'HOOPORIA'}, 'url': 'https://gostardigital.com/', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Loíza', 'addressRegion': 'PR', 'addressCountry': 'US'}}
 LANGS = ['en', 'es-PR', 'pt', 'fr', 'de', 'it', 'fil', 'ja', 'ko', 'zh', 'hi', 'id', 'ar', 'th']
 def offer(url): return {'@type': 'Offer', 'price': '1.99', 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock', 'url': url, 'seller': {'@id': B + '/#org'}}
@@ -27,9 +28,9 @@ def ld(f, a, d, pic, lang):
     img = f'{B}/share/{pic}.jpg'; g = []
     if a in (B + '/', B + '/es/'):
         g = [ORG, {'@type': 'WebSite', '@id': B + '/#site', 'name': 'HOOPORIA', 'alternateName': ['HOOPORIA.COM', 'The World of HOOPORIA'], 'url': B + '/', 'inLanguage': ['en', 'es-PR'], 'publisher': {'@id': B + '/#org'}},
-             {'@type': 'Product', 'name': 'HOOPORIA™ BASKETBALL DOMINOES, 90-day access', 'description': d, 'image': img, 'brand': {'@type': 'Brand', 'name': 'HOOPORIA'}, 'offers': offer(a + '#buy')}]
-    elif '/academy/' in a:
-        g = [ORG, {'@type': 'Course', 'name': "BRUNO'S BASKETBALL DOMINOES ACADEMY", 'description': d, 'url': a, 'image': img, 'isAccessibleForFree': True, 'inLanguage': LANGS, 'provider': {'@id': B + '/#org'}, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'category': 'Free'}, 'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'Online', 'courseWorkload': 'PT20M'}}]
+             {'@type': 'Product', 'name': 'HOOPORIA™ ALL EXPERIENCES, 90-day pass', 'description': d, 'image': img, 'brand': {'@type': 'Brand', 'name': 'HOOPORIA'}, 'offers': offer(a + '#buy')}]
+    elif 'training-camp' in a:
+        g = [ORG, {'@type': 'Course', 'name': "BRUNO'S TRAINING CAMP", 'description': d, 'url': a, 'image': img, 'isAccessibleForFree': True, 'inLanguage': LANGS, 'provider': {'@id': B + '/#org'}, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'category': 'Free'}, 'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'Online', 'courseWorkload': 'PT20M'}}]
     elif '/training/capicu/' in a:
         g = [ORG, {'@type': 'VideoGame', 'name': 'HOOPORIA™ CAPICÚ TRAINING CENTER', 'description': d, 'url': a, 'image': img, 'genre': 'Basketball', 'gamePlatform': 'Web browser', 'operatingSystem': 'Any', 'applicationCategory': 'Game', 'inLanguage': LANGS, 'publisher': {'@id': B + '/#org'}}]
     elif '/shot-clock/' in a or '/dominoes/' in a or '/cinematic/' in a and a.endswith('/') or a == M + '/':

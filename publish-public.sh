@@ -44,7 +44,7 @@ for d in $RESERVE; do
   mkdir -p "public/$d"
   printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>HOOPORIA</title><script>location.replace("/")</script><meta http-equiv="refresh" content="0;url=/"></head><body><a href="/">HOOPORIA.COM</a></body></html>' > "public/$d/index.html"
 done
-# BRUNO'S BASKETBALL DOMINOES ACADEMY has its own address (31 Dec 2026, 18:56); the earlier one leads there
-mkdir -p public/dominoes/training-camp
-sed 's#location.replace("/")#location.replace("/dominoes/academy/")#; s#url=/"#url=/dominoes/academy/"#; s#<a href="/">HOOPORIA.COM#<a href="/dominoes/academy/">HOOPORIA.COM#' public/shot-clock/index.html > public/dominoes/training-camp/index.html
+# the lessons are BRUNO'S TRAINING CAMP again (1 January 2027); the address of 31 December leads there
+mkdir -p public/dominoes/academy
+sed 's#location.replace("/")#location.replace("/dominoes/training-camp/")#; s#url=/"#url=/dominoes/training-camp/"#; s#<a href="/">HOOPORIA.COM#<a href="/dominoes/training-camp/">HOOPORIA.COM#' public/shot-clock/index.html > public/dominoes/academy/index.html
 echo "public site: $(find public -type f | wc -l) files"

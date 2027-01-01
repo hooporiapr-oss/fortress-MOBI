@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#07060a">
 <!-- search:begin -->
 <title>INFINITY Training Center: Focus and Tracking | HOOPORIA™</title>
-<meta name="description" content="BRUNO&#x27;S Training Camp: focus and visual tracking. Find the numbered golden basketballs in order while they circle the court. Try it free.">
+<meta name="description" content="HOOPORIA™ Training Programs: focus and visual tracking. Find the numbered golden basketballs in order while they circle the court. Try it free.">
 <link rel="canonical" href="https://hooporia.com/cinematic/infinity/">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/brand/hooporia-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/share/icon-180.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="HOOPORIA"><meta property="og:title" content="INFINITY Training Center: Focus and Tracking | HOOPORIA™"><meta property="og:description" content="BRUNO&#x27;S Training Camp: focus and visual tracking. Find the numbered golden basketballs in order while they circle the court. Try it free."><meta property="og:url" content="https://hooporia.com/cinematic/infinity/"><meta property="og:image" content="https://hooporia.com/share/infinity.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="INFINITY Training Center: Focus and Tracking | HOOPORIA™"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://hooporia.com/#org", "name": "Gostar Digital LLC", "brand": {"@type": "Brand", "name": "HOOPORIA"}, "url": "https://gostardigital.com/", "address": {"@type": "PostalAddress", "addressLocality": "Loíza", "addressRegion": "PR", "addressCountry": "US"}}, {"@type": "VideoGame", "name": "HOOPORIA™ INFINITY", "description": "BRUNO'S Training Camp: focus and visual tracking. Find the numbered golden basketballs in order while they circle the court. Try it free.", "url": "https://hooporia.com/cinematic/infinity/", "image": "https://hooporia.com/share/infinity.jpg", "genre": "Basketball", "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "Game", "inLanguage": ["en", "es-PR"], "publisher": {"@id": "https://hooporia.com/#org"}}]}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="HOOPORIA"><meta property="og:title" content="INFINITY Training Center: Focus and Tracking | HOOPORIA™"><meta property="og:description" content="HOOPORIA™ Training Programs: focus and visual tracking. Find the numbered golden basketballs in order while they circle the court. Try it free."><meta property="og:url" content="https://hooporia.com/cinematic/infinity/"><meta property="og:image" content="https://hooporia.com/share/infinity.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="INFINITY Training Center: Focus and Tracking | HOOPORIA™"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://hooporia.com/#org", "name": "Gostar Digital LLC", "brand": {"@type": "Brand", "name": "HOOPORIA"}, "url": "https://gostardigital.com/", "address": {"@type": "PostalAddress", "addressLocality": "Loíza", "addressRegion": "PR", "addressCountry": "US"}}, {"@type": "VideoGame", "name": "HOOPORIA™ INFINITY", "description": "HOOPORIA™ Training Programs: focus and visual tracking. Find the numbered golden basketballs in order while they circle the court. Try it free.", "url": "https://hooporia.com/cinematic/infinity/", "image": "https://hooporia.com/share/infinity.jpg", "genre": "Basketball", "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "Game", "inLanguage": ["en", "es-PR"], "publisher": {"@id": "https://hooporia.com/#org"}}]}</script>
 <!-- search:end -->
 <style>
 :root{
@@ -157,13 +157,13 @@ th{font-size:12px;letter-spacing:.15em;color:var(--mute);font-weight:600;text-tr
 .swish.go{animation:swish 1.3s cubic-bezier(.2,.9,.25,1) forwards}
 @keyframes swish{0%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(-6deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(-6deg)}70%{opacity:1;transform:translate(-50%,-62%) scale(1) rotate(-6deg)}100%{opacity:0;transform:translate(-50%,-80%) scale(.96) rotate(-6deg)}}
 @media (prefers-reduced-motion: reduce){.cta::after,.enter::before,.enter::after{animation:none}}
-</style>
+.gateh{position:fixed;left:max(14px,env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));z-index:5;min-height:46px;padding:0 16px;border:1px solid rgba(255,154,26,.75);border-radius:999px;background:rgba(26,14,6,.65)}</style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <!-- GATE: one tap opens the experience (and allows the music to play) -->
-<section class="screen on show" id="gate"><div class="mid">
+<section class="screen on show" id="gate"><a class="chip home gateh" href="/" data-t="home">‹ BACK HOME</a><div class="mid">
   <div class="brand">HOOPORIA™</div>
   <button class="enter" id="enter" aria-label="Enter · Entrar"><b>ENTER</b></button>
   <div class="gate-sub">Tap to begin · Toca para comenzar<small>Best with sound · Mejor con sonido</small></div>
@@ -256,7 +256,7 @@ th{font-size:12px;letter-spacing:.15em;color:var(--mute);font-weight:600;text-tr
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T={
-en:{kicker:'CINEMATIC VIDEO GAMING',subtitle:'INFINITY · THE ARENA',presents:'GOSTAR DIGITAL PRESENTS',skip:'SKIP',home:'‹ BACK TO HOME',
+en:{kicker:'CINEMATIC VIDEO GAMING',subtitle:'INFINITY · THE ARENA',presents:'GOSTAR DIGITAL PRESENTS',skip:'SKIP',home:'‹ BACK HOME',
  lead:'Numbered basketballs orbit center court. Find them in order, from 1 to the last — every one you find is a swish.',
  levelLabel:'Basketballs',speedLabel:'Motion',directionLabel:'Direction',speeds:['Still','Very slow','Slow','Moderate'],directions:['Clockwise','Counterclockwise'],
  start:'BEGIN',history:'Your results',findLabel:'Find',progressLabel:'Progress',timeLabel:'Time',accuracyLabel:'Accuracy',

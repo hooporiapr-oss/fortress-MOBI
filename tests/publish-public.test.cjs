@@ -36,7 +36,7 @@ assert(/fortress-mobile-gate-pass/.test(fs.readFileSync(path.join(pub, R), 'utf8
 assert(!/fortress-mobile-gate-pass/.test(fs.readFileSync(path.join(root, R), 'utf8')), 'Ritnome source file must stay untouched');
 // search layer: every address in the sitemap exists, is listable and has one title, description, preferred address and preview picture
 const sm = [...fs.readFileSync(path.join(pub, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/hooporia\.com\/([^<]*)<\/loc>/g)].map(m => m[1]);
-assert(sm.length >= 10 && /Sitemap: https:\/\/hooporia\.com\/sitemap\.xml/.test(fs.readFileSync(path.join(pub, 'robots.txt'), 'utf8')));
+assert(sm.length >= 11 && /Sitemap: https:\/\/hooporia\.com\/sitemap\.xml/.test(fs.readFileSync(path.join(pub, 'robots.txt'), 'utf8')));
 for (const a of sm) { const f = a === '' ? 'home.html' : a.endsWith('/') ? a + 'index.html' : a, s = fs.readFileSync(path.join(pub, f), 'utf8').split('</head>')[0];
   for (const r of [/<title>/g, /name="description"/g, /rel="canonical"/g, /property="og:image"/g]) assert.strictEqual((s.match(r) || []).length, 1, f + ' ' + r);
   assert(!/noindex/.test(s), f); assert(s.includes('rel="canonical" href="https://hooporia.com/' + a + '"'), f + ' preferred address');
