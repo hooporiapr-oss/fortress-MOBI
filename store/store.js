@@ -14,8 +14,8 @@ var API='https://sdaphocueugzfvjovuxd.supabase.co/functions/v1/'+(me.dataset.api
 
 /* ── Catalog (display only; prices and access periods are enforced on the server) ── */
 var CATALOG={focus40:{lang:'focus40-lang',name:'FOCUS40™',code:'F40-XXXX-XXXX-XXXX',price:{30:{one:'$4.99',all:'$9.99'},365:{one:'$19.99',all:'$39.99'}}},
-  hooporia:{lang:'rp-lang',name:'HOOPORIA™',code:'HPR-XXXX-XXXX-XXXX',price:{90:{all:'$1.99'}},games:{dominoes:'BASKETBALL DOMINOES',infinity:'INFINITY',prism:'PRISM',pulse:'PULSE'},all:{en:'BASKETBALL DOMINOES',es:'BASKETBALL DOMINOES'},
-    tx:{en:{choose:'$1.99\n90 DAYS OF BASKETBALL DOMINOES.',allSub:'SOLO, online 1-ON-1 and the whole TRAINING CAMP'},es:{choose:'$1.99\n90 DÍAS DE BASKETBALL DOMINOES.',allSub:'SOLO, 1-ON-1 en línea y todo el CAMPAMENTO'}}}};
+  hooporia:{lang:'rp-lang',name:'HOOPORIA™',code:'HPR-XXXX-XXXX-XXXX',price:{90:{all:'$1.99'}},games:{dominoes:'BASKETBALL DOMINOES',infinity:'INFINITY',prism:'PRISM',pulse:'PULSE'},all:{en:'ALL EXPERIENCES',es:'TODAS LAS EXPERIENCIAS'},
+    tx:{en:{choose:'ALL EXPERIENCES. ONE PASS.\n90 DAYS. $1.99.',allSub:'All five premium games'},es:{choose:'TODAS LAS EXPERIENCIAS. UN PASE.\n90 DÍAS. $1.99.',allSub:'Los cinco juegos premium'}}}};
 var C=CATALOG[BRAND];
 C.games=C.games||{infinity:'INFINITY',prism:'PRISM',pulse:'PULSE'};C.all=C.all||{en:'THE COMPLETE TRILOGY',es:'LA TRILOGÍA COMPLETA'};
 if(me.dataset.dominoes&&C.games.dominoes)C.games.dominoes=me.dataset.dominoes; /* SHOT CLOCK shows its own name; the pass is the same: BASKETBALL DOMINOES and SHOT CLOCK open together */
