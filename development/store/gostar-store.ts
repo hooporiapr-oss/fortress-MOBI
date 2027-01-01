@@ -51,8 +51,8 @@ const BRANDS: Record<string, Brand> = {
       "hooporia-trilogy": L(999, ["infinity", "prism", "pulse", ...COMPETE], "HOOPORIA™ THE COMPLETE TRILOGY", "HOOPORIA™ LA TRILOGÍA COMPLETA"),
       "hooporia-collection": L(799, ["infinity", "prism", "pulse", ...COMPETE], "HOOPORIA™ THE COMPLETE COLLECTION", "HOOPORIA™ LA COLECCIÓN COMPLETA"),
     }, HOOPORIA_PLANS, { en: "THE COMPLETE COLLECTION", es: "LA COLECCIÓN COMPLETA" }, COMPETE),
-      // HOOPORIA (Dec 31, 2026, 17:02): the one offer is BASKETBALL DOMINOES, $1.99, 90 days; the pass keeps opening the training games too. The SKU keeps its technical name; no HOOPORIA purchase existed before this change.
-      "hooporia-trilogy-90": { amount: 199, days: 90, ent: [...GAMES, ...COMPETE], name: { en: "HOOPORIA™ BASKETBALL DOMINOES", es: "HOOPORIA™ BASKETBALL DOMINOES" } } },
+      // HOOPORIA (Jan 1, 2027): the one offer is ALL EXPERIENCES, $1.99, 90 days: BASKETBALL DOMINOES, CAPICÚ, INFINITY, PRISM and PULSE. The SKU keeps its technical name; no HOOPORIA purchase existed before this change.
+      "hooporia-trilogy-90": { amount: 199, days: 90, ent: [...GAMES, ...COMPETE], name: { en: "HOOPORIA™ ALL EXPERIENCES", es: "HOOPORIA™ TODAS LAS EXPERIENCIAS" } } },
   },
 };
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
